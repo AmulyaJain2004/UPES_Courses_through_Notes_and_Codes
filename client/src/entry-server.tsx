@@ -14,6 +14,9 @@ import { DocumentHeadCollector, DocumentHeadContext, type DocumentHead } from ".
 /** Rendered once and served by the host for any unknown URL. */
 export const NOT_FOUND_PATH = "/404";
 
+/** Pre-rendered once; the host serves it for every /view/<file> URL. */
+export const VIEWER_SHELL_PATH = "/view";
+
 export interface RenderedPage {
   html: string;
   head: DocumentHead;

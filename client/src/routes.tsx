@@ -4,6 +4,7 @@ import { RootLayout } from "./layout/RootLayout";
 import { AboutPage } from "./pages/AboutPage";
 import { ContactPage } from "./pages/ContactPage";
 import { CoursePage } from "./pages/CoursePage";
+import { FileViewerPage } from "./pages/FileViewerPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
@@ -23,6 +24,7 @@ export const routes: RouteObject[] = [
       { path: "/training/:trainingSlug", element: <CoursePage /> },
       { path: "/about", element: <AboutPage /> },
       { path: "/contact", element: <ContactPage /> },
+      { path: "/view/*", element: <FileViewerPage /> },
       { path: "/:yearSlug", element: <HomePage /> },
       { path: "/:yearSlug/:semesterSlug/:courseSlug", element: <CoursePage /> },
       { path: "*", element: <NotFoundPage /> },

@@ -1,6 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
+import { Breadcrumbs } from "../components/course/Breadcrumbs";
 import { SectionCard } from "../components/course/SectionCard";
+import { StudyKitSection } from "../components/course/StudyKitSection";
+import { HERO_LINK } from "../components/ui/Buttons";
 import { ContributeCallout } from "../components/ui/ContributeCallout";
 import { Icon } from "../components/ui/Icon";
 import { contentCatalog } from "../content/catalog";
@@ -9,27 +12,6 @@ import type { Course } from "../content/types";
 import { useDocumentHead } from "../seo/documentHead";
 import { formatFileCount } from "../utils/format";
 import { NotFoundPage } from "./NotFoundPage";
-
-const HERO_LINK =
-  "inline-flex min-h-10 items-center gap-1.5 border border-white/30 px-3 text-xs uppercase tracking-wider hover:bg-white/10";
-
-function Breadcrumbs({ course }: { course: Course }) {
-  const crumbs = [{ label: "Browse", route: "/" }, ...course.breadcrumbs];
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-xs uppercase tracking-wider opacity-80">
-        {crumbs.map((crumb, index) => (
-          <li key={crumb.route} className="flex items-center gap-1">
-            {index > 0 && <Icon name="chevronRight" size={12} className="opacity-60" />}
-            <Link to={crumb.route} className="hover:underline">
-              {crumb.label}
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  );
-}
 
 function SectionJumpLinks({ course }: { course: Course }) {
   const titledSections = course.sections.filter((section) => section.title !== null);
@@ -53,12 +35,35 @@ function SectionJumpLinks({ course }: { course: Course }) {
   );
 }
 
+/** Files shared by students over the years: everything outside the study kit. */
+function ArchiveSection({ course, isSubject }: { course: Course; isSubject: boolean }) {
+  return (
+    <section aria-labelledby="archive-title" className="flex flex-col gap-6">
+      {isSubject && (
+        <div className="flex items-baseline justify-between border-b border-line pb-2">
+          <h2 id="archive-title" className="text-xl font-bold">Archive</h2>
+          <span className="text-xs text-ink-muted">Lab code, slides and notes shared by students</span>
+        </div>
+      )}
+      <SectionJumpLinks course={course} />
+      {course.sections.length === 0 ? (
+        <ContributeCallout
+          title="Nothing in the archive yet"
+          description="Have lab code, class notes or past papers for this subject? Add them on GitHub in a few minutes."
+        />
+      ) : (
+        course.sections.map((section) => <SectionCard key={section.slug} section={section} />)
+      )}
+    </section>
+  );
+}
+
 function describeCourse(course: Course): string {
-  if (course.fileCount === 0) {
-    return `${course.title} at UPES B.Tech CSE: no material yet. Add notes, lab code or past papers on GitHub.`;
+  if (course.fileCount === 0 && !course.studyKit.notes) {
+    return `${course.title} at UPES B.Tech CSE: a free AI study prompt, and space for notes, lab code and past papers.`;
   }
   const where = course.semesterTitle ? `, ${course.semesterTitle} of UPES B.Tech CSE` : " at UPES B.Tech CSE";
-  return `${formatFileCount(course.fileCount)} of notes, lab code and slides for ${course.title}${where}. Shared by students.`;
+  return `Study notes, a free AI study prompt, and ${formatFileCount(course.fileCount)} of lab code and slides for ${course.title}${where}.`;
 }
 
 export function CoursePage() {
@@ -67,22 +72,18 @@ export function CoursePage() {
   useDocumentHead({ title: course?.title ?? "Not found", description: course ? describeCourse(course) : undefined });
   if (!course) return <NotFoundPage />;
 
-  const syllabusPath = course.kind === "subject" ? contentCatalog.syllabusPath : null;
+  const isSubject = course.kind === "subject";
+  const syllabusPath = isSubject ? contentCatalog.syllabusPath : null;
 
   return (
-    <article className="flex flex-col gap-8">
+    <article className="flex flex-col gap-10">
       <header className="-mx-4 -mt-6 flex flex-col gap-4 bg-hero px-5 py-7 sm:mx-0 sm:mt-0 sm:px-8 sm:py-9">
-        <Breadcrumbs course={course} />
+        <Breadcrumbs crumbs={course.breadcrumbs} />
         <h1 className="text-3xl font-bold leading-tight">{course.title}</h1>
-        <div className="flex flex-wrap items-center gap-2">
-          {course.semesterNumber !== null && (
-            <span className="text-xs uppercase tracking-wider opacity-80">{course.semesterTitle}</span>
-          )}
-          <span className="text-xs uppercase tracking-wider opacity-80">
-            {course.semesterNumber !== null && "· "}
-            {formatFileCount(course.fileCount)}
-          </span>
-        </div>
+        <p className="text-xs uppercase tracking-wider opacity-80">
+          {course.semesterTitle && `${course.semesterTitle} · `}
+          {formatFileCount(course.fileCount)}
+        </p>
         <div className="flex flex-wrap gap-2">
           {syllabusPath && (
             <a href={repositoryUrls.view(syllabusPath)} target="_blank" rel="noopener noreferrer" className={HERO_LINK}>
@@ -96,25 +97,15 @@ export function CoursePage() {
         </div>
       </header>
 
-      <SectionJumpLinks course={course} />
+      {isSubject && <StudyKitSection course={course} />}
+      <ArchiveSection course={course} isSubject={isSubject} />
 
-      {course.sections.length === 0 ? (
+      {course.sections.length > 0 && (
         <ContributeCallout
-          title="No material here yet"
-          description="Be the first to add notes, lab code or past papers for this subject. It takes a few minutes on GitHub."
+          title="Have something to add?"
+          description="Past papers, better notes or missing experiments help everyone in the next batch."
         />
-      ) : (
-        <>
-          {course.sections.map((section) => (
-            <SectionCard key={section.slug} section={section} />
-          ))}
-          <ContributeCallout
-            title="Have something to add?"
-            description="Past papers, better notes or missing experiments help everyone in the next batch."
-          />
-        </>
       )}
     </article>
   );
 }
-

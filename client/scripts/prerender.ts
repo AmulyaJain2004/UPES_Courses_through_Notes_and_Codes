@@ -1,7 +1,7 @@
 /**
  * Pre-renders every page into dist/ after `vite build`:
  *   dist/index.html, dist/about.html, dist/2nd-year/semester-4/<subject>.html, …
- *   dist/404.html, dist/sitemap.xml, dist/robots.txt
+ *   dist/404.html, dist/view.html (file viewer shell), dist/sitemap.xml, dist/robots.txt
  *
  * Each file is complete HTML with its own <title>, description and canonical
  * link, so the site is fully readable and navigable without JavaScript. When
@@ -23,6 +23,7 @@ const ROOT_PLACEHOLDER = '<div id="root"></div>';
 
 interface ServerEntry {
   NOT_FOUND_PATH: string;
+  VIEWER_SHELL_PATH: string;
   listPagePaths(): string[];
   renderPage(path: string): Promise<RenderedPage>;
 }
@@ -85,10 +86,12 @@ async function prerender(): Promise<void> {
 
   const notFoundPage = await serverEntry.renderPage(serverEntry.NOT_FOUND_PATH);
   writeOutput("404.html", template.render(notFoundPage, null));
+  const viewerShellPage = await serverEntry.renderPage(serverEntry.VIEWER_SHELL_PATH);
+  writeOutput(outputFileFor(serverEntry.VIEWER_SHELL_PATH), template.render(viewerShellPage, null));
   writeOutput("sitemap.xml", buildSitemap(pagePaths));
   writeOutput("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-  console.log(`Pre-rendered ${pagePaths.length} pages, 404.html, sitemap.xml and robots.txt`);
+  console.log(`Pre-rendered ${pagePaths.length} pages, 404.html, view.html, sitemap.xml and robots.txt`);
 }
 
 prerender().catch((error: unknown) => {

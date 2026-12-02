@@ -10,6 +10,7 @@ import type {
   RepositoryTreeEntry,
   Section,
   Semester,
+  StudyKit,
 } from "./types";
 
 /** Files this small are empty placeholders ("file1", blank README.md). */
@@ -22,6 +23,14 @@ const SEMESTER_FOLDER_PATTERN = /^Semester-(\d+)(-Specializations)?$/i;
 const RESOURCES_FOLDER = "Important_Resources";
 const TRAINING_FOLDER = "ML-DL-Intensive_Training";
 const SYLLABUS_FOLDER = `${RESOURCES_FOLDER}/Syllabus`;
+
+/** Each subject's curated material lives here; everything else is its archive. */
+export const STUDY_KIT_FOLDER = "Study_Kit";
+const STUDY_KIT_FILE_NAMES: Record<keyof StudyKit, string> = {
+  notes: "notes.md",
+  customPrompt: "study-prompt.md",
+  links: "links.md",
+};
 
 /** A folder of the repository tree, built from the flat list of file paths. */
 class FolderNode {
@@ -190,6 +199,7 @@ export class ContentIndexBuilder {
 
   private buildCourse(courseFolder: FolderNode, location: CourseLocation): Course {
     const sections = this.buildSections(courseFolder);
+    const studyKit = this.buildStudyKit(courseFolder.folders.get(STUDY_KIT_FOLDER));
     const fileCount = sections.reduce((total, section) => total + section.fileCount, 0);
     return {
       ...location,
@@ -197,8 +207,23 @@ export class ContentIndexBuilder {
       title: toDisplayTitle(courseFolder.name),
       folderPath: courseFolder.path,
       sections,
+      studyKit,
       fileCount,
-      needsContent: fileCount <= NEEDS_CONTENT_MAX_FILES,
+      needsContent: fileCount <= NEEDS_CONTENT_MAX_FILES && studyKit.notes === null,
+    };
+  }
+
+  private buildStudyKit(studyKitFolder: FolderNode | undefined): StudyKit {
+    const findFile = (fileName: string): RepositoryFile | null => {
+      const entry = studyKitFolder?.files.find(
+        (candidate) => isRealFile(candidate) && candidate.path.toLowerCase().endsWith(`/${fileName}`),
+      );
+      return entry && studyKitFolder ? this.toRepositoryFile(entry, studyKitFolder.path) : null;
+    };
+    return {
+      notes: findFile(STUDY_KIT_FILE_NAMES.notes),
+      customPrompt: findFile(STUDY_KIT_FILE_NAMES.customPrompt),
+      links: findFile(STUDY_KIT_FILE_NAMES.links),
     };
   }
 
@@ -212,6 +237,7 @@ export class ContentIndexBuilder {
     }
 
     for (const sectionFolder of courseFolder.sortedFolders()) {
+      if (sectionFolder.name === STUDY_KIT_FOLDER) continue;
       const groups = this.buildGroups(sectionFolder);
       const fileCount = groups.reduce((total, group) => total + group.files.length, 0);
       if (fileCount === 0) continue;

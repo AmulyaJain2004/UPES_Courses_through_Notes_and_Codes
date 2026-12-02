@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /*
  * Theme: follows the operating system by default (works without JavaScript).
@@ -118,3 +119,61 @@
     display: none;
   }
 }
+
+/* Long-form text in the file viewer (Markdown, notebooks), coloured with the site's tokens. */
+.prose-site {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink-muted);
+  --tw-prose-links: var(--color-accent-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-ink-muted);
+  --tw-prose-bullets: var(--color-ink-muted);
+  --tw-prose-hr: var(--color-line);
+  --tw-prose-quotes: var(--color-ink-muted);
+  --tw-prose-quote-borders: var(--color-accent);
+  --tw-prose-captions: var(--color-ink-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-pre-bg: var(--color-surface-muted);
+  --tw-prose-th-borders: var(--color-line-strong);
+  --tw-prose-td-borders: var(--color-line);
+  font-size: 0.9375rem;
+}
+
+.prose-site :where(pre, code, img, table) {
+  border-radius: 0;
+}
+
+/* Code colours: navy and ivory tints, with gold for keywords. */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-meta .hljs-keyword {
+  color: var(--color-accent-ink);
+  font-weight: 600;
+}
+
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag,
+.hljs-regexp {
+  color: var(--color-ink-muted);
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.hljs-title,
+.hljs-number,
+.hljs-literal,
+.hljs-type,
+.hljs-params {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+

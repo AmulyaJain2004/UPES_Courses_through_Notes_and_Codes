@@ -1,11 +1,35 @@
-import type { AcademicYear, ContentIndex, Course } from "./types";
+import type { AcademicYear, ContentIndex, Course, RepositoryFile } from "./types";
+
+export interface FileLocation {
+  file: RepositoryFile;
+  course: Course;
+}
 
 /** Read-only lookups over the generated content index. */
 export class ContentCatalog {
   private readonly coursesByRoute: Map<string, Course>;
+  private readonly filesByPath: Map<string, FileLocation>;
 
   constructor(private readonly index: ContentIndex) {
     this.coursesByRoute = new Map(this.allCourses().map((course) => [course.route, course]));
+    this.filesByPath = new Map(
+      this.allCourses().flatMap((course) =>
+        ContentCatalog.filesOf(course).map((file): [string, FileLocation] => [file.path, { file, course }]),
+      ),
+    );
+  }
+
+  private static filesOf(course: Course): RepositoryFile[] {
+    const studyKitFiles = [course.studyKit.notes, course.studyKit.customPrompt, course.studyKit.links];
+    return [
+      ...course.sections.flatMap((section) => section.groups.flatMap((group) => group.files)),
+      ...studyKitFiles.filter((file): file is RepositoryFile => file !== null),
+    ];
+  }
+
+  /** The file at a repository path, with the course page it belongs to. */
+  findFile(path: string): FileLocation | undefined {
+    return this.filesByPath.get(path);
   }
 
   get years(): AcademicYear[] {

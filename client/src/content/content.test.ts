@@ -5,6 +5,7 @@ import { ContentCatalog } from "./ContentCatalog";
 import { ContentSearch } from "./ContentSearch";
 import { compareNaturally, toDisplayTitle, toSlug } from "./naming";
 import { RepositoryUrls } from "./repositoryUrls";
+import { buildStudyPrompt, studyPromptFileName } from "./studyPrompt";
 import type { RepositoryTreeEntry } from "./types";
 
 const REAL = 500;
@@ -27,6 +28,9 @@ const TREE: RepositoryTreeEntry[] = [
   { path: "Important_Resources/Syllabus/btech-cse.pdf", sizeBytes: REAL },
   { path: "Important_Resources/Aptitude/notes.md", sizeBytes: PLACEHOLDER },
   { path: "ML-DL-Intensive_Training/Day-01/pipeline.ipynb", sizeBytes: REAL },
+  { path: "2nd-year/Semester-4/Linear_Algebra/Study_Kit/notes.md", sizeBytes: REAL },
+  { path: "2nd-year/Semester-4/Linear_Algebra/Study_Kit/links.md", sizeBytes: REAL },
+  { path: "2nd-year/Semester-4/Linear_Algebra/Study_Kit/study-prompt.md", sizeBytes: PLACEHOLDER },
 ];
 
 const contentIndex = new ContentIndexBuilder(new Date("2026-01-01T00:00:00Z")).build(TREE);
@@ -80,13 +84,20 @@ describe("ContentIndexBuilder", () => {
   });
 
   it("hides placeholder files and flags subjects that need content", () => {
+    const operatingSystems = catalog.findCourse("/2nd-year/semester-3/operating-systems-os")!;
+    expect(operatingSystems.fileCount).toBe(0);
+    expect(operatingSystems.sections).toEqual([]);
+    expect(catalog.subjectsNeedingContent().map((course) => course.title)).toEqual(["Operating Systems"]);
+  });
+
+  it("reads the study kit separately from the archive", () => {
     const linearAlgebra = catalog.findCourse("/2nd-year/semester-4/linear-algebra")!;
-    expect(linearAlgebra.fileCount).toBe(0);
+    expect(linearAlgebra.studyKit.notes?.name).toBe("notes.md");
+    expect(linearAlgebra.studyKit.links?.name).toBe("links.md");
+    expect(linearAlgebra.studyKit.customPrompt).toBeNull();
     expect(linearAlgebra.sections).toEqual([]);
-    expect(catalog.subjectsNeedingContent().map((course) => course.title)).toEqual([
-      "Operating Systems",
-      "Linear Algebra",
-    ]);
+    expect(linearAlgebra.needsContent).toBe(false);
+    expect(catalog.findFile("2nd-year/Semester-4/Linear_Algebra/Study_Kit/notes.md")?.course.title).toBe("Linear Algebra");
   });
 
   it("builds resource categories, training and the syllabus link", () => {
@@ -112,6 +123,29 @@ describe("ContentSearch", () => {
 
   it("returns nothing for a blank query", () => {
     expect(search.search("   ")).toEqual([]);
+  });
+});
+
+describe("study prompt", () => {
+  const course = catalog.findCourse("/2nd-year/semester-4/object-oriented-programming-oops")!;
+
+  it("names the subject and semester and has no em dashes", () => {
+    const prompt = buildStudyPrompt(course);
+    expect(prompt).toContain("**Object Oriented Programming (Java)**");
+    expect(prompt).toContain("Semester: Semester 4");
+    expect(prompt).not.toMatch(/—|–/);
+  });
+
+  it("gets a file name from the subject title", () => {
+    expect(studyPromptFileName(course)).toBe("object-oriented-programming-java-study-prompt.md");
+  });
+});
+
+describe("ContentCatalog.findFile", () => {
+  it("finds archive files with their course", () => {
+    const location = catalog.findFile("2nd-year/Semester-4/Object_Oriented_Programming_OOPS/Notes/Unit1.pdf");
+    expect(location?.course.slug).toBe("object-oriented-programming-oops");
+    expect(catalog.findFile("missing.pdf")).toBeUndefined();
   });
 });
 

@@ -18,8 +18,10 @@ automatically.
 | `ML-DL-Intensive_Training/` | Day-by-day ML and deep learning workshop notebooks and datasets |
 | `Important_Resources/` | Official syllabus, reference books, placement prep, GATE, roadmaps |
 
-Each subject folder follows the same layout: `Notes/`, `Experiments/`,
-`Class_codes/` and `PYQs/`. Subjects marked **Needs notes** on the website have
+Each subject folder follows the same layout: a `Study_Kit/` (study notes,
+handwritten-notes links, study prompt) shown first on the website, plus
+`Notes/`, `Experiments/`, `Class_codes/` and `PYQs/`, shown as the subject's
+archive. Every subject page also offers a free AI study prompt. Subjects marked **Needs notes** on the website have
 almost nothing yet and are the best place to start contributing.
 
 ## Contributing

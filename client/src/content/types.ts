@@ -7,7 +7,8 @@
  *   └── training[]  Course (ML/DL intensive training)
  *
  * A Course is anything with its own page: a subject, a resource category or a
- * training program. Its files are grouped into Sections → FileGroups.
+ * training program. Its files are grouped into Sections → FileGroups (the
+ * "archive"), plus an optional StudyKit read from its Study_Kit/ folder.
  */
 
 /** One file as listed by `git ls-tree` or the GitHub tree API. */
@@ -41,6 +42,16 @@ export interface Section {
 
 export type CourseKind = "subject" | "resource" | "training";
 
+/** Curated study material for one subject, kept in `<Subject>/Study_Kit/`. */
+export interface StudyKit {
+  /** AI-generated notes: Study_Kit/notes.md */
+  notes: RepositoryFile | null;
+  /** A hand-written study prompt that replaces the generated one: Study_Kit/study-prompt.md */
+  customPrompt: RepositoryFile | null;
+  /** Links to handwritten notes hosted elsewhere: Study_Kit/links.md */
+  links: RepositoryFile | null;
+}
+
 export interface Breadcrumb {
   label: string;
   route: string;
@@ -56,9 +67,11 @@ export interface Course {
   /** Semester number for subjects, used for colour coding; `null` otherwise. */
   semesterNumber: number | null;
   semesterTitle: string | null;
+  /** Shared files: everything in the course folder except Study_Kit/. */
   sections: Section[];
+  studyKit: StudyKit;
   fileCount: number;
-  /** True when the course has (almost) no real material yet. */
+  /** True when the course has (almost) no real material and no study notes yet. */
   needsContent: boolean;
 }
 
