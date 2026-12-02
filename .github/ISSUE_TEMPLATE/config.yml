@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the website
+    url: https://upes-courses-through-notes-and-code.vercel.app/
+    about: Check whether the material already exists before opening an issue.

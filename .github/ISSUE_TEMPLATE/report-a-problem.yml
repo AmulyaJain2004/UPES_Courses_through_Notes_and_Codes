@@ -1,0 +1,33 @@
+name: Report a problem
+description: A broken link, a wrong file, a mistake in notes or a bug on the website.
+title: "[Problem] <short description>"
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Notes or files (wrong, outdated or misplaced)
+        - Website
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Page or file
+      description: Paste the website URL or the file path.
+      placeholder: https://upes-courses-through-notes-and-code.vercel.app/...
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      description: What you expected and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser (website problems only)
+      placeholder: e.g. Android, Chrome

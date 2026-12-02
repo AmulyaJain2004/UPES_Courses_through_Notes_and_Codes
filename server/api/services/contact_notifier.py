@@ -20,7 +20,7 @@ from api.exceptions import EmailDeliveryError
 
 logger = logging.getLogger(__name__)
 
-SUBJECT_PREFIX = "UPES Repository Contact"
+SUBJECT_PREFIX = "UPES Courses Contact"
 
 
 @dataclass(frozen=True)
@@ -66,5 +66,5 @@ class ContactNotifier:
             f"Subject: {submission.subject}\n\n"
             f"Message:\n{submission.message}\n\n"
             "---\n"
-            "Sent from the UPES Course Repository contact form."
+            "Sent from the UPES Courses through Notes and Codes contact form."
         )

@@ -6,7 +6,7 @@ import { Icon } from "../components/ui/Icon";
 import { contentCatalog } from "../content/catalog";
 import { repositoryUrls } from "../content/repositoryUrls";
 import type { Course } from "../content/types";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useDocumentHead } from "../seo/documentHead";
 import { formatFileCount } from "../utils/format";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -53,10 +53,18 @@ function SectionJumpLinks({ course }: { course: Course }) {
   );
 }
 
+function describeCourse(course: Course): string {
+  if (course.fileCount === 0) {
+    return `${course.title} at UPES B.Tech CSE: no material yet. Add notes, lab code or past papers on GitHub.`;
+  }
+  const where = course.semesterTitle ? `, ${course.semesterTitle} of UPES B.Tech CSE` : " at UPES B.Tech CSE";
+  return `${formatFileCount(course.fileCount)} of notes, lab code and slides for ${course.title}${where}. Shared by students.`;
+}
+
 export function CoursePage() {
   const { pathname } = useLocation();
   const course = contentCatalog.findCourse(pathname);
-  useDocumentTitle(course?.title ?? "Not found");
+  useDocumentHead({ title: course?.title ?? "Not found", description: course ? describeCourse(course) : undefined });
   if (!course) return <NotFoundPage />;
 
   const syllabusPath = course.kind === "subject" ? contentCatalog.syllabusPath : null;

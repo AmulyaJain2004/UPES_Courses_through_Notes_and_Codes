@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -8,6 +10,5 @@
       "source": "/(logo-64.png|logo-192.png|favicon-32.png)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
-  ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  ]
 }

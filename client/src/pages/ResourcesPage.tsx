@@ -2,10 +2,10 @@ import { CourseList } from "../components/course/CourseList";
 import { Icon } from "../components/ui/Icon";
 import { contentCatalog } from "../content/catalog";
 import { repositoryUrls } from "../content/repositoryUrls";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useDocumentHead } from "../seo/documentHead";
 
 export function ResourcesPage() {
-  useDocumentTitle("Resources");
+  useDocumentHead({ title: "Resources", description: "The UPES B.Tech CSE syllabus, placement prep, GATE material, roadmaps and reference books." });
   const syllabusPath = contentCatalog.syllabusPath;
 
   return (

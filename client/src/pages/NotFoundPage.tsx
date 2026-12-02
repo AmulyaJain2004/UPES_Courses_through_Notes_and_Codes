@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 
 import { BRAND_BUTTON } from "../components/ui/Buttons";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useDocumentHead } from "../seo/documentHead";
 
 export function NotFoundPage() {
-  useDocumentTitle("Not found");
+  useDocumentHead({ title: "Not found" });
   return (
     <div className="flex flex-col items-start gap-4 py-12">
       <p className="text-xs uppercase tracking-[0.2em] text-ink-muted">Error 404</p>

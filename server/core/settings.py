@@ -124,7 +124,7 @@ STORAGES = {
 }
 
 # ---------------------------------------------------------------------------
-# Cache: per-process memory cache (sufficient for a single Render instance)
+# Cache: per-process memory cache, used by rate limiting
 # ---------------------------------------------------------------------------
 
 CACHES = {
@@ -150,7 +150,6 @@ REST_FRAMEWORK = {
     ),
     "DEFAULT_THROTTLE_RATES": {
         "contact_submission": env("CONTACT_SUBMISSION_THROTTLE_RATE", default="5/hour"),
-        "repository_contents": env("REPOSITORY_CONTENTS_THROTTLE_RATE", default="300/hour"),
     },
     # Number of trusted reverse proxies in front of the app (Render's load
     # balancer); lets throttling identify clients by X-Forwarded-For.
@@ -158,16 +157,6 @@ REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "api.exception_handler.api_exception_handler",
     "UNAUTHENTICATED_USER": None,
 }
-
-# ---------------------------------------------------------------------------
-# GitHub repository browsing
-# ---------------------------------------------------------------------------
-
-GITHUB_REPO_OWNER = env("GITHUB_REPO_OWNER", default="AmulyaJain2004")
-GITHUB_REPO_NAME = env("GITHUB_REPO_NAME", default="UPES_Courses_through_Notes_and_Codes")
-GITHUB_TOKEN = env("GITHUB_TOKEN", default="")  # optional: raises the rate limit
-GITHUB_CONTENTS_CACHE_SECONDS = env.int("GITHUB_CONTENTS_CACHE_SECONDS", default=3600)
-GITHUB_REQUEST_TIMEOUT_SECONDS = env.int("GITHUB_REQUEST_TIMEOUT_SECONDS", default=10)
 
 # ---------------------------------------------------------------------------
 # Email (contact form)

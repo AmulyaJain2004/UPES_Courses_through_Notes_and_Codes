@@ -1,0 +1,56 @@
+name: Add or request material
+description: Offer notes, lab code or past papers, or ask for a subject to be covered.
+title: "[Material] <subject name>"
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping the next batch! If you already have the files, the fastest route is a pull request:
+        see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md). Use this form if you'd rather send them another way
+        or want to request something.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: What is this about?
+      options:
+        - I have material to share
+        - I'm looking for material that isn't here
+    validations:
+      required: true
+  - type: input
+    id: subject
+    attributes:
+      label: Subject
+      placeholder: e.g. Database Management Systems
+    validations:
+      required: true
+  - type: dropdown
+    id: semester
+    attributes:
+      label: Semester
+      options: ["1", "2", "3", "4", "5", "6", "7", "8"]
+    validations:
+      required: true
+  - type: checkboxes
+    id: material_kind
+    attributes:
+      label: Type of material
+      options:
+        - label: Notes
+        - label: Lab experiments
+        - label: Class code
+        - label: Previous year papers (PYQs)
+        - label: Other
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Units or experiments covered, file formats, or a link to the files.
+  - type: checkboxes
+    id: copyright
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is my own work, or material shared openly by faculty. It is not a published book or paid content.
+          required: true

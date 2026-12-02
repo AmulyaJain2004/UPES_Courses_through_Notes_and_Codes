@@ -1,7 +1,8 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
 import { ACCENT_BUTTON } from "../components/ui/Buttons";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { ISSUES_URL } from "../config/repository";
+import { useDocumentHead } from "../seo/documentHead";
 import { submitContactForm, type ContactSubmission } from "../services/contactService";
 
 const EMPTY_CONTACT_SUBMISSION: ContactSubmission = { name: "", email: "", subject: "", message: "", website: "" };
@@ -17,7 +18,7 @@ const FIELD_CLASS =
 const LABEL_CLASS = "flex flex-col gap-1.5 text-xs uppercase tracking-wider text-ink-muted";
 
 export function ContactPage() {
-  useDocumentTitle("Contact");
+  useDocumentHead({ title: "Contact", description: "Report a mistake, request a subject or share material for UPES Courses through Notes and Codes." });
   const [contactSubmission, setContactSubmission] = useState(EMPTY_CONTACT_SUBMISSION);
   const [submissionStatus, setSubmissionStatus] = useState<SubmissionStatus>({ state: "idle" });
   const isSending = submissionStatus.state === "sending";
@@ -50,6 +51,13 @@ export function ContactPage() {
       </header>
 
       <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-5">
+        <noscript>
+          <p className="border border-accent bg-accent-soft px-4 py-3">
+            Sending this form needs JavaScript. You can also{" "}
+            <a href={ISSUES_URL} className="font-semibold underline">open an issue on GitHub</a>.
+          </p>
+        </noscript>
+
         {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
         <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
           <label htmlFor="website">Leave this field empty</label>

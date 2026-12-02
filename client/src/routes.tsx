@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import type { RouteObject } from "react-router-dom";
 
 import { RootLayout } from "./layout/RootLayout";
 import { AboutPage } from "./pages/AboutPage";
@@ -8,8 +8,12 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 
-/** Course pages are looked up by their full path in the content catalog. */
-export const router = createBrowserRouter([
+/**
+ * The route table, shared by the browser router (main.tsx) and the build-time
+ * pre-renderer (entry-server.tsx). Course pages are looked up by their full
+ * path in the content catalog.
+ */
+export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     children: [
@@ -24,4 +28,4 @@ export const router = createBrowserRouter([
       { path: "*", element: <NotFoundPage /> },
     ],
   },
-]);
+];

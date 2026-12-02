@@ -11,7 +11,6 @@ from rest_framework.views import APIView
 
 from api.serializers import ContactSubmissionSerializer
 from api.services.contact_notifier import ContactNotifier
-from api.services.repository_contents import RepositoryContentsService
 
 logger = logging.getLogger(__name__)
 
@@ -23,17 +22,6 @@ class HealthCheckView(APIView):
 
     def get(self, request):
         return Response({"status": "ok"})
-
-
-class RepositoryContentsView(APIView):
-    throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "repository_contents"
-    repository_contents_service_factory = staticmethod(RepositoryContentsService.from_settings)
-
-    def get(self, request):
-        repository_contents_service = self.repository_contents_service_factory()
-        entries = repository_contents_service.list_directory(request.query_params.get("dir_path"))
-        return Response(entries)
 
 
 class ContactSubmissionView(APIView):

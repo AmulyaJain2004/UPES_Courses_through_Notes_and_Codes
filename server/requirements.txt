@@ -4,10 +4,6 @@ asgiref==3.13.0
     # via
     #   django
     #   django-cors-headers
-certifi==2026.11.20
-    # via requests
-charset-normalizer==3.5.3
-    # via requests
 dj-database-url==3.0.1
     # via upes-courses-api
 django==6.0
@@ -24,19 +20,13 @@ djangorestframework==3.16.1
     # via upes-courses-api
 gunicorn==23.0.0
     # via upes-courses-api
-idna==3.20
-    # via requests
 packaging==26.4
     # via gunicorn
 psycopg2-binary==2.9.11
-    # via upes-courses-api
-requests==2.32.3
     # via upes-courses-api
 sqlparse==0.6.1
     # via django
 tzdata==2026.6 ; sys_platform == 'win32'
     # via django
-urllib3==2.8.0
-    # via requests
 whitenoise==6.11.0
     # via upes-courses-api

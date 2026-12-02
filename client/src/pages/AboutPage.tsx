@@ -1,7 +1,7 @@
 import { ACCENT_BUTTON, OUTLINE_BUTTON } from "../components/ui/Buttons";
 import { CONTRIBUTING_URL, REPOSITORY_URL } from "../config/repository";
 import { SITE_FULL_NAME } from "../config/site";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useDocumentHead } from "../seo/documentHead";
 
 const CONTRIBUTION_STEPS = [
   { title: "Fork the repository", description: "Make your own copy of the repository on GitHub." },
@@ -10,7 +10,7 @@ const CONTRIBUTION_STEPS = [
 ] as const;
 
 export function AboutPage() {
-  useDocumentTitle("About");
+  useDocumentHead({ title: "About", description: "Why this open collection of UPES CSE notes exists and how to contribute your own." });
 
   return (
     <article className="flex flex-col gap-10">

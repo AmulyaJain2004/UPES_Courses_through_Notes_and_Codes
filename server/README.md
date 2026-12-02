@@ -1,7 +1,8 @@
 # UPES Courses API (Django)
 
-Backend for the UPES Courses website. It browses this repository's folders
-through the GitHub API (with caching) and delivers contact-form messages.
+Backend for the UPES Courses website. It delivers contact-form messages.
+Browsing needs no backend: the website builds its content index from this
+repository at deploy time (see `client/scripts/generate-content-index.ts`).
 
 ## Layout
 
@@ -9,10 +10,9 @@ through the GitHub API (with caching) and delivers contact-form messages.
 server/
 ├── core/                    # project settings, root URLs, WSGI
 └── api/
-    ├── views.py             # HTTP only: parse request → call service → respond
+    ├── views.py             # HTTP only: parse request -> call service -> respond
     ├── serializers.py       # request validation
     ├── services/            # business logic, no HTTP/DRF code
-    │   ├── repository_contents.py   # RepositoryPath, GitHubContentsClient, RepositoryContentsService
     │   └── contact_notifier.py      # ContactSubmission, ContactNotifier
     ├── exceptions.py        # domain errors raised by services
     ├── exception_handler.py # maps every error to {"error": "..."} JSON
@@ -21,11 +21,10 @@ server/
 
 ## Endpoints
 
-| Method | Path                                 | Purpose                                     |
-| ------ | ------------------------------------ | ------------------------------------------- |
-| GET    | `/api/health/`                       | Liveness check (Render health check)        |
-| GET    | `/api/github-contents/?dir_path=...` | List one repository folder (cached 1 hour)  |
-| POST   | `/api/contact/`                      | Send a contact message (rate limited)       |
+| Method | Path            | Purpose                               |
+| ------ | --------------- | ------------------------------------- |
+| GET    | `/api/health/`  | Liveness check (Render health check)  |
+| POST   | `/api/contact/` | Send a contact message (rate limited) |
 
 Errors always look like `{"error": "message"}`, plus `"fields"` for validation errors.
 

@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 import { Icon } from "../components/ui/Icon";
 import { REPOSITORY_URL } from "../config/repository";
 import { SITE_NAME } from "../config/site";
-import { useTheme } from "../hooks/useTheme";
+import { useThemeToggle } from "../hooks/useTheme";
 
 const NAVIGATION_LINKS = [
   { label: "Browse", route: "/" },
@@ -21,15 +21,38 @@ function navigationLinkClass({ isActive }: { isActive: boolean }): string {
   return isActive ? `${base} border-accent font-semibold text-ink` : `${base} border-transparent text-ink-muted hover:text-ink`;
 }
 
+/** Works without JavaScript too: a native <details> opens and closes the menu. */
+function MobileNavigation() {
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const closeMenu = () => menuRef.current?.removeAttribute("open");
+
+  return (
+    <details ref={menuRef} className="group/menu sm:hidden">
+      <summary className={`${HEADER_BUTTON} inline-flex w-11 cursor-pointer`} aria-label="Menu">
+        <Icon name="menu" className="group-open/menu:hidden" />
+        <Icon name="close" className="hidden group-open/menu:block" />
+      </summary>
+      <nav aria-label="Main" className="absolute inset-x-0 top-16 flex flex-col border-b border-line bg-surface px-4 py-2">
+        {NAVIGATION_LINKS.map((link) => (
+          <NavLink key={link.route} to={link.route} end={link.route === "/"} onClick={closeMenu} className={navigationLinkClass}>
+            {link.label}
+          </NavLink>
+        ))}
+        <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-sm text-ink-muted">
+          GitHub
+        </a>
+      </nav>
+    </details>
+  );
+}
+
 export function SiteHeader() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
-  const closeMenu = () => setIsMenuOpen(false);
+  const toggleTheme = useThemeToggle();
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
+      <div className="relative mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2.5">
           <img src="/logo-64.png" alt="" width={32} height={32} className="size-8" />
           <span className="text-lg font-bold tracking-tight">{SITE_NAME}</span>
         </Link>
@@ -46,39 +69,14 @@ export function SiteHeader() {
           <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className={`${HEADER_BUTTON} hidden px-3 text-xs uppercase tracking-wider sm:inline-flex`}>
             GitHub
           </a>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={`${HEADER_BUTTON} inline-flex w-11`}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            <Icon name={theme === "dark" ? "sun" : "moon"} />
+          {/* Both icons are rendered and CSS shows the right one, so server and client markup match. */}
+          <button type="button" onClick={toggleTheme} className={`${HEADER_BUTTON} inline-flex w-11`} aria-label="Switch between light and dark theme">
+            <Icon name="moon" className="dark:hidden" />
+            <Icon name="sun" className="hidden dark:block" />
           </button>
-          <button
-            type="button"
-            onClick={() => setIsMenuOpen((wasOpen) => !wasOpen)}
-            className={`${HEADER_BUTTON} inline-flex w-11 sm:hidden`}
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-          >
-            <Icon name={isMenuOpen ? "close" : "menu"} />
-          </button>
+          <MobileNavigation />
         </div>
       </div>
-
-      {isMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Main" className="flex flex-col border-t border-line px-4 py-2 sm:hidden">
-          {NAVIGATION_LINKS.map((link) => (
-            <NavLink key={link.route} to={link.route} end={link.route === "/"} onClick={closeMenu} className={navigationLinkClass}>
-              {link.label}
-            </NavLink>
-          ))}
-          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-ink-muted">
-            GitHub
-          </a>
-        </nav>
-      )}
     </header>
   );
 }

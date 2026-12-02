@@ -25,3 +25,4 @@ dist-ssr
 
 # Generated at build time by scripts/generate-content-index.ts
 src/generated/
+dist-server/

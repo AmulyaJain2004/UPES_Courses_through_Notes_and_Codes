@@ -8,6 +8,8 @@ from django.urls import reverse
 from rest_framework.test import APIClient
 from rest_framework.throttling import ScopedRateThrottle
 
+from api.views import ContactSubmissionView
+
 VALID_SUBMISSION = {
     "name": "Test Student",
     "email": "student@example.com",
@@ -105,6 +107,22 @@ class ContactSubmissionViewTests(SimpleTestCase):
 
         self.assertEqual(response.status_code, 503)
         self.assertNotIn("password", response.content.decode())
+
+    def test_unexpected_errors_do_not_leak_details(self):
+        with (
+            mock.patch.object(
+                ContactSubmissionView,
+                "contact_notifier_factory",
+                side_effect=RuntimeError("database password is hunter2"),
+            ),
+            self.assertLogs("api.exception_handler", level="ERROR"),
+        ):
+            response = self.api_client.post(
+                self.contact_submission_url, VALID_SUBMISSION, format="json"
+            )
+
+        self.assertEqual(response.status_code, 500)
+        self.assertNotIn("hunter2", response.content.decode())
 
 
 class HealthCheckViewTests(SimpleTestCase):

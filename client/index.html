@@ -13,14 +13,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/logo-192.png" />
     <script>
-      // Apply the saved or system theme before first paint to avoid a flash.
+      // A theme picked with the toggle overrides the system setting; without one
+      // (or without JavaScript) the CSS follows prefers-color-scheme.
       (function () {
         try {
           var savedTheme = localStorage.getItem("theme");
-          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-            document.documentElement.classList.add("dark");
-          }
+          if (savedTheme === "light" || savedTheme === "dark") document.documentElement.classList.add(savedTheme);
         } catch (error) {}
       })();
     </script>

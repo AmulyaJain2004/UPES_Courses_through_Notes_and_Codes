@@ -20,26 +20,6 @@ class ApiServiceError(Exception):
         super().__init__(self.public_message)
 
 
-class InvalidRepositoryPathError(ApiServiceError):
-    status_code = status.HTTP_400_BAD_REQUEST
-    public_message = "Invalid repository path."
-
-
-class RepositoryPathNotFoundError(ApiServiceError):
-    status_code = status.HTTP_404_NOT_FOUND
-    public_message = "Repository path not found."
-
-
-class UpstreamRateLimitError(ApiServiceError):
-    status_code = status.HTTP_429_TOO_MANY_REQUESTS
-    public_message = "GitHub API rate limit exceeded. Please try again later."
-
-
-class UpstreamUnavailableError(ApiServiceError):
-    status_code = status.HTTP_503_SERVICE_UNAVAILABLE
-    public_message = "GitHub is not responding right now. Please try again later."
-
-
 class EmailDeliveryError(ApiServiceError):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     public_message = "Your message could not be sent right now. Please try again later."

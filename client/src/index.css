@@ -1,7 +1,22 @@
 @import "tailwindcss";
 
-/* Dark mode follows a `dark` class on <html>, set before first paint in index.html. */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Theme: follows the operating system by default (works without JavaScript).
+ * The theme toggle stores a choice and adds `light` or `dark` to <html>,
+ * which overrides the system setting. Every colour below is written once with
+ * light-dark(light, dark), so both themes come from a single token list.
+ */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
 
 /*
  * Design tokens. Two colours carry the whole design: deep navy and warm
@@ -13,47 +28,35 @@
   /* One typeface everywhere: each device's own monospace font, so nothing is downloaded. */
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", "Liberation Mono", Menlo, monospace;
 
-  --color-page: #f6f3ea;
-  --color-surface: #fbf9f4;
-  --color-surface-muted: #ece6d6;
-  --color-line: #ddd4be;
-  --color-line-strong: #c9bfa6;
-  --color-ink: #0b1f3a;
-  --color-ink-muted: #46546c;
-  --color-on-brand: #fbf9f4;
-  --color-on-brand-muted: #c9c1ac;
-  --color-accent: #c9952e;
-  --color-accent-ink: #8c5e10;
-  --color-accent-soft: #efe2c4;
-  --color-on-accent: #0b1f3a;
+  --color-page: light-dark(#f6f3ea, #07142b);
+  --color-surface: light-dark(#fbf9f4, #0b1f3a);
+  --color-surface-muted: light-dark(#ece6d6, #132c50);
+  --color-line: light-dark(#ddd4be, #1d3a66);
+  --color-line-strong: light-dark(#c9bfa6, #2c4c7e);
+  --color-ink: light-dark(#0b1f3a, #f3efe4);
+  --color-ink-muted: light-dark(#46546c, #b9b3a3);
+  --color-on-brand: light-dark(#fbf9f4, #07142b);
+  --color-accent: light-dark(#c9952e, #e0b04f);
+  --color-accent-ink: light-dark(#8c5e10, #e0b04f);
+  --color-accent-soft: light-dark(#efe2c4, rgb(224 176 79 / 0.14));
+  --color-on-accent: light-dark(#0b1f3a, #07142b);
 }
 
 :root {
-  --gradient-hero: linear-gradient(135deg, #07142b 0%, #132c50 55%, #1d3a66 100%);
-  --gradient-surface: linear-gradient(180deg, #fbf9f4 0%, #f3efe4 100%);
-  --gradient-brand: linear-gradient(180deg, #1d3a66 0%, #0b1f3a 100%);
-  --gradient-accent: linear-gradient(180deg, #d7a643 0%, #bc8824 100%);
+  color-scheme: light dark;
+
+  --gradient-hero: linear-gradient(135deg, light-dark(#07142b, #0b1f3a) 0%, #132c50 55%, #1d3a66 100%);
+  --gradient-surface: linear-gradient(180deg, light-dark(#fbf9f4, #0b1f3a) 0%, light-dark(#f3efe4, #0e2442) 100%);
+  --gradient-brand: linear-gradient(180deg, light-dark(#1d3a66, #fbf9f4) 0%, light-dark(#0b1f3a, #e9e3d3) 100%);
+  --gradient-accent: linear-gradient(180deg, light-dark(#d7a643, #e8bd62) 0%, light-dark(#bc8824, #d9a440) 100%);
 }
 
-.dark {
-  --color-page: #07142b;
-  --color-surface: #0b1f3a;
-  --color-surface-muted: #132c50;
-  --color-line: #1d3a66;
-  --color-line-strong: #2c4c7e;
-  --color-ink: #f3efe4;
-  --color-ink-muted: #b9b3a3;
-  --color-on-brand: #07142b;
-  --color-on-brand-muted: #46546c;
-  --color-accent: #e0b04f;
-  --color-accent-ink: #e0b04f;
-  --color-accent-soft: rgb(224 176 79 / 0.14);
-  --color-on-accent: #07142b;
+:root.light {
+  color-scheme: light;
+}
 
-  --gradient-hero: linear-gradient(135deg, #0b1f3a 0%, #132c50 60%, #1d3a66 100%);
-  --gradient-surface: linear-gradient(180deg, #0b1f3a 0%, #0e2442 100%);
-  --gradient-brand: linear-gradient(180deg, #fbf9f4 0%, #e9e3d3 100%);
-  --gradient-accent: linear-gradient(180deg, #e8bd62 0%, #d9a440 100%);
+:root.dark {
+  color-scheme: dark;
 }
 
 /* The hero always sits on navy, so its text stays ivory in both themes. */
@@ -93,12 +96,7 @@
 
 @layer base {
   html {
-    color-scheme: light;
     -webkit-text-size-adjust: 100%;
-  }
-
-  html.dark {
-    color-scheme: dark;
   }
 
   body {

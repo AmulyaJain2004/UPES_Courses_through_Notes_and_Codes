@@ -9,7 +9,8 @@ import { ContributeCallout } from "../components/ui/ContributeCallout";
 import { Icon } from "../components/ui/Icon";
 import { contentCatalog, searchContent } from "../content/catalog";
 import type { AcademicYear } from "../content/types";
-import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { useIsHydrated } from "../hooks/useIsHydrated";
+import { useDocumentHead } from "../seo/documentHead";
 import { formatFileCount } from "../utils/format";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -99,11 +100,18 @@ function CollectionLinks() {
 export function HomePage() {
   const { yearSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get(SEARCH_PARAM) ?? "";
+  // Pre-rendered HTML has no query, so the URL's query is applied only after hydration.
+  const isHydrated = useIsHydrated();
+  const query = isHydrated ? (searchParams.get(SEARCH_PARAM) ?? "") : "";
   const deferredQuery = useDeferredValue(query);
 
   const selectedYear = yearSlug ? contentCatalog.findYear(yearSlug) : contentCatalog.years[0];
-  useDocumentTitle(yearSlug && selectedYear ? selectedYear.title : null);
+  useDocumentHead({
+    title: yearSlug && selectedYear ? selectedYear.title : null,
+    description: yearSlug && selectedYear
+      ? `Every ${selectedYear.title} UPES B.Tech CSE subject, core and specialization: notes, lab experiments and slides.`
+      : undefined,
+  });
   if (!selectedYear) return <NotFoundPage />;
 
   const updateQuery = (nextQuery: string) =>
