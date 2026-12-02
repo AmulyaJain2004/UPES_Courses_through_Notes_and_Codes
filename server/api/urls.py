@@ -1,8 +1,15 @@
 from django.urls import path
-from . import views
 
+from api import views
+
+# URL paths are kept as-is so the deployed frontend keeps working while the
+# backend and frontend are deployed independently (Render / Vercel).
 urlpatterns = [
-    path('github-contents/', views.get_github_contents, name='github_contents'),
-    path('contact/', views.send_contact_email, name='contact'),
+    path("health/", views.HealthCheckView.as_view(), name="health-check"),
+    path(
+        "github-contents/",
+        views.RepositoryContentsView.as_view(),
+        name="repository-contents",
+    ),
+    path("contact/", views.ContactSubmissionView.as_view(), name="contact-submission"),
 ]
-
