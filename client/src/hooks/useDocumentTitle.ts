@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "UPES Notes";
+import { SITE_FULL_NAME, SITE_NAME } from "../config/site";
 
 export function useDocumentTitle(pageTitle: string | null): void {
   useEffect(() => {
-    document.title = pageTitle ? `${pageTitle} · ${SITE_NAME}` : `${SITE_NAME} — notes, lab code and slides for UPES CSE`;
+    document.title = pageTitle ? `${pageTitle} · ${SITE_NAME}` : SITE_FULL_NAME;
   }, [pageTitle]);
 }

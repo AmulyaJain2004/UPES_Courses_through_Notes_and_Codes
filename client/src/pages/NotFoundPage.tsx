@@ -1,14 +1,16 @@
 import { Link } from "react-router-dom";
 
+import { BRAND_BUTTON } from "../components/ui/Buttons";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export function NotFoundPage() {
   useDocumentTitle("Not found");
   return (
     <div className="flex flex-col items-start gap-4 py-12">
-      <h1 className="text-3xl font-bold tracking-tight">Page not found</h1>
-      <p className="text-ink-muted">This page doesn't exist, or the folder was renamed.</p>
-      <Link to="/" className="inline-flex min-h-11 items-center rounded-xl bg-accent px-4 font-semibold text-on-accent hover:opacity-90">
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">Error 404</p>
+      <h1 className="text-4xl font-bold">Page not found</h1>
+      <p className="text-lg text-ink-muted">This page doesn't exist, or the folder was renamed.</p>
+      <Link to="/" className={BRAND_BUTTON}>
         Browse all subjects
       </Link>
     </div>

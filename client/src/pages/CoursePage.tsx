@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
 import { SectionCard } from "../components/course/SectionCard";
-import { SemesterBadge } from "../components/ui/Badges";
 import { ContributeCallout } from "../components/ui/ContributeCallout";
 import { Icon } from "../components/ui/Icon";
 import { contentCatalog } from "../content/catalog";
@@ -11,18 +10,18 @@ import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { formatFileCount } from "../utils/format";
 import { NotFoundPage } from "./NotFoundPage";
 
-const CHIP_LINK =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-medium hover:bg-surface-muted";
+const HERO_LINK =
+  "inline-flex min-h-10 items-center gap-1.5 border border-white/30 px-3 font-mono text-xs uppercase tracking-wider hover:bg-white/10";
 
 function Breadcrumbs({ course }: { course: Course }) {
   const crumbs = [{ label: "Browse", route: "/" }, ...course.breadcrumbs];
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 text-sm text-ink-muted">
+      <ol className="flex flex-wrap items-center gap-1 font-mono text-xs uppercase tracking-wider opacity-80">
         {crumbs.map((crumb, index) => (
           <li key={crumb.route} className="flex items-center gap-1">
-            {index > 0 && <Icon name="chevronRight" size={14} className="opacity-50" />}
-            <Link to={crumb.route} className="rounded hover:text-ink">
+            {index > 0 && <Icon name="chevronRight" size={12} className="opacity-60" />}
+            <Link to={crumb.route} className="hover:underline">
               {crumb.label}
             </Link>
           </li>
@@ -37,11 +36,14 @@ function SectionJumpLinks({ course }: { course: Course }) {
   if (titledSections.length < 3) return null;
 
   return (
-    <nav aria-label="Sections" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <nav aria-label="Sections" className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <ul className="flex gap-2">
         {titledSections.map((section) => (
           <li key={section.slug}>
-            <a href={`#${section.slug}`} className={`${CHIP_LINK} whitespace-nowrap`}>
+            <a
+              href={`#${section.slug}`}
+              className="inline-flex min-h-10 items-center whitespace-nowrap border border-line-strong bg-surface px-3 hover:bg-surface-muted"
+            >
               {section.title}
             </a>
           </li>
@@ -60,32 +62,38 @@ export function CoursePage() {
   const syllabusPath = course.kind === "subject" ? contentCatalog.syllabusPath : null;
 
   return (
-    <article className="flex flex-col gap-6">
-      <header className="flex flex-col gap-4">
+    <article className="flex flex-col gap-8">
+      <header className="-mx-4 -mt-6 flex flex-col gap-4 bg-hero px-5 py-7 sm:mx-0 sm:mt-0 sm:px-8 sm:py-9">
         <Breadcrumbs course={course} />
-        <h1 className="text-3xl font-bold tracking-tight">{course.title}</h1>
+        <h1 className="text-4xl font-bold leading-tight">{course.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {course.semesterNumber !== null && (
-            <SemesterBadge semesterNumber={course.semesterNumber} label={course.semesterTitle ?? undefined} />
+            <span className="font-mono text-xs uppercase tracking-wider opacity-80">{course.semesterTitle}</span>
           )}
-          <span className="px-1 text-sm text-ink-muted">{formatFileCount(course.fileCount)}</span>
+          <span className="font-mono text-xs uppercase tracking-wider opacity-80">
+            {course.semesterNumber !== null && "· "}
+            {formatFileCount(course.fileCount)}
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-2">
           {syllabusPath && (
-            <a href={repositoryUrls.view(syllabusPath)} target="_blank" rel="noopener noreferrer" className={CHIP_LINK}>
-              Syllabus (PDF)
+            <a href={repositoryUrls.view(syllabusPath)} target="_blank" rel="noopener noreferrer" className={HERO_LINK}>
+              Syllabus PDF
             </a>
           )}
-          <a href={repositoryUrls.folder(course.folderPath)} target="_blank" rel="noopener noreferrer" className={CHIP_LINK}>
-            Open folder on GitHub
-            <Icon name="external" size={14} />
+          <a href={repositoryUrls.folder(course.folderPath)} target="_blank" rel="noopener noreferrer" className={HERO_LINK}>
+            Folder on GitHub
+            <Icon name="external" size={12} />
           </a>
         </div>
-        <SectionJumpLinks course={course} />
       </header>
+
+      <SectionJumpLinks course={course} />
 
       {course.sections.length === 0 ? (
         <ContributeCallout
           title="No material here yet"
-          description="Be the first to add notes, lab code or past papers for this subject — it takes a few minutes on GitHub."
+          description="Be the first to add notes, lab code or past papers for this subject. It takes a few minutes on GitHub."
         />
       ) : (
         <>
@@ -101,3 +109,4 @@ export function CoursePage() {
     </article>
   );
 }
+

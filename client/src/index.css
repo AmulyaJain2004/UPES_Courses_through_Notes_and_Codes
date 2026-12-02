@@ -4,43 +4,91 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens. Light is the calm "Study Desk" look; dark is the
- * high-contrast "Night Shift" look. Components only use these names
- * (bg-page, text-ink, border-line, …), never raw colours.
+ * Design tokens. Two colours carry the whole design: deep navy and warm
+ * ivory, each in a few tints and as gradients. Gold is the single focus
+ * colour, reserved for calls to action, "needs notes" flags, the active tab
+ * and keyboard focus. Components only use these names, never raw colours.
  */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Times New Roman", Times, "Liberation Serif", "Noto Serif", serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --color-page: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f3f6;
-  --color-line: #e5e7eb;
-  --color-line-strong: #d1d5db;
-  --color-ink: #111827;
-  --color-ink-muted: #4b5563;
-  --color-accent: #2457d6;
-  --color-accent-ink: #1a3fa0;
-  --color-accent-soft: #e8eefc;
-  --color-on-accent: #ffffff;
-  --color-warning-soft: #fef3c7;
-  --color-warning-ink: #92400e;
+  --color-page: #f6f3ea;
+  --color-surface: #fbf9f4;
+  --color-surface-muted: #ece6d6;
+  --color-line: #ddd4be;
+  --color-line-strong: #c9bfa6;
+  --color-ink: #0b1f3a;
+  --color-ink-muted: #46546c;
+  --color-on-brand: #fbf9f4;
+  --color-on-brand-muted: #c9c1ac;
+  --color-accent: #c9952e;
+  --color-accent-ink: #8c5e10;
+  --color-accent-soft: #efe2c4;
+  --color-on-accent: #0b1f3a;
+}
+
+:root {
+  --gradient-hero: linear-gradient(135deg, #07142b 0%, #132c50 55%, #1d3a66 100%);
+  --gradient-surface: linear-gradient(180deg, #fbf9f4 0%, #f3efe4 100%);
+  --gradient-brand: linear-gradient(180deg, #1d3a66 0%, #0b1f3a 100%);
+  --gradient-accent: linear-gradient(180deg, #d7a643 0%, #bc8824 100%);
 }
 
 .dark {
-  --color-page: #0e0f13;
-  --color-surface: #17191f;
-  --color-surface-muted: #1f2128;
-  --color-line: #2a2d35;
-  --color-line-strong: #3a3d47;
-  --color-ink: #f4f4f5;
-  --color-ink-muted: #a1a1aa;
-  --color-accent: #c6f432;
-  --color-accent-ink: #c6f432;
-  --color-accent-soft: rgb(198 244 50 / 0.12);
-  --color-on-accent: #0e0f13;
-  --color-warning-soft: rgb(251 191 36 / 0.14);
-  --color-warning-ink: #fcd34d;
+  --color-page: #07142b;
+  --color-surface: #0b1f3a;
+  --color-surface-muted: #132c50;
+  --color-line: #1d3a66;
+  --color-line-strong: #2c4c7e;
+  --color-ink: #f3efe4;
+  --color-ink-muted: #b9b3a3;
+  --color-on-brand: #07142b;
+  --color-on-brand-muted: #46546c;
+  --color-accent: #e0b04f;
+  --color-accent-ink: #e0b04f;
+  --color-accent-soft: rgb(224 176 79 / 0.14);
+  --color-on-accent: #07142b;
+
+  --gradient-hero: linear-gradient(135deg, #0b1f3a 0%, #132c50 60%, #1d3a66 100%);
+  --gradient-surface: linear-gradient(180deg, #0b1f3a 0%, #0e2442 100%);
+  --gradient-brand: linear-gradient(180deg, #fbf9f4 0%, #e9e3d3 100%);
+  --gradient-accent: linear-gradient(180deg, #e8bd62 0%, #d9a440 100%);
+}
+
+/* The hero always sits on navy, so its text stays ivory in both themes. */
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+  color: #fbf9f4;
+}
+
+@utility bg-surface-gradient {
+  background-image: var(--gradient-surface);
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+  color: var(--color-on-brand);
+}
+
+@utility bg-accent-gradient {
+  background-image: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
+/* Horizontal chip rows still scroll by touch, trackpad and keyboard, without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Lets the browser skip layout and paint for long lists until they scroll into view. */
+@utility render-when-visible {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
 
 @layer base {
@@ -54,7 +102,8 @@
   }
 
   body {
-    @apply bg-page text-ink font-sans antialiased;
+    @apply bg-page font-serif text-ink antialiased;
+    font-size: 1.0625rem;
   }
 
   :focus-visible {

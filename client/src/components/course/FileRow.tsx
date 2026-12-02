@@ -15,15 +15,15 @@ export function FileRow({ file }: { file: RepositoryFile }) {
         className="flex min-h-12 min-w-0 flex-1 items-center gap-3 py-2 pl-4"
       >
         <FileTypeBadge extension={file.extension} />
-        <span className="min-w-0 flex-1 break-words text-sm">{file.displayName}</span>
-        <span className="shrink-0 text-xs text-ink-muted">{formatFileSize(file.sizeBytes)}</span>
+        <span className="min-w-0 flex-1 break-words">{file.displayName}</span>
+        <span className="shrink-0 font-mono text-xs text-ink-muted">{formatFileSize(file.sizeBytes)}</span>
       </a>
       <a
         href={repositoryUrls.download(file.path)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Raw file: ${file.name}`}
-        className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-surface hover:text-ink"
+        className="inline-flex size-10 shrink-0 items-center justify-center text-ink-muted hover:bg-surface hover:text-ink"
       >
         <Icon name="download" size={16} />
       </a>

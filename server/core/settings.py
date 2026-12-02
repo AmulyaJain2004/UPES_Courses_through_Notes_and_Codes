@@ -77,7 +77,7 @@ TEMPLATES = [
 ]
 
 # ---------------------------------------------------------------------------
-# Database — Postgres in production, SQLite fallback for local development
+# Database: Postgres in production, SQLite fallback for local development
 # ---------------------------------------------------------------------------
 
 DATABASE_URL = env("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
@@ -124,7 +124,7 @@ STORAGES = {
 }
 
 # ---------------------------------------------------------------------------
-# Cache — per-process memory cache (sufficient for a single Render instance)
+# Cache: per-process memory cache (sufficient for a single Render instance)
 # ---------------------------------------------------------------------------
 
 CACHES = {
@@ -209,7 +209,7 @@ if not DEBUG:
 SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 
 # ---------------------------------------------------------------------------
-# Logging — everything to stdout so Render captures it
+# Logging: everything to stdout so Render captures it
 # ---------------------------------------------------------------------------
 
 LOGGING = {

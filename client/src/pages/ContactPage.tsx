@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
+import { ACCENT_BUTTON } from "../components/ui/Buttons";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { submitContactForm, type ContactSubmission } from "../services/contactService";
 
@@ -12,7 +13,8 @@ type SubmissionStatus =
   | { state: "failed"; message: string };
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-line-strong bg-surface px-3.5 py-3 text-base outline-none focus:border-accent disabled:opacity-60";
+  "w-full border border-line-strong bg-surface px-3.5 py-3 text-[17px] outline-none focus:border-accent disabled:opacity-60";
+const LABEL_CLASS = "flex flex-col gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-muted";
 
 export function ContactPage() {
   useDocumentTitle("Contact");
@@ -38,53 +40,56 @@ export function ContactPage() {
   };
 
   return (
-    <div className="flex max-w-xl flex-col gap-6">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold tracking-tight">Contact</h1>
-        <p className="text-ink-muted">
+    <div className="flex flex-col gap-10">
+      <header className="-mx-4 -mt-6 flex flex-col gap-3 bg-hero px-5 py-8 sm:mx-0 sm:mt-0 sm:px-10 sm:py-10">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-75">Get in touch</p>
+        <h1 className="text-4xl font-bold">Contact</h1>
+        <p className="max-w-2xl text-lg leading-relaxed opacity-85">
           Found a mistake, want a subject added, or have material to share? Send a message and you'll get a reply by email.
         </p>
       </header>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-5">
         {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
         <div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
           <label htmlFor="website">Leave this field empty</label>
           <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={contactSubmission.website} onChange={updateField} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <label className={LABEL_CLASS}>
             Name
-            <input name="name" required maxLength={100} autoComplete="name" value={contactSubmission.name} onChange={updateField} disabled={isSending} className={FIELD_CLASS} />
+            <input name="name" required maxLength={100} autoComplete="name" value={contactSubmission.name} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
           </label>
-          <label className="flex flex-col gap-1.5 text-sm font-medium">
+          <label className={LABEL_CLASS}>
             Email
-            <input name="email" type="email" required maxLength={254} autoComplete="email" value={contactSubmission.email} onChange={updateField} disabled={isSending} className={FIELD_CLASS} />
+            <input name="email" type="email" required maxLength={254} autoComplete="email" value={contactSubmission.email} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
           </label>
         </div>
-        <label className="flex flex-col gap-1.5 text-sm font-medium">
+        <label className={LABEL_CLASS}>
           Subject
-          <input name="subject" required maxLength={150} value={contactSubmission.subject} onChange={updateField} disabled={isSending} className={FIELD_CLASS} />
+          <input name="subject" required maxLength={150} value={contactSubmission.subject} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-medium">
+        <label className={LABEL_CLASS}>
           Message
-          <textarea name="message" required maxLength={5000} rows={6} value={contactSubmission.message} onChange={updateField} disabled={isSending} className={FIELD_CLASS} />
+          <textarea name="message" required maxLength={5000} rows={6} value={contactSubmission.message} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
         </label>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <button type="submit" disabled={isSending} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-on-accent hover:opacity-90 disabled:opacity-60">
+          <button type="submit" disabled={isSending} className={ACCENT_BUTTON}>
             {isSending ? "Sending…" : "Send message"}
           </button>
-          {isSending && <p className="text-sm text-ink-muted">The server may take up to a minute to wake up.</p>}
+          {isSending && <p className="text-ink-muted">The server may take up to a minute to wake up.</p>}
         </div>
 
         <div aria-live="polite">
           {submissionStatus.state === "sent" && (
-            <p className="rounded-xl bg-emerald-100 px-4 py-3 text-sm text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200">{submissionStatus.message}</p>
+            <p className="border border-line bg-surface-muted px-4 py-3">{submissionStatus.message}</p>
           )}
           {submissionStatus.state === "failed" && (
-            <p className="rounded-xl bg-rose-100 px-4 py-3 text-sm text-rose-900 dark:bg-rose-400/15 dark:text-rose-200">{submissionStatus.message}</p>
+            <p className="border border-accent bg-accent-soft px-4 py-3 text-ink">
+              <strong className="font-semibold">Not sent.</strong> {submissionStatus.message}
+            </p>
           )}
         </div>
       </form>

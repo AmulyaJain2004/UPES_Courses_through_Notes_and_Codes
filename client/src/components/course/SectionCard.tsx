@@ -20,13 +20,13 @@ function CollapsibleGroup({ group, isOpenByDefault }: { group: FileGroup; isOpen
   return (
     <details open={isOpenByDefault} className="group/details border-t border-line first:border-t-0">
       <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2 hover:bg-surface-muted">
-        <span className="text-sm font-semibold">{group.title}</span>
-        <span className="flex items-center gap-2 text-xs text-ink-muted">
+        <span className="font-semibold">{group.title}</span>
+        <span className="flex items-center gap-2 font-mono text-xs text-ink-muted">
           {formatFileCount(group.files.length)}
-          <Icon name="chevronDown" size={16} className="transition-transform group-open/details:rotate-180" />
+          <Icon name="chevronDown" size={16} className="group-open/details:rotate-180" />
         </span>
       </summary>
-      <div className="border-t border-line/70">
+      <div className="border-t border-line/70 bg-surface">
         <FileList group={group} />
       </div>
     </details>
@@ -39,14 +39,14 @@ export function SectionCard({ section }: { section: Section }) {
   const openGroupsByDefault = titledGroups.length <= GROUPS_OPEN_BY_DEFAULT;
 
   return (
-    <section id={section.slug} className="scroll-mt-24">
+    <section id={section.slug} className="render-when-visible scroll-mt-24">
       {section.title && (
-        <div className="mb-2 flex items-baseline justify-between px-1">
-          <h2 className="text-lg font-semibold">{section.title}</h2>
-          <span className="text-sm text-ink-muted">{formatFileCount(section.fileCount)}</span>
+        <div className="mb-2 flex items-baseline justify-between border-b border-line pb-1.5">
+          <h2 className="text-xl font-bold">{section.title}</h2>
+          <span className="font-mono text-xs text-ink-muted">{formatFileCount(section.fileCount)}</span>
         </div>
       )}
-      <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+      <div className="border border-line bg-surface-gradient">
         {looseGroup && <FileList group={looseGroup} />}
         {titledGroups.map((group) => (
           <CollapsibleGroup key={group.title} group={group} isOpenByDefault={openGroupsByDefault} />

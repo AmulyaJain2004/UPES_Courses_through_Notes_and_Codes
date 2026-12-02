@@ -1,4 +1,4 @@
-# Contributing to UPES Notes
+# Contributing to UPES Courses through Notes and Codes
 
 Thanks for helping the next batch! Notes, lab code, class code and past papers
 (PYQs) are all welcome. Anything you add here appears on the website

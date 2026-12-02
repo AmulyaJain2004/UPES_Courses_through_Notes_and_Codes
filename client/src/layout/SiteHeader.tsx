@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 
 import { Icon } from "../components/ui/Icon";
 import { REPOSITORY_URL } from "../config/repository";
+import { SITE_NAME } from "../config/site";
 import { useTheme } from "../hooks/useTheme";
 
 const NAVIGATION_LINKS = [
@@ -13,11 +14,11 @@ const NAVIGATION_LINKS = [
 ] as const;
 
 /** Shared look for header buttons; each use adds its own display utility. */
-const HEADER_BUTTON = "h-11 items-center justify-center rounded-xl border border-line bg-surface text-ink hover:bg-surface-muted";
+const HEADER_BUTTON = "h-11 items-center justify-center border border-line bg-surface text-ink hover:bg-surface-muted";
 
 function navigationLinkClass({ isActive }: { isActive: boolean }): string {
-  const base = "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium";
-  return isActive ? `${base} bg-surface-muted text-ink` : `${base} text-ink-muted hover:text-ink`;
+  const base = "flex min-h-11 items-center border-b-2 px-3 text-[15px]";
+  return isActive ? `${base} border-accent font-semibold text-ink` : `${base} border-transparent text-ink-muted hover:text-ink`;
 }
 
 export function SiteHeader() {
@@ -26,11 +27,11 @@ export function SiteHeader() {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur supports-[backdrop-filter]:bg-surface/80">
+    <header className="sticky top-0 z-20 border-b border-line bg-surface">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5 font-bold tracking-tight">
+        <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
           <img src="/logo-64.png" alt="" width={32} height={32} className="size-8" />
-          <span className="text-lg">UPES Notes</span>
+          <span className="text-xl font-bold tracking-tight">{SITE_NAME}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
@@ -42,7 +43,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className={`${HEADER_BUTTON} hidden px-3 text-sm font-medium sm:inline-flex`}>
+          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className={`${HEADER_BUTTON} hidden px-3 font-mono text-xs uppercase tracking-wider sm:inline-flex`}>
             GitHub
           </a>
           <button
@@ -67,13 +68,13 @@ export function SiteHeader() {
       </div>
 
       {isMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Main" className="border-t border-line px-4 py-2 sm:hidden">
+        <nav id="mobile-navigation" aria-label="Main" className="flex flex-col border-t border-line px-4 py-2 sm:hidden">
           {NAVIGATION_LINKS.map((link) => (
             <NavLink key={link.route} to={link.route} end={link.route === "/"} onClick={closeMenu} className={navigationLinkClass}>
               {link.label}
             </NavLink>
           ))}
-          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-sm font-medium text-ink-muted">
+          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-ink-muted">
             GitHub
           </a>
         </nav>

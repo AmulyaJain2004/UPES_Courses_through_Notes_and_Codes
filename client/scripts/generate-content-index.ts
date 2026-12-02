@@ -3,8 +3,8 @@
  * Runs automatically before `npm run dev` and `npm run build`.
  *
  * Tree sources, in order of preference:
- *   1. GitCliTreeSource    — the local checkout (`git ls-files` + file sizes); no network.
- *   2. GitHubApiTreeSource — one call to GitHub's recursive tree API; used where the
+ *   1. GitCliTreeSource:    the local checkout (`git ls-files` + file sizes); no network.
+ *   2. GitHubApiTreeSource: one call to GitHub's recursive tree API; used where the
  *                            build has no .git folder (Vercel). Set GITHUB_TOKEN to
  *                            avoid the shared anonymous rate limit.
  * Force one with CONTENT_SOURCE=git|github.

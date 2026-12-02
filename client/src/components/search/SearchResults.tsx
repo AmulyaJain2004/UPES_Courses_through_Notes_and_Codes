@@ -13,8 +13,10 @@ function ResultRow({ result }: { result: SearchResult }) {
     return (
       <Link to={course.route} className={ROW}>
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="font-medium">{course.title}</span>
-          <span className="text-xs text-ink-muted">{course.breadcrumbs.map((crumb) => crumb.label).join(" · ") || "Collection"}</span>
+          <span className="font-semibold">{course.title}</span>
+          <span className="font-mono text-xs text-ink-muted">
+            {course.breadcrumbs.map((crumb) => crumb.label).join(" / ") || "Collection"}
+          </span>
         </span>
         {course.semesterNumber !== null && <SemesterBadge semesterNumber={course.semesterNumber} />}
         <Icon name="chevronRight" size={16} className="opacity-60" />
@@ -27,8 +29,8 @@ function ResultRow({ result }: { result: SearchResult }) {
     <a href={repositoryUrls.view(file.path)} target="_blank" rel="noopener noreferrer" className={ROW}>
       <FileTypeBadge extension={file.extension} />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="break-words text-sm font-medium">{file.displayName}</span>
-        <span className="text-xs text-ink-muted">{course.title}</span>
+        <span className="break-words font-semibold">{file.displayName}</span>
+        <span className="font-mono text-xs text-ink-muted">{course.title}</span>
       </span>
       <Icon name="external" size={16} className="opacity-60" />
     </a>
@@ -38,7 +40,7 @@ function ResultRow({ result }: { result: SearchResult }) {
 export function SearchResults({ query, results }: { query: string; results: SearchResult[] }) {
   if (results.length === 0) {
     return (
-      <p className="rounded-2xl border border-line bg-surface px-4 py-8 text-center text-ink-muted">
+      <p className="border border-line bg-surface px-4 py-8 text-center text-ink-muted">
         Nothing matches “{query}”. Try a subject name like “DBMS” or a file name.
       </p>
     );
@@ -46,10 +48,10 @@ export function SearchResults({ query, results }: { query: string; results: Sear
 
   return (
     <section aria-label="Search results" className="flex flex-col gap-2">
-      <p className="px-1 text-sm text-ink-muted" aria-live="polite">
+      <p className="font-mono text-xs uppercase tracking-wider text-ink-muted" aria-live="polite">
         {results.length === 1 ? "1 result" : `${results.length} results`}
       </p>
-      <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface">
+      <ul className="divide-y divide-line border border-line bg-surface-gradient">
         {results.map((result) => (
           <li key={result.key}>
             <ResultRow result={result} />
