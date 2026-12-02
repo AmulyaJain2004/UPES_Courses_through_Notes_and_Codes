@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { API_BASE_URL } from "../config/api";
+import { submitContactForm } from "../services/contactService";
+
+const EMPTY_CONTACT_FORM = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  website: "",
+};
 
 function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY_CONTACT_FORM);
 
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,43 +27,15 @@ function Contact() {
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
-    const url = `${API_BASE_URL}/contact/`;
-    console.log("Contact - Posting to:", url);
-
     try {
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setStatus({
-          type: "success",
-          message: data.message || "Message sent successfully!",
-        });
-        // Reset form
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-      } else {
-        setStatus({
-          type: "error",
-          message: data.error || "Failed to send message. Please try again.",
-        });
-      }
-    } catch (error) {
+      const response = await submitContactForm(formData);
       setStatus({
-        type: "error",
-        message: "Network error. Please check your connection and try again.",
+        type: "success",
+        message: response.message || "Message sent successfully!",
       });
+      setFormData(EMPTY_CONTACT_FORM);
+    } catch (error) {
+      setStatus({ type: "error", message: error.message });
     } finally {
       setIsSubmitting(false);
     }
@@ -137,6 +112,19 @@ function Contact() {
               )}
 
               <form onSubmit={handleSubmit} className="contact-form">
+                <div className="form-honeypot" aria-hidden="true">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
                   <input

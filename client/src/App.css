@@ -2541,3 +2541,37 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Interactive headers are <button>s for keyboard/screen-reader access.
+   :where() keeps specificity at zero so the class rules above still win.
+   --------------------------------------------------------------------------- */
+:where(button.year-header, button.folder-header) {
+  appearance: none;
+  width: 100%;
+  border: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.folder-status {
+  margin: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.folder-status-error {
+  color: #c62828;
+  opacity: 1;
+}
+
+/* Honeypot field on the contact form: hidden from people, visible to bots. */
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -26,3 +26,9 @@ This repository includes materials for the following programming courses:
 ## Access Notes(will add and update soon) directly from Website
 
 ## More Updates in the Repo coming soon...
+
+## License
+
+- Code: [MIT](LICENSE)
+- Original notes: [CC BY-SA 4.0](LICENSE-CONTENT.md)
+- Faculty slides, the syllabus and other third-party files belong to their authors; see [LICENSE-CONTENT.md](LICENSE-CONTENT.md#third-party-material).
