@@ -133,7 +133,7 @@ describe("study prompt", () => {
     const prompt = buildStudyPrompt(course);
     expect(prompt).toContain("**Object Oriented Programming (Java)**");
     expect(prompt).toContain("Semester: Semester 4");
-    expect(prompt).not.toMatch(/—|–/);
+    expect(prompt).not.toMatch(/\u2014|\u2013/);
   });
 
   it("gets a file name from the subject title", () => {
