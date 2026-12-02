@@ -11,13 +11,13 @@ import { formatFileCount } from "../utils/format";
 import { NotFoundPage } from "./NotFoundPage";
 
 const HERO_LINK =
-  "inline-flex min-h-10 items-center gap-1.5 border border-white/30 px-3 font-mono text-xs uppercase tracking-wider hover:bg-white/10";
+  "inline-flex min-h-10 items-center gap-1.5 border border-white/30 px-3 text-xs uppercase tracking-wider hover:bg-white/10";
 
 function Breadcrumbs({ course }: { course: Course }) {
   const crumbs = [{ label: "Browse", route: "/" }, ...course.breadcrumbs];
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-1 font-mono text-xs uppercase tracking-wider opacity-80">
+      <ol className="flex flex-wrap items-center gap-1 text-xs uppercase tracking-wider opacity-80">
         {crumbs.map((crumb, index) => (
           <li key={crumb.route} className="flex items-center gap-1">
             {index > 0 && <Icon name="chevronRight" size={12} className="opacity-60" />}
@@ -65,12 +65,12 @@ export function CoursePage() {
     <article className="flex flex-col gap-8">
       <header className="-mx-4 -mt-6 flex flex-col gap-4 bg-hero px-5 py-7 sm:mx-0 sm:mt-0 sm:px-8 sm:py-9">
         <Breadcrumbs course={course} />
-        <h1 className="text-4xl font-bold leading-tight">{course.title}</h1>
+        <h1 className="text-3xl font-bold leading-tight">{course.title}</h1>
         <div className="flex flex-wrap items-center gap-2">
           {course.semesterNumber !== null && (
-            <span className="font-mono text-xs uppercase tracking-wider opacity-80">{course.semesterTitle}</span>
+            <span className="text-xs uppercase tracking-wider opacity-80">{course.semesterTitle}</span>
           )}
-          <span className="font-mono text-xs uppercase tracking-wider opacity-80">
+          <span className="text-xs uppercase tracking-wider opacity-80">
             {course.semesterNumber !== null && "· "}
             {formatFileCount(course.fileCount)}
           </span>

@@ -10,8 +10,8 @@
  * and keyboard focus. Components only use these names, never raw colours.
  */
 @theme {
-  --font-serif: "Times New Roman", Times, "Liberation Serif", "Noto Serif", serif;
-  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* One typeface everywhere: each device's own monospace font, so nothing is downloaded. */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", "Liberation Mono", Menlo, monospace;
 
   --color-page: #f6f3ea;
   --color-surface: #fbf9f4;
@@ -102,8 +102,9 @@
   }
 
   body {
-    @apply bg-page font-serif text-ink antialiased;
-    font-size: 1.0625rem;
+    @apply bg-page font-mono text-ink antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.65;
   }
 
   :focus-visible {

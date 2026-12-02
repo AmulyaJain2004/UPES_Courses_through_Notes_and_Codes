@@ -14,7 +14,7 @@ function ResultRow({ result }: { result: SearchResult }) {
       <Link to={course.route} className={ROW}>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="font-semibold">{course.title}</span>
-          <span className="font-mono text-xs text-ink-muted">
+          <span className="text-xs text-ink-muted">
             {course.breadcrumbs.map((crumb) => crumb.label).join(" / ") || "Collection"}
           </span>
         </span>
@@ -30,7 +30,7 @@ function ResultRow({ result }: { result: SearchResult }) {
       <FileTypeBadge extension={file.extension} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="break-words font-semibold">{file.displayName}</span>
-        <span className="font-mono text-xs text-ink-muted">{course.title}</span>
+        <span className="text-xs text-ink-muted">{course.title}</span>
       </span>
       <Icon name="external" size={16} className="opacity-60" />
     </a>
@@ -48,7 +48,7 @@ export function SearchResults({ query, results }: { query: string; results: Sear
 
   return (
     <section aria-label="Search results" className="flex flex-col gap-2">
-      <p className="font-mono text-xs uppercase tracking-wider text-ink-muted" aria-live="polite">
+      <p className="text-xs uppercase tracking-wider text-ink-muted" aria-live="polite">
         {results.length === 1 ? "1 result" : `${results.length} results`}
       </p>
       <ul className="divide-y divide-line border border-line bg-surface-gradient">

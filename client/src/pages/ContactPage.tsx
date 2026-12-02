@@ -13,8 +13,8 @@ type SubmissionStatus =
   | { state: "failed"; message: string };
 
 const FIELD_CLASS =
-  "w-full border border-line-strong bg-surface px-3.5 py-3 text-[17px] outline-none focus:border-accent disabled:opacity-60";
-const LABEL_CLASS = "flex flex-col gap-1.5 font-mono text-xs uppercase tracking-wider text-ink-muted";
+  "w-full border border-line-strong bg-surface px-3.5 py-3 text-[15px] outline-none focus:border-accent disabled:opacity-60";
+const LABEL_CLASS = "flex flex-col gap-1.5 text-xs uppercase tracking-wider text-ink-muted";
 
 export function ContactPage() {
   useDocumentTitle("Contact");
@@ -42,9 +42,9 @@ export function ContactPage() {
   return (
     <div className="flex flex-col gap-10">
       <header className="-mx-4 -mt-6 flex flex-col gap-3 bg-hero px-5 py-8 sm:mx-0 sm:mt-0 sm:px-10 sm:py-10">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-75">Get in touch</p>
-        <h1 className="text-4xl font-bold">Contact</h1>
-        <p className="max-w-2xl text-lg leading-relaxed opacity-85">
+        <p className="text-xs uppercase tracking-[0.2em] opacity-75">Get in touch</p>
+        <h1 className="text-3xl font-bold">Contact</h1>
+        <p className="max-w-2xl text-base leading-relaxed opacity-85">
           Found a mistake, want a subject added, or have material to share? Send a message and you'll get a reply by email.
         </p>
       </header>
@@ -59,20 +59,20 @@ export function ContactPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           <label className={LABEL_CLASS}>
             Name
-            <input name="name" required maxLength={100} autoComplete="name" value={contactSubmission.name} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
+            <input name="name" required maxLength={100} autoComplete="name" value={contactSubmission.name} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} normal-case tracking-normal text-ink`} />
           </label>
           <label className={LABEL_CLASS}>
             Email
-            <input name="email" type="email" required maxLength={254} autoComplete="email" value={contactSubmission.email} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
+            <input name="email" type="email" required maxLength={254} autoComplete="email" value={contactSubmission.email} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} normal-case tracking-normal text-ink`} />
           </label>
         </div>
         <label className={LABEL_CLASS}>
           Subject
-          <input name="subject" required maxLength={150} value={contactSubmission.subject} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
+          <input name="subject" required maxLength={150} value={contactSubmission.subject} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} normal-case tracking-normal text-ink`} />
         </label>
         <label className={LABEL_CLASS}>
           Message
-          <textarea name="message" required maxLength={5000} rows={6} value={contactSubmission.message} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} font-serif normal-case tracking-normal text-ink`} />
+          <textarea name="message" required maxLength={5000} rows={6} value={contactSubmission.message} onChange={updateField} disabled={isSending} className={`${FIELD_CLASS} normal-case tracking-normal text-ink`} />
         </label>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -21,7 +21,7 @@ export function SearchBox({ query, onQueryChange }: SearchBoxProps) {
           placeholder="Search subjects, topics, files"
           autoComplete="off"
           enterKeyHint="search"
-          className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-ink-muted"
+          className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-ink-muted"
         />
       </div>
     </form>

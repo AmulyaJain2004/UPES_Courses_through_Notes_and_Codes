@@ -17,7 +17,7 @@ const NAVIGATION_LINKS = [
 const HEADER_BUTTON = "h-11 items-center justify-center border border-line bg-surface text-ink hover:bg-surface-muted";
 
 function navigationLinkClass({ isActive }: { isActive: boolean }): string {
-  const base = "flex min-h-11 items-center border-b-2 px-3 text-[15px]";
+  const base = "flex min-h-11 items-center border-b-2 px-3 text-sm";
   return isActive ? `${base} border-accent font-semibold text-ink` : `${base} border-transparent text-ink-muted hover:text-ink`;
 }
 
@@ -31,7 +31,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" onClick={closeMenu} className="flex items-center gap-2.5">
           <img src="/logo-64.png" alt="" width={32} height={32} className="size-8" />
-          <span className="text-xl font-bold tracking-tight">{SITE_NAME}</span>
+          <span className="text-lg font-bold tracking-tight">{SITE_NAME}</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 sm:flex">
@@ -43,7 +43,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className={`${HEADER_BUTTON} hidden px-3 font-mono text-xs uppercase tracking-wider sm:inline-flex`}>
+          <a href={REPOSITORY_URL} target="_blank" rel="noopener noreferrer" className={`${HEADER_BUTTON} hidden px-3 text-xs uppercase tracking-wider sm:inline-flex`}>
             GitHub
           </a>
           <button

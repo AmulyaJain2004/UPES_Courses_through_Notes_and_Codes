@@ -21,7 +21,7 @@ function CollapsibleGroup({ group, isOpenByDefault }: { group: FileGroup; isOpen
     <details open={isOpenByDefault} className="group/details border-t border-line first:border-t-0">
       <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2 hover:bg-surface-muted">
         <span className="font-semibold">{group.title}</span>
-        <span className="flex items-center gap-2 font-mono text-xs text-ink-muted">
+        <span className="flex items-center gap-2 text-xs text-ink-muted">
           {formatFileCount(group.files.length)}
           <Icon name="chevronDown" size={16} className="group-open/details:rotate-180" />
         </span>
@@ -42,8 +42,8 @@ export function SectionCard({ section }: { section: Section }) {
     <section id={section.slug} className="render-when-visible scroll-mt-24">
       {section.title && (
         <div className="mb-2 flex items-baseline justify-between border-b border-line pb-1.5">
-          <h2 className="text-xl font-bold">{section.title}</h2>
-          <span className="font-mono text-xs text-ink-muted">{formatFileCount(section.fileCount)}</span>
+          <h2 className="text-lg font-bold">{section.title}</h2>
+          <span className="text-xs text-ink-muted">{formatFileCount(section.fileCount)}</span>
         </div>
       )}
       <div className="border border-line bg-surface-gradient">

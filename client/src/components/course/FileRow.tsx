@@ -16,7 +16,7 @@ export function FileRow({ file }: { file: RepositoryFile }) {
       >
         <FileTypeBadge extension={file.extension} />
         <span className="min-w-0 flex-1 break-words">{file.displayName}</span>
-        <span className="shrink-0 font-mono text-xs text-ink-muted">{formatFileSize(file.sizeBytes)}</span>
+        <span className="shrink-0 text-xs text-ink-muted">{formatFileSize(file.sizeBytes)}</span>
       </a>
       <a
         href={repositoryUrls.download(file.path)}
