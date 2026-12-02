@@ -1,45 +1,72 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Dark mode follows a `dark` class on <html>, set before first paint in index.html. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Light is the calm "Study Desk" look; dark is the
+ * high-contrast "Night Shift" look. Components only use these names
+ * (bg-page, text-ink, border-line, …), never raw colours.
+ */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+
+  --color-page: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f3f6;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d1d5db;
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+  --color-accent: #2457d6;
+  --color-accent-ink: #1a3fa0;
+  --color-accent-soft: #e8eefc;
+  --color-on-accent: #ffffff;
+  --color-warning-soft: #fef3c7;
+  --color-warning-ink: #92400e;
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow-x: hidden;
+.dark {
+  --color-page: #0e0f13;
+  --color-surface: #17191f;
+  --color-surface-muted: #1f2128;
+  --color-line: #2a2d35;
+  --color-line-strong: #3a3d47;
+  --color-ink: #f4f4f5;
+  --color-ink-muted: #a1a1aa;
+  --color-accent: #c6f432;
+  --color-accent-ink: #c6f432;
+  --color-accent-soft: rgb(198 244 50 / 0.12);
+  --color-on-accent: #0e0f13;
+  --color-warning-soft: rgb(251 191 36 / 0.14);
+  --color-warning-ink: #fcd34d;
 }
 
-body {
-  font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out;
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Native <details> markers are replaced by our own chevron. */
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
 }
