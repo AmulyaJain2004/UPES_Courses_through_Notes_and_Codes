@@ -1,0 +1,11 @@
+/* The whole site's styling. Keep it small: readable text, nothing decorative. */
+body { font: 16px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+header, footer { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: 0.5rem 0; }
+header { border-bottom: 1px solid; }
+footer { border-top: 1px solid; margin-top: 3rem; font-size: 0.875rem; }
+nav { display: flex; gap: 1rem; }
+input, textarea, button { font: inherit; width: 100%; box-sizing: border-box; }
+button { width: auto; padding: 0.25rem 1rem; }
+form div { margin-bottom: 1rem; }
+.errorlist { color: #b00020; }
+.honeypot { position: absolute; left: -10000px; }

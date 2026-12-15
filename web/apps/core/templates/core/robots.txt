@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /{{ admin_url_path }}
+Sitemap: {{ request.scheme }}://{{ request.get_host }}{% url "sitemap" %}

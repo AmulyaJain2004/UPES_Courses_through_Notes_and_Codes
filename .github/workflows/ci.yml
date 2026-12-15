@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       server: ${{ steps.filter.outputs.server }}
+      web: ${{ steps.filter.outputs.web }}
       client: ${{ steps.filter.outputs.client }}
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +34,54 @@ jobs:
             server:
               - 'server/**'
               - '.github/workflows/ci.yml'
-            client:
+            web:
+              - 'web/**'
+              - '.github/workflows/ci.yml'
+            web:
+    name: Web (Django site)
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    env:
+      SECRET_KEY: ci-only-secret-key-not-used-anywhere-else-0123456789abcdefghijkl
+      ALLOWED_HOSTS: example.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: web/uv.lock
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Check formatting
+        run: uv run ruff format --check .
+
+      - name: No missing migrations
+        run: uv run python manage.py makemigrations --check --dry-run
+
+      - name: Django deploy checks
+        run: uv run python manage.py check --deploy --fail-level WARNING
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+
+      - name: Collect static files
+        run: uv run python manage.py collectstatic --noinput
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.prod
+
+      - name: Tests
+        run: uv run python manage.py test
+
+  client:
     name: Client (maintenance page)
     needs: changes
     if: needs.changes.outputs.client == 'true'

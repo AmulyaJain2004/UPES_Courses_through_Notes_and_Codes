@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Contact | {{ site.name }}{% endblock %}
+{% block content %}
+<h1>Contact</h1>
+<p>Found a mistake, or want to help? Send a message.</p>
+<form method="post" action="{% url 'contact:form' %}" novalidate>
+{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form.visible_fields_for_people %}{{ field.as_field_group }}{% endfor %}
+<div class="honeypot" aria-hidden="true">{{ form.website.as_field_group }}</div>
+<button type="submit">Send</button>
+</form>
+{% endblock %}
