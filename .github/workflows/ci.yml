@@ -78,11 +78,16 @@ jobs:
         env:
           DJANGO_SETTINGS_MODULE: config.settings.prod
 
+      - name: Content loads
+        run: uv run python manage.py migrate --noinput && uv run python manage.py sync_content
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.dev
+
       - name: Tests
         run: uv run python manage.py test
 
   client:
-    name: Client (maintenance page)
+    name: Static site build (Vercel)
     needs: changes
     if: needs.changes.outputs.client == 'true'
     runs-on: ubuntu-latest
@@ -96,8 +101,16 @@ jobs:
         with:
           node-version: 22
 
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: web/uv.lock
+
       - name: Build
         run: npm run build
 
-      - name: Page exists
-        run: test -f dist/index.html
+      - name: Pages exist
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/semester-3/index.html

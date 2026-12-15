@@ -1,0 +1,44 @@
+# Deployment
+
+Two free hosts, one domain:
+
+| Host | Serves | Why |
+| ---- | ------ | --- |
+| Vercel | Every catalog and note page, as static HTML built from `web/` | Instant from a CDN, never sleeps |
+| Render | Django itself: `/contact/` and `/search/` (and Ask, later) | Needs a server; Vercel forwards these paths |
+
+Visitors only ever see the Vercel address. Render's free tier sleeps after about
+15 idle minutes, so the first contact or search after a quiet spell takes 30 to
+60 seconds; browsing never does.
+
+## Vercel (project root: `client/`)
+
+`client/build.mjs` installs uv if needed and runs
+`manage.py build_static_site --output dist` with `config.settings.build`.
+`client/vercel.json` forwards `/contact/` and `/search/` to Render and sets the
+security headers. Every push to `main` rebuilds the site, including content
+changes. Project settings: framework "Other", build command `npm run build`,
+output directory `dist`, and "Include files outside the root directory" on.
+
+## Render (root directory: `web/`)
+
+`render.yaml` describes the service. To point the existing service at the new
+site instead of creating one, set in its dashboard:
+
+- Root directory: `web`
+- Build command: `pip install uv && uv sync --locked --no-dev && uv run --no-sync python manage.py collectstatic --noinput && uv run --no-sync python manage.py migrate --noinput && uv run --no-sync python manage.py sync_content`
+- Start command: `uv run --no-sync gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2`
+- Health check path: `/health/`
+- Environment: `PYTHON_VERSION=3.13`, `DJANGO_SETTINGS_MODULE=config.settings.prod`,
+  `SECRET_KEY`, `ALLOWED_HOSTS=<render host>`,
+  `CSRF_TRUSTED_ORIGINS=https://<vercel host>`, `NUM_PROXIES=2`, and the
+  `EMAIL_*` / `CONTACT_NOTIFICATION_EMAIL` values from `web/.env.example`.
+
+The database is a SQLite file rebuilt from `content/` on every deploy, so the
+free tier needs no database service. A real database (Postgres with pgvector)
+arrives with Ask/RAG and accounts.
+
+## If you change a host name
+
+Update `PUBLIC_SITE_URL` (default in `web/config/settings/base.py`), the two
+rewrite destinations in `client/vercel.json`, and the Render environment above.
