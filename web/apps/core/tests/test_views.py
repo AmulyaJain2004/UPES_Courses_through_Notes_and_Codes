@@ -1,5 +1,5 @@
 from django.core.cache import cache
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 
@@ -17,10 +17,10 @@ class RobotsTxtViewTests(SimpleTestCase):
         self.assertContains(response, "Disallow: /admin/")
 
 
-class SitemapTests(SimpleTestCase):
+class SitemapTests(TestCase):
     def test_lists_the_static_pages(self):
         response = self.client.get(reverse("sitemap"))
-        for url_name in ("pages:home", "pages:about", "contact:form"):
+        for url_name in ("catalog:home", "pages:about", "contact:form"):
             self.assertContains(response, f"http://testserver{reverse(url_name)}</loc>")
 
 
@@ -36,7 +36,7 @@ class SecurityHeaderTests(SimpleTestCase):
         cache.clear()
 
     def test_pages_forbid_all_scripts_and_framing(self):
-        response = self.client.get(reverse("pages:home"))
+        response = self.client.get(reverse("pages:about"))
         policy = response["Content-Security-Policy"]
         self.assertIn("script-src 'none'", policy)
         self.assertIn("frame-ancestors 'none'", policy)

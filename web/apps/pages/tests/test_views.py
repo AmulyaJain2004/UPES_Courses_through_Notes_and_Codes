@@ -7,7 +7,7 @@ MAX_PAGE_BYTES = 8 * 1024
 
 
 class StaticPageTests(SimpleTestCase):
-    url_names = ("pages:home", "pages:about", "contact:form")
+    url_names = ("pages:about", "contact:form")
 
     def setUp(self):
         cache.clear()

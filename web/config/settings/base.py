@@ -25,6 +25,14 @@ SITE_FULL_NAME = "UPES Courses through Notes and Codes"
 SITE_DESCRIPTION = "Course notes for UPES B.Tech CSE, by year, semester, subject and unit."
 SOURCE_REPOSITORY_URL = "https://github.com/AmulyaJain2004/UPES_Courses_through_Notes_and_Codes"
 
+# Where visitors reach the site. Static pages are built for this address.
+PUBLIC_SITE_URL = env(
+    "PUBLIC_SITE_URL", default="https://upes-courses-through-notes-and-code.vercel.app"
+)
+
+# The content repository folder: catalog YAML and note Markdown.
+CONTENT_DIR = Path(env("CONTENT_DIR", default=str(BASE_DIR.parent / "content")))
+
 # ---------------------------------------------------------------------------
 # Core
 # ---------------------------------------------------------------------------
@@ -32,6 +40,8 @@ SOURCE_REPOSITORY_URL = "https://github.com/AmulyaJain2004/UPES_Courses_through_
 DEBUG = False
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 ADMIN_URL_PATH = env("ADMIN_URL_PATH", default="admin/")
+# The static site host forwards form posts here, so trust its origin for CSRF.
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -42,6 +52,10 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
     "apps.core",
+    "apps.catalog",
+    "apps.notes",
+    "apps.content",
+    "apps.search",
     "apps.pages",
     "apps.contact",
 ]

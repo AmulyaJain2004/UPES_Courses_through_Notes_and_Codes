@@ -6,17 +6,24 @@
 <title>{% block title %}{{ site.name }}{% endblock %}</title>
 <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
+{% block extra_head %}{% endblock %}
 <link rel="icon" href="{% static 'favicon-32.png' %}">
 </head>
 <body>
 <header>
-<a href="{% url 'pages:home' %}"><strong>{{ site.name }}</strong></a>
+<a href="{% url 'catalog:home' %}"><strong>{{ site.name }}</strong></a>
 <nav aria-label="Main">
-<a href="{% url 'pages:home' %}">Home</a>
+<a href="{% url 'catalog:home' %}">Courses</a>
 <a href="{% url 'pages:about' %}">About</a>
 <a href="{% url 'contact:form' %}">Contact</a>
 </nav>
+<form class="search" role="search" method="get" action="{% url 'search:results' %}">
+<label for="site-search">Search</label>
+<input id="site-search" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="Course, unit or topic">
+<button type="submit">Search</button>
+</form>
 </header>
+{% block breadcrumbs %}{% endblock %}
 <main>
 {% block content %}{% endblock %}
 </main>

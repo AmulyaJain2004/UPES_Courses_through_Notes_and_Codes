@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ site.full_name }}</h1>
+<p>{{ site.description }} Programme: B.Tech CSE with specialization, batch 2023-2027.</p>
+{% for year, semesters in years %}
+<h2>Year {{ year }}</h2>
+<ul>
+{% for semester in semesters %}
+<li><a href="{% url 'catalog:semester' semester.number %}">Semester {{ semester.number }}</a>: {{ semester.course_count }} courses, notes for {{ semester.noted_unit_count }} of {{ semester.unit_count }} units</li>
+{% endfor %}
+</ul>
+{% endfor %}
+<h2>Specializations</h2>
+<ul>
+{% for specialization in specializations %}
+<li><a href="{{ specialization.get_absolute_url }}">{{ specialization.name }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ course.name }}: all notes | {{ site.name }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/code.css' %}"><meta name="robots" content="noindex">{% endblock %}
+{% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=course.semester %}{% endblock %}
+{% block content %}
+<h1>{{ course.name }}</h1>
+<p class="no-print">To save as PDF, use your browser's Print and choose "Save as PDF".</p>
+{% for unit in noted_units %}
+<article class="print-unit">
+<h1>Unit {{ unit.number }}: {{ unit.title }}</h1>
+{% include "notes/note_meta.html" with note=unit.note %}
+<div class="note">{{ unit.note.body_html|safe }}</div>
+</article>
+{% endfor %}
+{% endblock %}

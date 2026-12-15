@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ specialization.name }} | {{ site.name }}{% endblock %}
+{% block breadcrumbs %}{% include "partials/breadcrumbs.html" %}{% endblock %}
+{% block content %}
+<h1>{{ specialization.name }}</h1>
+<p>Specialization courses, by semester.</p>
+{% for semester, courses in semesters %}
+<h2><a href="{% url 'catalog:semester' semester %}">Semester {{ semester }}</a></h2>
+{% include "partials/course_table.html" %}
+{% endfor %}
+{% endblock %}
