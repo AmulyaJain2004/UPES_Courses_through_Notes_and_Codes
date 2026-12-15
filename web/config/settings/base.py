@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "anymail",
     "apps.core",
     "apps.catalog",
     "apps.notes",
@@ -165,6 +166,12 @@ SECURE_CSP = {
 
 # ---------------------------------------------------------------------------
 # Email (contact form)
+#
+# Render's free tier blocks outgoing SMTP (ports 25, 465, 587), so production
+# sends through an email provider's HTTPS API with django-anymail, e.g.
+#   EMAIL_BACKEND=anymail.backends.resend.EmailBackend  + RESEND_API_KEY
+#   EMAIL_BACKEND=anymail.backends.brevo.EmailBackend   + BREVO_API_KEY
+# SMTP (the default) still works locally and on hosts that allow it.
 # ---------------------------------------------------------------------------
 
 EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.smtp.EmailBackend")
@@ -174,7 +181,12 @@ EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_TIMEOUT = env.int("EMAIL_TIMEOUT", default=10)
-DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+ANYMAIL = {
+    "RESEND_API_KEY": env("RESEND_API_KEY", default=""),
+    "BREVO_API_KEY": env("BREVO_API_KEY", default=""),
+    "REQUESTS_TIMEOUT": EMAIL_TIMEOUT,
+}
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default=EMAIL_HOST_USER)
 CONTACT_NOTIFICATION_EMAIL = env("CONTACT_NOTIFICATION_EMAIL", default=EMAIL_HOST_USER)
 CONTACT_SUBMISSION_RATE = env("CONTACT_SUBMISSION_RATE", default="5/hour")
 
