@@ -1,0 +1,74 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 1
+courses:
+  - code: CSEG1126
+    name: Linux Lab
+    kind: lab
+    credits: 2
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 4}
+  - code: CSEG1025
+    name: Programming in C
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Computing, hours: 6}
+      - {number: 2, title: C Programming Fundamentals, hours: 6}
+      - {number: 3, title: Array and Function, hours: 6}
+      - {number: 4, title: Structures and Pointers, hours: 7}
+      - {number: 5, title: "File handling, Memory management", hours: 6}
+      - {number: 6, title: "Preprocessor, Macro, Static and Shared Library", hours: 8}
+      - {number: 7, title: Multithreading and Optimization, hours: 6}
+  - code: CSEG1125
+    name: Programming in C Lab
+    kind: lab
+    credits: 2
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 4}
+  - code: CSEG1027
+    name: Problem Solving
+    kind: theory
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Thinking on a problem, hours: 7}
+      - {number: 2, title: Investigating problems, hours: 8}
+      - {number: 3, title: Crossover tactics, hours: 7}
+      - {number: 4, title: Combinatorics, hours: 8}
+  - code: MATH1059
+    name: Advanced Engineering Mathematics 1
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 3, tutorial: 1, practical: 0}
+    units:
+      - {number: 1, title: Differential Calculus, hours: 12}
+      - {number: 2, title: Integral Calculus, hours: 12}
+      - {number: 3, title: Vector Algebra and Calculus, hours: 12}
+      - {number: 4, title: Linear Differential Equations with Visualizations, hours: 13}
+      - {number: 5, title: Non-Linear Differential Equations with Visualizations, hours: 10}
+  - code: PHYS1032
+    name: Physics for Computer Engineers
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: "Lasers & Fibre Optics", hours: 14}
+      - {number: 2, title: Electro-Magnetics, hours: 16}
+      - {number: 3, title: Quantum Mechanics, hours: 15}
+      - {number: 4, title: Semiconductor Physics, hours: 15}
+  - code: PHYS1132
+    name: Physics Lab for Computer Engineers
+    kind: theory
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: SSEN0101
+    name: Environment Sustainability and Climate Change
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: SLLS0101
+    name: Living Conversations
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}

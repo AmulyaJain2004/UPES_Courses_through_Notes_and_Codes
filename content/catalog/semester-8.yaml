@@ -1,0 +1,22 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 8
+courses:
+  - code: CSEG4038
+    name: IT Ethical Practices
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to IT Ethics, hours: 5}
+      - {number: 2, title: Ethical Considerations in Artificial Intelligence (AI), hours: 6}
+      - {number: 3, title: Ethical Issues in Cybersecurity, hours: 8}
+      - {number: 4, title: Secure Coding Practices, hours: 8}
+      - {number: 5, title: Intellectual Property Rights (IPR) and Copyright in IT, hours: 10}
+      - {number: 6, title: Ethical Issues in the Metaverse, hours: 10}
+  - code: PROJ4146
+    name: Capstone Project - Phase-2
+    kind: project
+    credits: 5
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 0}

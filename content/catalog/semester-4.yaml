@@ -1,0 +1,238 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 4
+courses:
+  - code: CSEG2065
+    name: Data Communication and Networks
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Basic of Computer Networking and Technologies, hours: 9}
+      - {number: 2, title: Data Link Layer - Part 1, hours: 9}
+      - {number: 3, title: Data Link Layer - Part 2, hours: 8}
+      - {number: 4, title: Network Layer, hours: 10}
+      - {number: 5, title: Transport Layer, hours: 9}
+  - code: CSEG2165
+    name: Data Communication and Networks Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: CSEG2020
+    name: Object Oriented Programming
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to OOPs, hours: 5}
+      - {number: 2, title: "Classes, Inheritance, Packages and Interfaces", hours: 8}
+      - {number: 3, title: "Nested Classes, Exceptions, Multithreading & IO Streams", hours: 8}
+      - {number: 4, title: "Generics, Lambdas, GUI Swing & Database Connectivity", hours: 8}
+      - {number: 5, title: Collections and Wrapper Class, hours: 6}
+      - {number: 6, title: Capstone Project, hours: 10}
+  - code: CSEG2120
+    name: Object Oriented Programming Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: CSEG2064
+    name: Software Engineering
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Software Engineering, hours: 7}
+      - {number: 2, title: Requirements Modelling and Design, hours: 9}
+      - {number: 3, title: Software Reliability, hours: 9}
+      - {number: 4, title: "Software Testing, metrics and Quality Assurance", hours: 10}
+      - {number: 5, title: Software Quality and Risk Management, hours: 10}
+  - code: MATH2059
+    name: Linear Algebra
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Linear Algebra, hours: 1}
+      - {number: 2, title: System of Linear Equations, hours: 8}
+      - {number: 3, title: Vector Spaces and Linear Transformation, hours: 12}
+      - {number: 4, title: Eigenvalues and Eigenvectors, hours: 8}
+      - {number: 5, title: Singular value decomposition, hours: 8}
+      - {number: 6, title: Applications of Linear Algebra, hours: 8}
+  - code: SLLS2004
+    name: Indian Constitution
+    kind: life-skills
+    credits: 0
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 0}
+  - code: EMPL002
+    name: EDGE-SoftSkills
+    kind: life-skills
+    credits: 0
+    hours_per_week: {lecture: 1, tutorial: 0, practical: 0}
+  - code: CSAI2016P
+    name: Applied Machine Learning
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [aiml]
+    units:
+      - {number: 1, title: Introduction, hours: 3}
+      - {number: 2, title: Loss functions, hours: 3}
+      - {number: 3, title: Optimizer function, hours: 6}
+      - {number: 4, title: Data Preprocessing, hours: 10}
+      - {number: 5, title: Regression, hours: 12}
+      - {number: 6, title: Classification, hours: 14}
+      - {number: 7, title: Clustering Techniques, hours: 12}
+  - code: CSAI2116P
+    name: Applied Machine Learning Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [aiml]
+  - code: CSDV2009P
+    name: DevOps Fundamentals and SCM
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [devops]
+    units:
+      - {number: 1, title: Introduction to DevOps, hours: 12}
+      - {number: 2, title: Continuous Integration and Build Automation, hours: 12}
+      - {number: 3, title: Monitoring and Security, hours: 6}
+      - {number: 4, title: SCM and GIT Fundamentals, hours: 12}
+      - {number: 5, title: Advanced GIT and Subversion (SVN) 1, hours: 2}
+      - {number: 6, title: "SCM: Systems, Practices, and Integration", hours: 6}
+  - code: CSDV2109P
+    name: DevOps Fundamentals and SCM Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [devops]
+  - code: CSVT2010P
+    name: Cloud Computing Fundamentals
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cloud-computing]
+    units:
+      - {number: 1, title: Introduction to Virtualization, hours: 10}
+      - {number: 2, title: Server and Storage Virtualization, hours: 10}
+      - {number: 3, title: Network and Application Virtualization, hours: 8}
+      - {number: 4, title: Introduction to Cloud Computing, hours: 12}
+      - {number: 5, title: Cloud Computing Service and Deployment Models, hours: 12}
+      - {number: 6, title: Cloud Workloads, hours: 8}
+  - code: CSVT2109P
+    name: Cloud Computing Fundamentals Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cloud-computing]
+  - code: CSFS2003P
+    name: Frontend Development
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [full-stack]
+    units:
+      - {number: 1, title: "Introduction to Frontend Development, Web Design", hours: 12}
+      - {number: 2, title: JavaScript and Web Optimization, hours: 12}
+      - {number: 3, title: "Frontend: Building and Testing", hours: 12}
+      - {number: 4, title: JSX and Redux, hours: 12}
+      - {number: 5, title: Web Security, hours: 12}
+  - code: CSFS2101P
+    name: Frontend Development Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [full-stack]
+  - code: CSSF2014P
+    name: Information Technology and Cyber Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cyber-security]
+    units:
+      - {number: 1, title: "Overview & Fundamentals of Information Security", hours: 12}
+      - {number: 2, title: Types of Cyber Crimes, hours: 12}
+      - {number: 3, title: "IT Security Planning, Audit & Compliance", hours: 12}
+      - {number: 4, title: "Introduction to Network Security & Data Privacy", hours: 12}
+      - {number: 5, title: Introduction to Physical Security, hours: 12}
+  - code: CSSF2114P
+    name: Information Technology and Cyber Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cyber-security]
+  - code: CSBD2010P
+    name: Big Data Overview and Ingestion
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [big-data]
+    units:
+      - {number: 1, title: Introduction to Big Data, hours: 10}
+      - {number: 2, title: Real World Applications and Use cases, hours: 8}
+      - {number: 3, title: Big Data Ecosystem, hours: 12}
+      - {number: 4, title: Data Ingestion in Big data, hours: 10}
+      - {number: 5, title: Batch Ingestion in Big data, hours: 10}
+      - {number: 6, title: Real-Time Ingestion in Big Data, hours: 10}
+  - code: CSBD2110P
+    name: Big Data Overview and Ingestion Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [big-data]
+  - code: CSDS2001P
+    name: Fundamentals of Data Science
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [data-science]
+    units:
+      - {number: 1, title: Introduction to Data Science, hours: 8}
+      - {number: 2, title: Probability and statistics for Data Science, hours: 12}
+      - {number: 3, title: "Data, Data Sources and Visualization", hours: 15}
+      - {number: 4, title: Feature Engineering and Optimization, hours: 10}
+      - {number: 5, title: Supervised and unsupervised learning, hours: 10}
+      - {number: 6, title: Data Analysis Tool, hours: 5}
+  - code: CSDS2101P
+    name: Fundamentals of Data Science Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [data-science]
+  - code: CSGG2110P
+    name: "Introduction to IoT, Sensors and Microcontrollers"
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [iot]
+    units:
+      - {number: 1, title: IoT Introduction, hours: 12}
+      - {number: 2, title: IoT Programming Platforms, hours: 12}
+      - {number: 3, title: Sensors and Actuators with Arduino, hours: 10}
+      - {number: 4, title: Sensor and Instrumentation, hours: 14}
+      - {number: 5, title: Popular Microcontrollers for IoT, hours: 12}
+  - code: CSIS2112P
+    name: "Introduction to IoT, Sensors and Microcontrollers Lab"
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [iot]
+  - code: CSGG2011P
+    name: Introduction to Graphics and Animation
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [graphics-gaming]
+    units:
+      - {number: 1, title: Design Fundamentals, hours: 15}
+      - {number: 2, title: UI/UX Design, hours: 15}
+      - {number: 3, title: "3D Modelling and Animation.", hours: 15}
+      - {number: 4, title: Capstone Projects, hours: 15}
+  - code: CSGG2110P
+    name: Introduction to Interactive Design and 3D Animation Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [graphics-gaming]

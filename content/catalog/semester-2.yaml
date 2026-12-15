@@ -1,0 +1,83 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 2
+courses:
+  - code: CSEG1032
+    name: Computer Organization and Architecture
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Digital Computers, hours: 8}
+      - {number: 2, title: Basic Computer Organization and Design, hours: 7}
+      - {number: 3, title: Control Unit Organization, hours: 6}
+      - {number: 4, title: Memory Organization, hours: 8}
+      - {number: 5, title: Input Output Organization, hours: 8}
+      - {number: 6, title: Pipelining, hours: 8}
+  - code: CSEG1033
+    name: Data Structures and Algorithms
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: INTRODUCTION, hours: 12}
+      - {number: 2, title: LINKED LIST, hours: 10}
+      - {number: 3, title: "STACK & QUEUE", hours: 10}
+      - {number: 4, title: TREE, hours: 10}
+      - {number: 5, title: "HASH TABLE & GRAPH", hours: 10}
+      - {number: 6, title: "SORTING & SEARCHING", hours: 8}
+  - code: CSEG1034
+    name: Data Structures and Algorithms Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: CSEG1035
+    name: Python Programming
+    kind: theory
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Python, hours: 6}
+      - {number: 2, title: Collections and Functions, hours: 5}
+      - {number: 3, title: "Module, Packages and Regular Expressions", hours: 4}
+      - {number: 4, title: File and Exception Handling, hours: 4}
+      - {number: 5, title: Class and Objects in Python, hours: 5}
+      - {number: 6, title: Data Analysis and Visualization, hours: 6}
+  - code: CSEG1135
+    name: Python Programming Lab
+    kind: lab
+    credits: 2
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 4}
+  - code: ECEG1012
+    name: Digital Electronics
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Fundamentals of Digital Systems and logic families, hours: 8}
+      - {number: 2, title: Combinational Digital Circuits, hours: 10}
+      - {number: 3, title: Sequential circuits and systems, hours: 10}
+      - {number: 4, title: A/D and D/A Converters, hours: 10}
+      - {number: 5, title: Introduction to Microprocessor, hours: 7}
+  - code: MATH1065
+    name: Advanced Engineering Mathematics 2
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 3, tutorial: 1, practical: 0}
+    units:
+      - {number: 1, title: Numerical Methods and Optimization, hours: 13}
+      - {number: 2, title: Infinite Series and Introduction to Complex Analysis, hours: 13}
+      - {number: 3, title: Introduction to Special Functions, hours: 7}
+      - {number: 4, title: Integral Transforms, hours: 15}
+      - {number: 5, title: Introduction to PDEs and Applications, hours: 11}
+  - code: SSEN0102
+    name: Environment Sustainability and Climate Change (Living Lab)
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+  - code: SLSG0102
+    name: Critical Thinking and Writing
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
