@@ -4,8 +4,6 @@ from pathlib import Path
 
 import yaml
 
-from apps.catalog.models import SEMESTER_COUNT
-
 DATABASE_COURSE = {
     "code": "CSEG2046",
     "name": "Database Management Systems",
@@ -37,16 +35,33 @@ SPECIALIZATIONS = [{"slug": "aiml", "name": "Artificial Intelligence and Machine
 
 
 def write_content(
-    content_directory: Path, courses_by_semester=None, specializations=SPECIALIZATIONS
+    content_directory: Path,
+    courses_by_semester=None,
+    specializations=SPECIALIZATIONS,
+    programme_slug="btech-cse",
+    programme_name="B.Tech Computer Science and Engineering",
+    short_name="B.Tech CSE",
+    semester_count=8,
+    position=1,
 ) -> Path:
+    """Writes one programme folder; call again with another slug for a second programme."""
     if courses_by_semester is None:
         courses_by_semester = {3: [DATABASE_COURSE, DATABASE_LAB], 4: [MACHINE_LEARNING_COURSE]}
-    catalog_directory = content_directory / "catalog"
-    catalog_directory.mkdir(parents=True, exist_ok=True)
-    _write_yaml(catalog_directory / "programme.yaml", {"specializations": specializations})
-    for semester in range(1, SEMESTER_COUNT + 1):
+    programme_directory = content_directory / "catalog" / programme_slug
+    programme_directory.mkdir(parents=True, exist_ok=True)
+    _write_yaml(
+        programme_directory / "programme.yaml",
+        {
+            "name": programme_name,
+            "short_name": short_name,
+            "semesters": semester_count,
+            "position": position,
+            "specializations": specializations,
+        },
+    )
+    for semester in range(1, semester_count + 1):
         _write_yaml(
-            catalog_directory / f"semester-{semester}.yaml",
+            programme_directory / f"semester-{semester}.yaml",
             {"semester": semester, "courses": courses_by_semester.get(semester, [])},
         )
     return content_directory

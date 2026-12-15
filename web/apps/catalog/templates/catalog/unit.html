@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Unit {{ unit.number }}: {{ unit.title }} | {{ course.name }}{% endblock %}
-{% block description %}{{ course.name }} unit {{ unit.number }}, {{ unit.title }}: notes for UPES B.Tech CSE.{% endblock %}
+{% block description %}{{ course.name }} unit {{ unit.number }}, {{ unit.title }}: notes for UPES {{ programme.short_name }}.{% endblock %}
 {% block extra_head %}{% if note %}<link rel="stylesheet" href="{% static 'css/code.css' %}">{% endif %}{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=course.semester %}{% endblock %}
 {% block content %}

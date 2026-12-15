@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}Semester {{ semester_courses.number }} | {{ site.name }}{% endblock %}
-{% block description %}Courses and unit notes for UPES B.Tech CSE semester {{ semester_courses.number }}.{% endblock %}
+{% block title %}Semester {{ semester_courses.number }}, {{ programme.short_name }} | {{ site.name }}{% endblock %}
+{% block description %}Courses and unit notes for UPES {{ programme.short_name }} semester {{ semester_courses.number }}.{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=None %}{% endblock %}
 {% block content %}
 <h1>Semester {{ semester_courses.number }}</h1>
-<p>Year {{ semester_courses.year }}.</p>
+<p>{{ programme.name }}, year {{ semester_courses.year }}.</p>
 {% if semester_courses.core_courses %}
 <h2>Core courses</h2>
 {% include "partials/course_table.html" with courses=semester_courses.core_courses %}

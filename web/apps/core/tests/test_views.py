@@ -24,7 +24,7 @@ class SitemapTests(TestCase):
             self.assertContains(response, f"http://testserver{reverse(url_name)}</loc>")
 
 
-class ErrorPageTests(SimpleTestCase):
+class ErrorPageTests(TestCase):
     def test_unknown_url_renders_the_404_page(self):
         response = self.client.get("/no-such-page/")
         self.assertEqual(response.status_code, 404)

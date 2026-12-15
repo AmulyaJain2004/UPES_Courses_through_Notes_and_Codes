@@ -22,7 +22,7 @@ environ.Env.read_env(BASE_DIR / ".env")
 
 SITE_NAME = "UPES Courses"
 SITE_FULL_NAME = "UPES Courses through Notes and Codes"
-SITE_DESCRIPTION = "Course notes for UPES B.Tech CSE, by year, semester, subject and unit."
+SITE_DESCRIPTION = "Course notes for UPES programmes, by semester, course and unit."
 SOURCE_REPOSITORY_URL = "https://github.com/AmulyaJain2004/UPES_Courses_through_Notes_and_Codes"
 
 # Where visitors reach the site. Static pages are built for this address.

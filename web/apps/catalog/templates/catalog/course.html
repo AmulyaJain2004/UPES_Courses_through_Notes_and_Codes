@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block title %}{{ course.name }} ({{ course.code }}) | {{ site.name }}{% endblock %}
-{% block description %}{{ course.name }}, UPES B.Tech CSE semester {{ course.semester }}: units and notes.{% endblock %}
+{% block description %}{{ course.name }}, UPES {{ programme.short_name }} semester {{ course.semester }}: units and notes.{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=course.semester course=None %}{% endblock %}
 {% block content %}
 <h1>{{ course.name }}</h1>
 <dl>
+<dt>Programme</dt><dd><a href="{{ programme.get_absolute_url }}">{{ programme.name }}</a></dd>
 <dt>Code</dt><dd>{{ course.code }}</dd>
 <dt>Semester</dt><dd>{{ course.semester }} (year {{ course.year }})</dd>
 <dt>Credits</dt><dd>{{ course.credits }}</dd>
@@ -20,7 +21,7 @@
 <li><a href="{{ unit.get_absolute_url }}">{{ unit.title }}</a> <small>{{ unit.hours }} hours{% if unit.has_note %}, notes ready{% else %}, no notes yet{% endif %}</small></li>
 {% endfor %}
 </ol>
-{% if has_notes %}<p><a href="{% url 'catalog:course_print' course.semester course.slug %}">All notes on one page</a>, ready to print or save as PDF.</p>{% endif %}
+{% if has_notes %}<p><a href="{% url 'catalog:course_print' programme.slug course.semester course.slug %}">All notes on one page</a>, ready to print or save as PDF.</p>{% endif %}
 {% else %}
 <p>This {{ course.get_kind_display|lower }} course has no units listed.</p>
 {% endif %}

@@ -18,7 +18,9 @@ class ContentPipelineTests(TestCase):
 
     def test_loads_catalog_and_notes(self):
         write_note(
-            self.content_directory, "semester-3/database-management-systems/unit-1.md", "Hi\n"
+            self.content_directory,
+            "btech-cse/semester-3/database-management-systems/unit-1.md",
+            "Hi\n",
         )
 
         summary = ContentPipeline(self.content_directory).sync()
@@ -37,7 +39,11 @@ class ContentPipelineTests(TestCase):
 
     def test_note_for_unknown_unit_changes_nothing(self):
         ContentPipeline(self.content_directory).sync()
-        write_note(self.content_directory, "semester-3/database-management-systems/unit-9.md", "X")
+        write_note(
+            self.content_directory,
+            "btech-cse/semester-3/database-management-systems/unit-9.md",
+            "X",
+        )
 
         with self.assertRaisesMessage(NoteError, "no such unit"):
             ContentPipeline(self.content_directory).sync()

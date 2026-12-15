@@ -2,6 +2,7 @@
 html { background: #fff5ee; color: #222; }
 body { font: 16px/1.6 Arial, Helvetica, sans-serif; max-width: 48rem; margin: 1rem auto; padding: 0 1.25rem 1rem; border: 1px solid #c9a58a; }
 @media (max-width: 52rem) { body { margin: 0.5rem; padding: 0 0.75rem 0.75rem; } }
+h1, h2, h3 { line-height: 1.25; }
 code, pre, kbd { font-family: Consolas, Menlo, monospace; font-size: 0.9em; }
 header, footer { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: center; padding: 0.5rem 0; }
 header { border-bottom: 1px solid #c9a58a; }
