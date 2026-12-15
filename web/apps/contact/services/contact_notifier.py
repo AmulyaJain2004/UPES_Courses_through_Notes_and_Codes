@@ -12,6 +12,7 @@ import logging
 import smtplib
 from dataclasses import dataclass
 
+from anymail.exceptions import AnymailError
 from django.conf import settings
 from django.core.mail import EmailMessage
 
@@ -52,7 +53,7 @@ class ContactNotifier:
         )
         try:
             email_message.send(fail_silently=False)
-        except (smtplib.SMTPException, OSError) as error:
+        except (smtplib.SMTPException, OSError, AnymailError) as error:
             logger.exception("Failed to deliver contact submission")
             raise ContactDeliveryError() from error
 

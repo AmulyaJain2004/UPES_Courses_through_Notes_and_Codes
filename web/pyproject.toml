@@ -6,6 +6,7 @@ requires-python = ">=3.13"
 dependencies = [
     "dj-database-url>=3.0.1",
     "django>=6.0,<6.1",
+    "django-anymail[resend]>=15.3",
     "django-environ>=0.12.0",
     "gunicorn>=23.0.0",
     "latex2mathml>=3.81.1",

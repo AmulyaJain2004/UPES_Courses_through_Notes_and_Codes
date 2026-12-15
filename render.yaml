@@ -28,9 +28,12 @@ services:
       # Vercel's proxy, then Render's: the visitor is two hops back.
       - key: NUM_PROXIES
         value: "2"
-      - key: EMAIL_HOST_USER
+      # Free tier blocks SMTP, so email goes through Resend's HTTPS API.
+      - key: EMAIL_BACKEND
+        value: anymail.backends.resend.EmailBackend
+      - key: RESEND_API_KEY
         sync: false
-      - key: EMAIL_HOST_PASSWORD
-        sync: false
+      - key: DEFAULT_FROM_EMAIL
+        value: UPES Courses <onboarding@resend.dev>
       - key: CONTACT_NOTIFICATION_EMAIL
         sync: false

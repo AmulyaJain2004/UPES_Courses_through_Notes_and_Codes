@@ -1,6 +1,7 @@
 import smtplib
 from unittest import mock
 
+from anymail.exceptions import AnymailAPIError
 from django.core import mail
 from django.core.cache import cache
 from django.test import SimpleTestCase, override_settings
@@ -76,6 +77,19 @@ class ContactViewTests(SimpleTestCase):
 
         self.assertContains(response, "could not be sent", status_code=503)
         self.assertNotIn("password", response.content.decode())
+
+    def test_email_api_failure_shows_an_error_without_details(self):
+        with (
+            mock.patch(
+                "django.core.mail.EmailMessage.send",
+                side_effect=AnymailAPIError("Invalid API key re_secret123"),
+            ),
+            self.assertLogs("apps.contact.services.contact_notifier", level="ERROR"),
+        ):
+            response = self.client.post(self.contact_url, VALID_SUBMISSION)
+
+        self.assertContains(response, "could not be sent", status_code=503)
+        self.assertNotIn("re_secret123", response.content.decode())
 
     def test_unexpected_errors_render_the_generic_500_page(self):
         self.client.raise_request_exception = False

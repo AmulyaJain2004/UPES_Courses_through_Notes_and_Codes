@@ -34,7 +34,24 @@ site instead of creating one, set in its dashboard:
 - Environment: `PYTHON_VERSION=3.13`, `DJANGO_SETTINGS_MODULE=config.settings.prod`,
   `SECRET_KEY`, `ALLOWED_HOSTS=<render host>`,
   `CSRF_TRUSTED_ORIGINS=https://<vercel host>`, `NUM_PROXIES=2`, and the
-  `EMAIL_*` / `CONTACT_NOTIFICATION_EMAIL` values from `web/.env.example`.
+  email settings below.
+
+### Contact form email
+
+Render's free tier blocks outgoing SMTP (ports 25, 465 and 587), so Gmail SMTP
+cannot work there. The contact form sends through Resend's HTTPS API instead
+(django-anymail). Set:
+
+- `EMAIL_BACKEND=anymail.backends.resend.EmailBackend`
+- `RESEND_API_KEY` from resend.com (free plan; API Keys, "Sending access")
+- `DEFAULT_FROM_EMAIL=UPES Courses <onboarding@resend.dev>`
+- `CONTACT_NOTIFICATION_EMAIL` = the email address you signed up to Resend with.
+  Without a verified domain, Resend only delivers to that address, which is
+  all the contact form needs.
+
+The old `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` can be removed. To switch
+providers, change `EMAIL_BACKEND` (for example `anymail.backends.brevo.EmailBackend`
+with `BREVO_API_KEY`).
 
 The database is a SQLite file rebuilt from `content/` on every deploy, so the
 free tier needs no database service. A real database (Postgres with pgvector)
