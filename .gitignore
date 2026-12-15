@@ -18,3 +18,7 @@ tempCodeRunnerFile.*
 
 # Frontend build output
 dist/
+
+archive_temp/
+
+UPES_Courses_Private_Library/
