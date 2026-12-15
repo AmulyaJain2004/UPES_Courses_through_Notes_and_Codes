@@ -1,5 +1,9 @@
 # UPES Courses through Notes and Codes
 
+> **Under repair.** The site and this repository are being rebuilt from scratch.
+> The old notes were taken out for now and are still in the git history. The
+> folders and links described below no longer exist until the rebuild lands.
+
 Notes, lab experiments, class code and slides for UPES B.Tech CSE, organised by
 year, semester and subject. Written and shared by students, for students.
 
