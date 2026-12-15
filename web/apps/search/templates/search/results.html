@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if query %}{{ query }}: search{% else %}Search{% endif %} | {{ site.name }}{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1>Search</h1>
+{% if query %}
+<p>{{ results|length }} result{{ results|length|pluralize }} for "{{ query }}".</p>
+<ol class="results">
+{% for result in results %}
+<li><small>{{ result.kind }}</small> <a href="{{ result.url }}">{{ result.title }}</a><br><small>{{ result.context }}</small></li>
+{% endfor %}
+</ol>
+{% else %}
+<p>Type a course name, code, unit or topic in the search box.</p>
+{% endif %}
+{% endblock %}

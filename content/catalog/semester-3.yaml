@@ -1,0 +1,86 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 3
+courses:
+  - code: CSEG2046
+    name: Database Management Systems
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Databases, hours: 6}
+      - {number: 2, title: Data Modelling, hours: 7}
+      - {number: 3, title: Relational Database Design and Normalization, hours: 7}
+      - {number: 4, title: "DBMS Architecture, Query Processing and Optimization", hours: 7}
+      - {number: 5, title: "Disk Storage, File Structures, and Indexing", hours: 5}
+      - {number: 6, title: "Transaction Management, Concurrency Control and Recovery", hours: 7}
+      - {number: 7, title: NoSQL Database Management, hours: 6}
+  - code: CSEG2146
+    name: Database Management Systems Lab
+    kind: lab
+    credits: 2
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 4}
+  - code: CSEG2021
+    name: Design and Analysis of Algorithms
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Algorithms, hours: 9}
+      - {number: 2, title: "Algorithm design paradigm: Divide and Conquer", hours: 7}
+      - {number: 3, title: "Algorithm design paradigm: Greedy Method", hours: 7}
+      - {number: 4, title: "Algorithm design paradigm: Dynamic Programming", hours: 7}
+      - {number: 5, title: "Algorithm design paradigm: Backtracking and Branch & Bound", hours: 7}
+      - {number: 6, title: Maximum Flow and String-Matching Problems, hours: 8}
+  - code: CSEG2121
+    name: Design and Analysis of Algorithms Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: CSEG2006
+    name: Discrete Mathematical Structures
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Motivation, hours: 1}
+      - {number: 2, title: Mathematical Logic, hours: 6}
+      - {number: 3, title: Relations, hours: 6}
+      - {number: 4, title: Number Theory, hours: 5}
+      - {number: 5, title: Induction and Basic Counting Principles, hours: 10}
+      - {number: 6, title: Graph Theory, hours: 10}
+      - {number: 7, title: Network Science, hours: 7}
+  - code: CSEG2060
+    name: Operating Systems
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Operating System, hours: 6}
+      - {number: 2, title: Process and Thread Management, hours: 8}
+      - {number: 3, title: Inter Process Communication and Synchronization, hours: 9}
+      - {number: 4, title: Deadlock Handling, hours: 6}
+      - {number: 5, title: Memory Management, hours: 9}
+      - {number: 6, title: Storage Management, hours: 7}
+  - code: CSAI2015
+    name: Elements of AIML
+    kind: theory
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction, hours: 6}
+      - {number: 2, title: Logic for AI, hours: 6}
+      - {number: 3, title: Introduction to machine learning, hours: 6}
+      - {number: 4, title: Types of machine learning, hours: 6}
+      - {number: 5, title: Applications of AI and Machine learning, hours: 6}
+  - code: CSAI2115
+    name: Elements of AIML Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+  - code: SLLS0201
+    name: Design Thinking
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 1, tutorial: 1, practical: 0}

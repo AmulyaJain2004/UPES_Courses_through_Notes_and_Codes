@@ -1,0 +1,332 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 7
+courses:
+  - code: PROJ4145
+    name: Capstone Project - Phase-1
+    kind: project
+    credits: 5
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 0}
+  - code: SIIB4102
+    name: Summer Internship
+    kind: project
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 0}
+  - code: CSEG4034P
+    name: Computational Linguistics and Natural Language Processing
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [aiml, data-science]
+    units:
+      - {number: 1, title: Classical Approaches of NLP, hours: 12}
+      - {number: 2, title: "Empirical & Statistical Approaches", hours: 12}
+      - {number: 3, title: Language Modelling, hours: 12}
+      - {number: 4, title: Machine Translation, hours: 12}
+      - {number: 5, title: Applications of Natural Language Processing, hours: 12}
+  - code: CSEG4134P
+    name: Computational Linguistics and Natural Language Processing Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [aiml, data-science]
+  - code: CSAI4013P
+    name: Algorithm for Intelligent Systems and Robotics
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [aiml]
+    units:
+      - {number: 1, title: System Modeling, hours: 8}
+      - {number: 2, title: Control System Principles, hours: 8}
+      - {number: 3, title: Fundamentals of Robotics, hours: 7}
+      - {number: 4, title: "Computing, Measurement, State, and Parameter Estimation", hours: 7}
+      - {number: 5, title: Knowledge in Learning in Intelligent Systems, hours: 8}
+      - {number: 6, title: Introduction to ROS, hours: 7}
+  - code: CSAI4113P
+    name: Algorithm for Intelligent Systems and Robotics Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [aiml]
+  - code: CSDV4009P
+    name: CICD Pipeline and Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [devops]
+    units:
+      - {number: 1, title: Introduction to CICD Pipelines and Security, hours: 10}
+      - {number: 2, title: Version Control and Source Code Management, hours: 10}
+      - {number: 3, title: Security Integration in CICD Pipelines, hours: 10}
+      - {number: 4, title: Automated Testing and Quality Assurance, hours: 10}
+      - {number: 5, title: Deployment Strategies and Orchestration, hours: 10}
+      - {number: 6, title: Security controls and vulnerability scanning in CI/CD, hours: 10}
+  - code: CSDV4109P
+    name: CICD Pipeline and Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [devops]
+  - code: CSDV4010P
+    name: System Provisioning and Monitoring
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [devops]
+    units:
+      - {number: 1, title: Introduction to System Provisioning and Monitoring, hours: 6}
+      - {number: 2, title: Monitoring Fundamentals, hours: 6}
+      - {number: 3, title: Monitoring Tools and Technologies, hours: 6}
+      - {number: 4, title: Monitoring Architecture and Design, hours: 6}
+      - {number: 5, title: Performance Tuning and Optimization, hours: 4}
+      - {number: 6, title: Security Monitoring, hours: 4}
+      - {number: 7, title: Application Performance Monitoring (APM), hours: 4}
+      - {number: 8, title: Cloud Monitoring and DevOps, hours: 4}
+      - {number: 9, title: Emerging Trends and Future Directions, hours: 5}
+  - code: CSDV4110P
+    name: System Provisioning and Monitoring Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [devops]
+  - code: CSVT4018P
+    name: Cloud Application Development
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cloud-computing]
+    units:
+      - {number: 1, title: Basics of Cloud Computing and introduction to MapReduce programming for application development, hours: 12}
+      - {number: 2, title: Understanding basic Task Programming skills and MapReduce Programming, hours: 12}
+      - {number: 3, title: "Application Development: Google and Microsoft Azure", hours: 12}
+      - {number: 4, title: Application Development on AWS and DevOps tools, hours: 12}
+      - {number: 5, title: APIs for cloud application development and real time use cases, hours: 12}
+  - code: CSVT4118P
+    name: Cloud Application Development Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cloud-computing]
+  - code: CSVT4019P
+    name: Cloud Computing Security and Management
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [cloud-computing]
+    units:
+      - {number: 1, title: Security Overview, hours: 8}
+      - {number: 2, title: "Infrastructure security & Virtualization Security", hours: 12}
+      - {number: 3, title: Data Security, hours: 7}
+      - {number: 4, title: Network Security, hours: 7}
+      - {number: 5, title: Identity and Access Management (IAM) in the Cloud, hours: 6}
+      - {number: 6, title: Application Security, hours: 5}
+  - code: CSVT4119P
+    name: Cloud Computing Security and Management Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cloud-computing]
+  - code: CSVT4020P
+    name: Cloud Computing and Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [full-stack]
+    units:
+      - {number: 1, title: Cloud Computing Overview, hours: 12}
+      - {number: 2, title: Cloud Computing Architecture, hours: 12}
+      - {number: 3, title: AWS Basic Architecture, hours: 12}
+      - {number: 4, title: Cloud Security, hours: 12}
+      - {number: 5, title: Role of Cloud in DevOps, hours: 12}
+  - code: CSVT4120P
+    name: Cloud Computing and Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [full-stack]
+  - code: CSDV4012P
+    name: Container Orchestration and Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [full-stack]
+    units:
+      - {number: 1, title: Application Containerization, hours: 12}
+      - {number: 2, title: Introduction to Containerization and different environments, hours: 12}
+      - {number: 3, title: Docker Fundamentals and Internals, hours: 12}
+      - {number: 4, title: Orchestration Tools, hours: 12}
+      - {number: 5, title: Container Security, hours: 12}
+  - code: CSDV4112P
+    name: Container Orchestration and Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [full-stack]
+  - code: CSSF4015P
+    name: Digital Forensics
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cyber-security]
+    units:
+      - {number: 1, title: Introduction to Digital Forensics, hours: 6}
+      - {number: 2, title: Essential Technical Concepts, hours: 6}
+      - {number: 3, title: Hard Disks and File Systems, hours: 6}
+      - {number: 4, title: Requirements for a Computer Forensics Lab, hours: 6}
+      - {number: 5, title: Acquiring Digital Evidence, hours: 6}
+      - {number: 6, title: Analysis of Digital Evidence, hours: 6}
+      - {number: 7, title: Windows Forensic Analysis, hours: 6}
+      - {number: 8, title: Web Browser and E-mail Forensics, hours: 6}
+      - {number: 9, title: E-mail Forensics, hours: 6}
+      - {number: 10, title: Anti-Forensics Techniques and Report Writing, hours: 6}
+  - code: CSSF4115P
+    name: Digital Forensicss Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cyber-security]
+  - code: CSSF4017P
+    name: "OS, Application & Cloud Security"
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [cyber-security]
+    units:
+      - {number: 1, title: "Administration & Troubleshooting of OS", hours: 9}
+      - {number: 2, title: Open-Source Intelligence, hours: 9}
+      - {number: 3, title: Database Security, hours: 9}
+      - {number: 4, title: Application Security, hours: 9}
+      - {number: 5, title: "Virtualization & Cloud Security", hours: 9}
+  - code: CSSF4117P
+    name: "OS, Application & Cloud Security Lab"
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cyber-security]
+  - code: CSBD4008P
+    name: Stream Processing
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [big-data]
+    units:
+      - {number: 1, title: Overview of Stream Data Processing, hours: 14}
+      - {number: 2, title: Discretized Stream (Dstream) in Spark, hours: 14}
+      - {number: 3, title: Structure Streaming programming, hours: 14}
+      - {number: 4, title: Streaming Architectures, hours: 10}
+      - {number: 5, title: Use case for Stream Processing, hours: 8}
+  - code: CSBD4101P
+    name: Stream Processing Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [big-data]
+  - code: CSBD4009P
+    name: Big Data Search and Security
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [big-data]
+    units:
+      - {number: 1, title: Performing exploration on massive volume of data, hours: 10}
+      - {number: 2, title: Working with Elastic Search and Lucene, hours: 10}
+      - {number: 3, title: Securing Distributed Systems, hours: 9}
+      - {number: 4, title: Using Kerberos and Sentry with distributed systems, hours: 8}
+      - {number: 5, title: Data protection in distributed environments, hours: 8}
+  - code: CSBD4109P
+    name: Big Data Search and Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [big-data]
+  - code: CSDS4001P
+    name: Generative Artificial Intelligence
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [data-science]
+    units:
+      - {number: 1, title: Generative models and autoencoders, hours: 15}
+      - {number: 2, title: Generative applications and GANs, hours: 15}
+      - {number: 3, title: Transformers and large language models, hours: 15}
+      - {number: 4, title: Responsible and ethical generative AI, hours: 15}
+  - code: CSDS4101P
+    name: Generative Artificial Intelligence Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [data-science]
+  - code: CSIS4011P
+    name: Single Board Computers and IoT Applications Development
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [iot]
+    units:
+      - {number: 1, title: Introduction, hours: 12}
+      - {number: 2, title: RTOS Basics, hours: 12}
+      - {number: 3, title: Raspberry Pi Introduction, hours: 12}
+      - {number: 4, title: Programming and Interfacing, hours: 12}
+      - {number: 5, title: Cloud Technologies for IoT, hours: 12}
+  - code: CSIS4111P
+    name: Single Board Computers and IoT Applications Development Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [iot]
+  - code: CSIS4012P
+    name: Data Analytics for IoT
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [iot]
+    units:
+      - {number: 1, title: Introduction to IoT Data Analytics, hours: 8}
+      - {number: 2, title: Time Series Data, hours: 12}
+      - {number: 3, title: Machine Learning Basics, hours: 10}
+      - {number: 4, title: TensorFlow for IoT, hours: 10}
+      - {number: 5, title: Use Case Discussion, hours: 5}
+  - code: CSIS4012P
+    name: Data Analytics for IoT Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [iot]
+  - code: CSGG4012P
+    name: Augmented and Virtual Reality Development
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [graphics-gaming]
+    units:
+      - {number: 1, title: Introduction to Augmented and Virtual Reality, hours: 10}
+      - {number: 2, title: Tools and Technologies for AR VR Development, hours: 10}
+      - {number: 3, title: AR/VR Development with Unity, hours: 24}
+      - {number: 4, title: Designing for Immersive Applications, hours: 6}
+      - {number: 5, title: Capstone Project, hours: 10}
+  - code: CSGG4112P
+    name: Augmented and Virtual Reality Development Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [graphics-gaming]
+  - code: CSGG4013P
+    name: Web Programming for Interactive 3D Graphics
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [graphics-gaming]
+    units:
+      - {number: 1, title: Front end development for Web, hours: 10}
+      - {number: 2, title: Server-Side Programming, hours: 8}
+      - {number: 3, title: WebGL, hours: 6}
+      - {number: 4, title: Advance WebGL, hours: 6}
+      - {number: 5, title: Frameworks on WebGL, hours: 15}
+  - code: CSGG4113P
+    name: Web Programming for Interactive 3D Graphics Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [graphics-gaming]

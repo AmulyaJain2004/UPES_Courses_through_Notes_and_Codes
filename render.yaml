@@ -1,0 +1,36 @@
+# Render Blueprint for the Django server (contact form, search, later Ask).
+# The existing service can be updated to match these settings by hand instead.
+services:
+  - type: web
+    name: upes-courses
+    runtime: python
+    plan: free
+    rootDir: web
+    buildCommand: >-
+      pip install uv &&
+      uv sync --locked --no-dev &&
+      uv run --no-sync python manage.py collectstatic --noinput &&
+      uv run --no-sync python manage.py migrate --noinput &&
+      uv run --no-sync python manage.py sync_content
+    startCommand: uv run --no-sync gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.prod
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: upes-courses-through-notes-and-codes-1.onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://upes-courses-through-notes-and-code.vercel.app
+      # Vercel's proxy, then Render's: the visitor is two hops back.
+      - key: NUM_PROXIES
+        value: "2"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+      - key: CONTACT_NOTIFICATION_EMAIL
+        sync: false

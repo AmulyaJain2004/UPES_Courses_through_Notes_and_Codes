@@ -1,7 +1,10 @@
-# Maintenance page
+# Vercel build
 
-While the site is rebuilt, Vercel serves this one static page for every URL.
+Vercel's project points at this folder. It holds no site code of its own:
 
-- `public/index.html` is the page.
-- `npm run build` copies `public/` to `dist/`, which Vercel serves.
-- `vercel.json` sends every path to the page.
+- `npm run build` runs `build.mjs`, which renders every public page of the
+  Django site in `../web` to static HTML in `dist/` (`manage.py build_static_site`).
+- `vercel.json` forwards `/contact/` and `/search/` to the Django server on
+  Render, so they stay on the same domain, and sets the security headers.
+
+To try it locally: `npm run build`, then serve `dist/` with any static server.

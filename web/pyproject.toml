@@ -1,0 +1,38 @@
+[project]
+name = "upes-courses-web"
+version = "0.1.0"
+description = "UPES Courses website: server-rendered Django pages, no JavaScript needed."
+requires-python = ">=3.13"
+dependencies = [
+    "dj-database-url>=3.0.1",
+    "django>=6.0,<6.1",
+    "django-environ>=0.12.0",
+    "gunicorn>=23.0.0",
+    "latex2mathml>=3.81.1",
+    "markdown-it-py>=4.3.0",
+    "mdit-py-plugins>=0.7.0",
+    "psycopg[binary]>=3.2",
+    "pygments>=2.21.0",
+    "pyyaml>=6.0.5",
+    "whitenoise>=6.11.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["apps/*/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Environment settings extend base.py with a star import by design.
+"config/settings/*.py" = ["F403", "F405"]

@@ -1,0 +1,198 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 6
+courses:
+  - code: CSEG3015
+    name: Compiler Design
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction, hours: 10}
+      - {number: 2, title: Basic Parsing Techniques, hours: 10}
+      - {number: 3, title: Syntax-Directed Translation, hours: 10}
+      - {number: 4, title: Symbol Table, hours: 10}
+      - {number: 5, title: Introduction to Code Optimization, hours: 5}
+  - code: CSEG3057
+    name: Statistics and Data Analysis
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+  - code: PROJ3154
+    name: Minor Project
+    kind: project
+    credits: 5
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 0}
+  - code: SLLS0103
+    name: Leadership and Teamwork
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+  - code: CSAI3026P
+    name: Pattern and Visual Recognition
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [aiml]
+    units:
+      - {number: 1, title: Image representation and analysis, hours: 10}
+      - {number: 2, title: Feature Selection and extraction, hours: 8}
+      - {number: 3, title: Machine Learning Approaches for Pattern Recognition, hours: 20}
+      - {number: 4, title: Visual Recognition, hours: 12}
+      - {number: 5, title: Recent advancements in Pattern Recognition, hours: 10}
+  - code: CSAI3126P
+    name: Pattern and Visual Recognition Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [aiml]
+  - code: CSDV3019P
+    name: Container Orchestration and Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [devops]
+    units:
+      - {number: 1, title: Application Containerization, hours: 8}
+      - {number: 2, title: Introduction to Containerization and different environments, hours: 10}
+      - {number: 3, title: Docker Fundamentals and Internals, hours: 8}
+      - {number: 4, title: Orchestration Tools, hours: 12}
+      - {number: 5, title: Container Security, hours: 7}
+  - code: CSDV3119P
+    name: Container Orchestration and Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [devops]
+  - code: CSDV3018P
+    name: Containerization and DevOps
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cloud-computing]
+    units:
+      - {number: 1, title: Introduction to Containerization and DevOps, hours: 8}
+      - {number: 2, title: Docker Fundamentals, hours: 12}
+      - {number: 3, title: Automation and Orchestration, hours: 12}
+      - {number: 4, title: "DevOps: Principles and Practices", hours: 8}
+      - {number: 5, title: DevOps Adoption and Business Patterns, hours: 8}
+      - {number: 6, title: DevOps Tools, hours: 12}
+  - code: CSDV3118P
+    name: Containerization and DevOps Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cloud-computing]
+  - code: CSFS3007P
+    name: Microservices and Spring-Boot
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    specializations: [full-stack]
+    units:
+      - {number: 1, title: "Microservices & Spring Boot", hours: 10}
+      - {number: 2, title: Microservices Components, hours: 10}
+      - {number: 3, title: Spring Framework, hours: 10}
+      - {number: 4, title: REST and Spring Boot, hours: 10}
+      - {number: 5, title: Implementing Microservices and Case Studies, hours: 5}
+  - code: CSFS3107P
+    name: Microservices and Spring-Boot Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [full-stack]
+  - code: CSSF3027P
+    name: Network Security
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cyber-security]
+    units:
+      - {number: 1, title: Introduction to Network Security, hours: 6}
+      - {number: 2, title: Network Protocols and Architecture, hours: 8}
+      - {number: 3, title: Network Threats and Vulnerabilities, hours: 8}
+      - {number: 4, title: Network Security Technologies and Tools, hours: 8}
+      - {number: 5, title: Network Access Control and Authentication, hours: 8}
+      - {number: 6, title: Firewall and Intrusion Detection/Prevention Systems, hours: 8}
+      - {number: 7, title: Virtual Private Networks (VPNs) and Secure Remote Access, hours: 8}
+      - {number: 8, title: Network Security Best Practices and Incident Response, hours: 6}
+  - code: CSSF3127P
+    name: Network Security Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cyber-security]
+  - code: CSBD3016P
+    name: Big Data Processing - Disk Based and In Memory
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [big-data]
+    units:
+      - {number: 1, title: Performing distributed processing, hours: 10}
+      - {number: 2, title: Implementing MapReduce, hours: 10}
+      - {number: 3, title: Implementing YARN, hours: 10}
+      - {number: 4, title: Compare and contrast Disk Based and In-Memory architecture, hours: 10}
+      - {number: 5, title: Overview of current In-Memory technologies, hours: 10}
+      - {number: 6, title: Concept of RDD and Working with Spark, hours: 10}
+  - code: CSBD3116P
+    name: Big Data Processing Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [big-data]
+  - code: CSDS3002P
+    name: Machine Learning and Deep Learning
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [data-science]
+    units:
+      - {number: 1, title: Introduction, hours: 10}
+      - {number: 2, title: Regression, hours: 10}
+      - {number: 3, title: Classification, hours: 15}
+      - {number: 4, title: Clustering, hours: 10}
+      - {number: 5, title: Deep Learning, hours: 15}
+  - code: CSDS3102P
+    name: Machine Learning and Deep Learning Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [data-science]
+  - code: CSIS3020P
+    name: Industrial IoT and ARM based Embedded Programming
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [iot]
+    units:
+      - {number: 1, title: ARM Architecture, hours: 12}
+      - {number: 2, title: Programming ARM boards, hours: 12}
+      - {number: 3, title: Introduction to Industrial IoT, hours: 10}
+      - {number: 4, title: Industrial Automation and IIoT Applications, hours: 14}
+      - {number: 5, title: Medical IoT, hours: 12}
+  - code: CSIS3120P
+    name: Industrial IoT and ARM based Embedded Programming Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [iot]
+  - code: CSGG3020P
+    name: Computer Graphics
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [graphics-gaming]
+    units:
+      - {number: 1, title: Introduction to computer graphics and OpenGL, hours: 12}
+      - {number: 2, title: "Scan conversion, filling and clipping", hours: 12}
+      - {number: 3, title: "2D and 3D transformations", hours: 12}
+      - {number: 4, title: Rendering and visible-surface determination, hours: 12}
+      - {number: 5, title: Plane curves and surfaces, hours: 12}
+  - code: CSGG3120P
+    name: Computer Graphics Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [graphics-gaming]

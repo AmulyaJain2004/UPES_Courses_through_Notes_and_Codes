@@ -1,0 +1,229 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+semester: 5
+courses:
+  - code: CSEG3040
+    name: Cryptography and Network Security
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Cryptography, hours: 5}
+      - {number: 2, title: Symmetric-Key Cryptography, hours: 10}
+      - {number: 3, title: Introduction to Number Theory and Public-Key Cryptography, hours: 10}
+      - {number: 4, title: Cryptographic Hash Functions, hours: 10}
+      - {number: 5, title: Network Security, hours: 10}
+  - code: CSEG3055
+    name: Formal Languages and Automata Theory
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: "Finite Automata & Regular Languages", hours: 15}
+      - {number: 2, title: Grammar’s Classification and Push Down Automata, hours: 15}
+      - {number: 3, title: Turing Machine, hours: 10}
+      - {number: 4, title: "Decidability & Intractability", hours: 5}
+  - code: CSEG3002
+    name: Object Oriented Analysis and Design
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: OOAD Basics, hours: 10}
+      - {number: 2, title: "Basic & Advanced Structural Modeling", hours: 10}
+      - {number: 3, title: Basic Behavioral Modeling, hours: 10}
+      - {number: 4, title: Advanced Behavioral Modeling, hours: 10}
+      - {number: 5, title: Advanced Architectural Modeling, hours: 5}
+  - code: CSEG3060
+    name: Research Methodology in CS
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Introduction to Research Problem, hours: 9}
+      - {number: 2, title: Research Methods in Computing Science, hours: 13}
+      - {number: 3, title: Ethical Conduct and Literature Studies, hours: 8}
+      - {number: 4, title: Technical Writing and Research Proposal Development, hours: 5}
+      - {number: 5, title: Intellectual Property and Patents, hours: 5}
+      - {number: 6, title: Patent Rights and New Developments in IPR, hours: 5}
+  - code: CSEG3056
+    name: "Probability, Entropy, and MC Simulation"
+    kind: theory
+    credits: 3
+    hours_per_week: {lecture: 3, tutorial: 0, practical: 0}
+    units:
+      - {number: 1, title: Probability, hours: 8}
+      - {number: 2, title: Discrete Random Variables, hours: 8}
+      - {number: 3, title: Continuous Random Variables, hours: 9}
+      - {number: 4, title: Jointly Distributed Random Variables, hours: 7}
+      - {number: 5, title: Monte-Carlo (MC) Simulation, hours: 7}
+      - {number: 6, title: Information Theory and its Applications, hours: 5}
+  - code: SLSG0205
+    name: Start your Startup
+    kind: life-skills
+    credits: 2
+    hours_per_week: {lecture: 2, tutorial: 0, practical: 0}
+  - code: CSAI3025P
+    name: Deep Learning
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [aiml]
+    units:
+      - {number: 1, title: Fundamentals of Neural Networks, hours: 10}
+      - {number: 2, title: The Math behind Neural Networks, hours: 12}
+      - {number: 3, title: Neural Networks and Deep Learning Basics, hours: 13}
+      - {number: 4, title: Deep Learning Model, hours: 12}
+      - {number: 5, title: Advanced Deep Learning, hours: 13}
+  - code: CSAI3125P
+    name: Deep Learning Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [aiml]
+  - code: CSDV3022P
+    name: "DevSecOps: Integrating security into DevOps practices"
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [devops]
+    units:
+      - {number: 1, title: Securing DevOps, hours: 12}
+      - {number: 2, title: Protecting Web Applications, hours: 12}
+      - {number: 3, title: Securing Delivery Pipeline, hours: 12}
+      - {number: 4, title: "Maturing DevOps Security: Assessing Risks", hours: 12}
+      - {number: 5, title: "Maturing DevOps Security: Testing and Continuous Security", hours: 12}
+  - code: CSDV3122P
+    name: "DevSecOps: Integrating Security in DevOps Practices Lab"
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [devops]
+  - code: CSVT3029P
+    name: Cloud Computing Architecture and Deployment Models
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cloud-computing]
+    units:
+      - {number: 1, title: "Service Models (IaaS, PaaS and SaaS)", hours: 13}
+      - {number: 2, title: "Deployment Models (Pubic, Private, Hybrid)", hours: 12}
+      - {number: 3, title: "Cloud Computing Reference Architectures (NIST & IBM)", hours: 10}
+      - {number: 4, title: Fundamental and Advanced Cloud Architectures, hours: 15}
+      - {number: 5, title: Cloud Computing Reference Architecture (CCRA) - AWS, hours: 10}
+  - code: CSVT3129P
+    name: Cloud Computing Architecture and Deployment Models Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cloud-computing]
+  - code: CSFS3005P
+    name: Backend Development
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [full-stack]
+    units:
+      - {number: 1, title: "Introduction to Backend Development, Server-Side Programming", hours: 12}
+      - {number: 2, title: "Data Management, API Development and Frameworks", hours: 12}
+      - {number: 3, title: Frameworks and Performance Optimization, hours: 12}
+      - {number: 4, title: Deployment and DevOps, hours: 12}
+      - {number: 5, title: Advanced Topics, hours: 12}
+  - code: CSFS3101P
+    name: Backend Development Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [full-stack]
+  - code: CSSF3026P
+    name: "Ethical Hacking & Penetration Testing"
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [cyber-security]
+    units:
+      - {number: 1, title: Introduction to Ethical Hacking, hours: 10}
+      - {number: 2, title: "Setting up Ethical Hacking Labs & Targets", hours: 12}
+      - {number: 3, title: "Vulnerability Assessment & Pen Testing Basics", hours: 14}
+      - {number: 4, title: Overview of various VA/PT Tools, hours: 12}
+      - {number: 5, title: "Scanning, Enumeration, Attacking", hours: 12}
+  - code: CSSF3110P
+    name: "Ethical Hacking & Penetration Testing Lab"
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [cyber-security]
+  - code: CSBD3015P
+    name: Big Data Storage and Analysis
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [big-data]
+    units:
+      - {number: 1, title: The File System Namespace, hours: 14}
+      - {number: 2, title: Distributed File Systems, hours: 14}
+      - {number: 3, title: Introduction to Big Data Analysis, hours: 12}
+      - {number: 4, title: "Data Definition, Description, and Transformation", hours: 10}
+      - {number: 5, title: Common Data Analysis Frameworks, hours: 10}
+  - code: CSBD3115P
+    name: Big Data Storage and Analysis Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [big-data]
+  - code: CSDS3001P
+    name: Data Visualization and Interpretation
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [data-science]
+    units:
+      - {number: 1, title: Exploratory data analysis and visualization, hours: 10}
+      - {number: 2, title: Exploratory Data Analytics and Charts, hours: 15}
+      - {number: 3, title: Hypothesis Testing, hours: 10}
+      - {number: 4, title: Visualizing Business Intelligence, hours: 10}
+      - {number: 5, title: Dashboard and Scorecards, hours: 10}
+      - {number: 6, title: Case Studies, hours: 5}
+  - code: CSDS3101P
+    name: Data Visualization and Interpretation Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [data-science]
+  - code: CSIS3019P
+    name: IoT Network Architecture and Communication Protocols
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [iot]
+    units:
+      - {number: 1, title: Introduction to IoT Network Architecture, hours: 12}
+      - {number: 2, title: IoT Communication Protocols, hours: 12}
+      - {number: 3, title: Wireless Communication Protocols, hours: 12}
+      - {number: 4, title: IoT Security and Privacy Protocols, hours: 12}
+      - {number: 5, title: IoT Network Management and Monitoring, hours: 12}
+  - code: CSIS3119P
+    name: IoT Network Architecture and Communication Protocols Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [iot]
+  - code: CSGG3019P
+    name: Game Programming
+    kind: theory
+    credits: 4
+    hours_per_week: {lecture: 4, tutorial: 0, practical: 0}
+    specializations: [graphics-gaming]
+    units:
+      - {number: 1, title: Introduction to Game Design and Development, hours: 12}
+      - {number: 2, title: Programming Fundamentals for Game Development, hours: 12}
+      - {number: 3, title: Game Development with Unity, hours: 12}
+      - {number: 4, title: Advanced Game Development Topics, hours: 12}
+      - {number: 5, title: "Capstone Project: Game Development", hours: 12}
+  - code: CSGG3113P
+    name: Game Programming Lab
+    kind: lab
+    credits: 1
+    hours_per_week: {lecture: 0, tutorial: 0, practical: 2}
+    specializations: [graphics-gaming]
