@@ -19,6 +19,7 @@ th, td { text-align: left; padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: to
 dt { font-weight: bold; }
 dd { margin: 0 0 0.5rem; }
 .units li, .results li { margin-bottom: 0.5rem; }
+.toc { display: block; }
 .toc .level-3 { margin-left: 1.5rem; }
 .pager { display: flex; justify-content: space-between; margin-top: 2rem; }
 .note pre { overflow-x: auto; padding: 0.5rem; border: 1px solid #e3c9b6; background: #fff; }

@@ -1,0 +1,12 @@
+id: os
+title: Operating Systems
+domain: computer-science
+description: How an operating system shares one computer between many programs.
+position: 1
+groups:
+  - title: Processes
+    concepts: [os.process]
+  - title: Synchronization
+    concepts: [os.race-condition, os.critical-section, os.semaphore]
+  - title: Deadlock
+    concepts: [os.deadlock]

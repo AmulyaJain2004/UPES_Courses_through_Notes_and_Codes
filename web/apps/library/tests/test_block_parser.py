@@ -113,3 +113,14 @@ class BlockParserTests(SimpleTestCase):
         }
         self.assertTrue(blocks["why"].explicit_anchor)
         self.assertFalse(blocks["how"].explicit_anchor)
+
+    def test_contents_list_headed_blocks_and_containers(self):
+        blocks = self.parse(
+            ":::summary\nShort.\n:::\n\n## Idea {#idea}\n\nText.\n\n"
+            ":::example {#printers}\n## Three printers\n\nText.\n:::\n\n"
+            ":::warning\nNo heading here.\n:::\n"
+        )
+        self.assertEqual(
+            [(block.anchor, block.toc_level) for block in blocks],
+            [("summary", 0), ("idea", 2), ("printers", 2), ("warning", 0)],
+        )

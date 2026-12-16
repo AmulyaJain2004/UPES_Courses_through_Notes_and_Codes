@@ -1,0 +1,21 @@
+# Citation metadata only. Never copy a source's text into a concept.
+sources:
+  - id: SRC_OS_001
+    title: "Operating Systems: Three Easy Pieces"
+    type: book
+    authors: [Remzi H. Arpaci-Dusseau, Andrea C. Arpaci-Dusseau]
+    publisher: Arpaci-Dusseau Books
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+    access: free
+  - id: SRC_OS_002
+    title: Operating System Concepts, 10th edition
+    type: book
+    authors: [Abraham Silberschatz, Peter Baer Galvin, Greg Gagne]
+    publisher: Wiley
+    year: 2018
+    access: restricted
+  - id: SRC_OS_003
+    title: sem_overview(7), Linux manual page
+    type: documentation
+    url: https://man7.org/linux/man-pages/man7/sem_overview.7.html
+    access: open

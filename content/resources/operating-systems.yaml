@@ -1,0 +1,36 @@
+resources:
+  - id: RES_OS_OSTEP
+    type: book
+    title: "Operating Systems: Three Easy Pieces (free online book)"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/
+    subjects: [os]
+  - id: RES_OS_OSTEP_PROCESS
+    type: book-chapter
+    title: "OSTEP chapter 4: The Abstraction: The Process"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
+    concepts: [os.process]
+  - id: RES_OS_OSTEP_THREADS
+    type: book-chapter
+    title: "OSTEP chapter 26: Concurrency: An Introduction"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf
+    concepts: [os.race-condition, os.critical-section]
+  - id: RES_OS_OSTEP_LOCKS
+    type: book-chapter
+    title: "OSTEP chapter 28: Locks"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf
+    concepts: [os.critical-section]
+  - id: RES_OS_OSTEP_SEMAPHORES
+    type: book-chapter
+    title: "OSTEP chapter 31: Semaphores"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf
+    concepts: [os.semaphore]
+  - id: RES_OS_OSTEP_BUGS
+    type: book-chapter
+    title: "OSTEP chapter 32: Common Concurrency Problems"
+    url: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf
+    concepts: [os.deadlock]
+  - id: RES_OS_SEM_MAN
+    type: documentation
+    title: "sem_overview(7): POSIX semaphores on Linux"
+    url: https://man7.org/linux/man-pages/man7/sem_overview.7.html
+    concepts: [os.semaphore]

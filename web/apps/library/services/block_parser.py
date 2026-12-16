@@ -298,7 +298,7 @@ class _Splitter:
                 source_ids=source_ids,
                 explicit_anchor=explicit,
                 wraps_anchor=wraps_anchor,
-                toc_level=heading_level if not wraps_anchor and heading_level <= 3 else 0,
+                toc_level=heading_level if heading_token is not None and heading_level <= 3 else 0,
                 tokens=list(inner),
                 heading_inline=heading_inline if not wraps_anchor else None,
             )
