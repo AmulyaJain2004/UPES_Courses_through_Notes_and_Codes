@@ -13,6 +13,10 @@ from django.db import migrations, models
 def clear_catalog(apps, schema_editor):
     for model_name in ("Unit", "Course", "Specialization"):
         apps.get_model("catalog", model_name).objects.all().delete()
+    if schema_editor.connection.vendor == "postgresql":
+        # PostgreSQL defers foreign key checks to the end of the transaction and
+        # refuses to ALTER a table while such checks are pending. Run them now.
+        schema_editor.execute("SET CONSTRAINTS ALL IMMEDIATE")
 
 
 class Migration(migrations.Migration):
