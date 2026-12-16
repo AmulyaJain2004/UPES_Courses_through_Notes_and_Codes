@@ -1,0 +1,5 @@
+<ol class="route">
+{% for concept in concepts %}
+<li><a href="{{ concept.get_absolute_url }}">{{ concept.title }}</a>{% if concept.summary %}<br><small>{{ concept.summary|truncatechars:200 }}</small>{% endif %}</li>
+{% endfor %}
+</ol>

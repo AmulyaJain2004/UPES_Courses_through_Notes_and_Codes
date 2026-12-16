@@ -1,0 +1,18 @@
+id: upes.btech-cse.2023-27.os
+university: upes
+programme: btech-cse
+batch: 2023-2027
+course:
+  code: CSEG2060
+  title: Operating Systems
+  semester: 3
+units:
+  - number: 2
+    title: Process and Thread Management
+    concepts: [os.process]
+  - number: 3
+    title: Inter Process Communication and Synchronization
+    concepts: [os.race-condition, os.critical-section, os.semaphore]
+  - number: 4
+    title: Deadlock Handling
+    concepts: [os.deadlock]

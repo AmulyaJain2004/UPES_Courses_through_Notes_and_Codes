@@ -22,3 +22,6 @@ dist/
 archive_temp/
 
 UPES_Courses_Private_Library/
+
+# Pinned build tools (web/scripts/install_d2.sh)
+.tools/

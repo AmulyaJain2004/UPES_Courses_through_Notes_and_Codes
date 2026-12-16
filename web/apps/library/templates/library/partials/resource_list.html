@@ -1,0 +1,5 @@
+<ul class="resources">
+{% for resource in resources %}
+<li><a href="{{ resource.url }}" rel="noopener">{{ resource.title }}</a> <small>({{ resource.kind }})</small>{% if resource.description %}<br><small>{{ resource.description }}</small>{% endif %}</li>
+{% endfor %}
+</ul>

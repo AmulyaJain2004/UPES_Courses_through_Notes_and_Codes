@@ -4,18 +4,14 @@ from apps.catalog import views
 
 app_name = "catalog"
 
-PROGRAMME_PATH = "<slug:programme_slug>/"
+UNIVERSITY_PATH = "<slug:university_slug>/"
+PROGRAMME_PATH = f"{UNIVERSITY_PATH}<slug:programme_slug>/"
 COURSE_PATH = f"{PROGRAMME_PATH}semester-<int:semester>/<slug:course_slug>/"
 
-# Included last in config/urls.py: a programme slug sits at the top level, so
-# every other top-level page must be matched first.
+# Mounted at /u/ in config/urls.py.
 urlpatterns = [
-    path("", views.HomeView.as_view(), name="home"),
-    re_path(
-        r"^(?P<legacy_path>(?:semester-\d+|specializations)/.*)$",
-        views.LegacyPathRedirectView.as_view(),
-        name="legacy",
-    ),
+    path("", views.UniversityIndexView.as_view(), name="universities"),
+    path(UNIVERSITY_PATH, views.UniversityView.as_view(), name="university"),
     path(PROGRAMME_PATH, views.ProgrammeView.as_view(), name="programme"),
     path(
         f"{PROGRAMME_PATH}semester-<int:semester>/",
@@ -30,4 +26,14 @@ urlpatterns = [
         views.SpecializationView.as_view(),
         name="specialization",
     ),
+]
+
+# Old addresses, mounted at the site root: /semester-3/..., /specializations/...
+# and /btech-cse/... all move under /u/upes/btech-cse/.
+legacy_urlpatterns = [
+    re_path(
+        r"^(?P<legacy_path>(?:semester-\d+|specializations)/.*)$",
+        views.LegacyPathRedirectView.as_view(),
+    ),
+    re_path(r"^btech-cse/(?P<legacy_path>.*)$", views.LegacyPathRedirectView.as_view()),
 ]

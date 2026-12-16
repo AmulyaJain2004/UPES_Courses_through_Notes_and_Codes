@@ -3,12 +3,22 @@
   "redirects": [
     {
       "source": "/:legacy(semester-\\d+|specializations)/",
-      "destination": "/btech-cse/:legacy/",
+      "destination": "/u/upes/btech-cse/:legacy/",
       "permanent": true
     },
     {
       "source": "/:legacy(semester-\\d+|specializations)/:rest+/",
-      "destination": "/btech-cse/:legacy/:rest+/",
+      "destination": "/u/upes/btech-cse/:legacy/:rest+/",
+      "permanent": true
+    },
+    {
+      "source": "/btech-cse/",
+      "destination": "/u/upes/btech-cse/",
+      "permanent": true
+    },
+    {
+      "source": "/btech-cse/:rest+/",
+      "destination": "/u/upes/btech-cse/:rest+/",
       "permanent": true
     }
   ],
@@ -37,7 +47,7 @@
       ]
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!subjects/.+\\.svg$).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -54,6 +64,19 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/subjects/(.+)\\.svg",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
         }
       ]
     }

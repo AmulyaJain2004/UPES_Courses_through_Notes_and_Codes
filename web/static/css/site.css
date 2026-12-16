@@ -19,12 +19,22 @@ th, td { text-align: left; padding: 0.25rem 0.5rem 0.25rem 0; vertical-align: to
 dt { font-weight: bold; }
 dd { margin: 0 0 0.5rem; }
 .units li, .results li { margin-bottom: 0.5rem; }
+.toc { display: block; }
 .toc .level-3 { margin-left: 1.5rem; }
 .pager { display: flex; justify-content: space-between; margin-top: 2rem; }
 .note pre { overflow-x: auto; padding: 0.5rem; border: 1px solid #e3c9b6; background: #fff; }
 .note img { max-width: 100%; }
 .note math[display="block"] { overflow-x: auto; margin: 1rem 0; }
 .math-error { color: #b00020; }
+.callout { border-left: 3px solid #c9a58a; padding: 0.25rem 0 0.25rem 0.75rem; margin: 1rem 0; }
+.callout-summary { background: #fff; border: 1px solid #e3c9b6; border-left-width: 3px; }
+.callout-warning { border-left-color: #b00020; }
+.callout-label { font-size: 0.8rem; font-weight: bold; text-transform: uppercase; margin: 0; }
+.artifact { margin: 1rem 0; }
+.artifact img { max-width: 100%; height: auto; background: #fff; }
+.artifact figcaption { font-size: 0.875rem; }
+.route li { margin-bottom: 0.5rem; }
+.concept-meta, .concept-links { margin: 0.25rem 0; }
 .errorlist { color: #b00020; }
 .honeypot { position: absolute; left: -10000px; }
 @media print {
@@ -33,5 +43,6 @@ dd { margin: 0 0 0.5rem; }
   body { max-width: none; margin: 0; padding: 0; border: 0; font-size: 11pt; }
   a { color: inherit; text-decoration: none; }
   .print-unit + .print-unit { break-before: page; }
+  .callout, .artifact { break-inside: avoid; }
   pre, table, math { break-inside: avoid; }
 }

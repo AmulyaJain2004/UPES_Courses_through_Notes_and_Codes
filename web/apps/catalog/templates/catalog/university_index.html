@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Universities | {{ site.name }}{% endblock %}
+{% block description %}University courses mapped unit by unit onto the concept library.{% endblock %}
+{% block content %}
+<h1>Universities</h1>
+<p>Each university course lists its units; each unit is an ordered route through the library's concepts.</p>
+<ul>
+{% for university in universities %}
+<li><a href="{{ university.get_absolute_url }}">{{ university.name }}</a>{% for programme in university.programmes.all %}{% if forloop.first %}: {% else %} &middot; {% endif %}<a href="{{ programme.get_absolute_url }}">{{ programme.short_name }}</a>{% endfor %}</li>
+{% empty %}
+<li>No universities yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

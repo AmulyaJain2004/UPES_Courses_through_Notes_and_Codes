@@ -1,0 +1,9 @@
+direction: right
+P1: Process P1
+P2: Process P2
+R1: Resource R1 {shape: rectangle}
+R2: Resource R2 {shape: rectangle}
+R1 -> P1: held by
+P1 -> R2: waits for
+R2 -> P2: held by
+P2 -> R1: waits for

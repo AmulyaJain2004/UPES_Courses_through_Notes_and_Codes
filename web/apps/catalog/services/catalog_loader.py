@@ -1,10 +1,12 @@
 """
 Reading `content/catalog/` into plain data, with errors that name the file.
 
-Each programme has its own folder; the folder name is its address on the site:
+Each university has its own folder, and each of its programmes a folder inside
+it; folder names are the addresses on the site (/u/<university>/<programme>/):
 
-    <programme>/programme.yaml     name, semesters and specializations
-    <programme>/semester-<n>.yaml  the courses of semester n, each with its units
+    <university>/university.yaml                 name and short name
+    <university>/<programme>/programme.yaml      name, semesters and specializations
+    <university>/<programme>/semester-<n>.yaml   the courses of semester n, with units
 """
 
 from __future__ import annotations
@@ -19,25 +21,9 @@ from django.utils.text import slugify
 from apps.catalog.exceptions import CatalogError
 from apps.catalog.models import Course
 
+UNIVERSITY_FILE_NAME = "university.yaml"
 PROGRAMME_FILE_NAME = "programme.yaml"
-PROGRAMME_SLUG_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-# Top-level addresses the site uses for other pages, so no programme may take them.
-RESERVED_PROGRAMME_SLUGS = frozenset(
-    {
-        "about",
-        "accounts",
-        "admin",
-        "contact",
-        "guides",
-        "health",
-        "links",
-        "search",
-        "specializations",
-        "static",
-        "u",
-    }
-)
-LEGACY_PATH_PATTERN = re.compile(r"^semester-\d+$")
+SLUG_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
 @dataclass(frozen=True)
@@ -70,6 +56,7 @@ class CourseData:
 
 @dataclass(frozen=True)
 class ProgrammeData:
+    university_slug: str
     slug: str
     name: str
     short_name: str
@@ -81,8 +68,23 @@ class ProgrammeData:
 
 
 @dataclass(frozen=True)
-class CatalogData:
+class UniversityData:
+    slug: str
+    name: str
+    short_name: str
+    position: int
     programmes: tuple[ProgrammeData, ...]
+
+
+@dataclass(frozen=True)
+class CatalogData:
+    universities: tuple[UniversityData, ...]
+
+    @property
+    def programmes(self) -> tuple[ProgrammeData, ...]:
+        return tuple(
+            programme for university in self.universities for programme in university.programmes
+        )
 
     @property
     def course_count(self) -> int:
@@ -96,22 +98,46 @@ class CatalogLoader:
     def load(self) -> CatalogData:
         if not self.catalog_directory.is_dir():
             raise CatalogError(f"{self.catalog_directory}: catalog folder not found")
-        programmes = [
-            self._load_programme(folder)
+        universities = [
+            self._load_university(folder)
             for folder in sorted(self.catalog_directory.iterdir())
             if folder.is_dir()
         ]
-        if not programmes:
-            raise CatalogError(f"{self.catalog_directory}: no programme folders found")
-        programmes.sort(key=lambda programme: (programme.position, programme.slug))
-        return CatalogData(programmes=tuple(programmes))
+        if not universities:
+            raise CatalogError(f"{self.catalog_directory}: no university folders found")
+        universities.sort(key=lambda university: (university.position, university.slug))
+        return CatalogData(universities=tuple(universities))
 
-    def _load_programme(self, folder: Path) -> ProgrammeData:
+    def _load_university(self, folder: Path) -> UniversityData:
         slug = folder.name
-        if not PROGRAMME_SLUG_PATTERN.match(slug):
+        if not SLUG_PATTERN.match(slug):
             raise CatalogError(f"{folder}: folder names use lowercase letters, digits and -")
-        if slug in RESERVED_PROGRAMME_SLUGS or LEGACY_PATH_PATTERN.match(slug):
-            raise CatalogError(f"{folder}: '{slug}' is used by another part of the site")
+        path = folder / UNIVERSITY_FILE_NAME
+        document = self._read_yaml(path)
+        try:
+            name = document["name"]
+        except KeyError as error:
+            raise CatalogError(f"{path}: needs 'name'") from error
+        programmes = [
+            self._load_programme(programme_folder, slug)
+            for programme_folder in sorted(folder.iterdir())
+            if programme_folder.is_dir()
+        ]
+        if not programmes:
+            raise CatalogError(f"{folder}: no programme folders found")
+        programmes.sort(key=lambda programme: (programme.position, programme.slug))
+        return UniversityData(
+            slug=slug,
+            name=name,
+            short_name=document.get("short_name") or name,
+            position=int(document.get("position") or 100),
+            programmes=tuple(programmes),
+        )
+
+    def _load_programme(self, folder: Path, university_slug: str) -> ProgrammeData:
+        slug = folder.name
+        if not SLUG_PATTERN.match(slug):
+            raise CatalogError(f"{folder}: folder names use lowercase letters, digits and -")
         path = folder / PROGRAMME_FILE_NAME
         document = self._read_yaml(path)
         try:
@@ -134,6 +160,7 @@ class CatalogLoader:
         for semester in range(1, semester_count + 1):
             courses.extend(self._load_semester(folder, semester, known_specialization_slugs))
         return ProgrammeData(
+            university_slug=university_slug,
             slug=slug,
             name=name,
             short_name=short_name,

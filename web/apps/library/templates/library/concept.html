@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ concept.title }} | {{ subject.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ concept.summary|default:concept.title|truncatechars:160 }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/code.css' %}">{% endblock %}
+{% block breadcrumbs %}{% include "partials/library_breadcrumbs.html" %}{% endblock %}
+{% block content %}
+<article>
+<h1>{{ concept.title }}</h1>
+<p class="concept-meta"><a href="{{ subject.get_absolute_url }}">{{ subject.title }}</a>{% if concept.aliases %} &middot; Also called: {{ concept.aliases|join:", " }}{% endif %}</p>
+{% if page.requires %}<p class="concept-links"><strong>Requires:</strong> {% for required in page.requires %}<a href="{{ required.get_absolute_url }}">{{ required.title }}</a>{% if not forloop.last %} &middot; {% endif %}{% endfor %}</p>{% endif %}
+{% with contents=page.contents %}{% if contents|length > 1 %}
+<nav class="toc" aria-label="Contents">
+<h2>Contents</h2>
+<ul>{% for block in contents %}<li class="level-{{ block.toc_level }}"><a href="#{{ block.anchor }}">{{ block.heading }}</a></li>{% endfor %}</ul>
+</nav>
+{% endif %}{% endwith %}
+{% include "library/partials/concept_body.html" with sections=page.sections trailing_artifacts=page.trailing_artifacts %}
+</article>
+{% if page.related %}
+<h2>Related</h2>
+<p class="concept-links">{% for related in page.related %}<a href="{{ related.get_absolute_url }}">{{ related.title }}</a>{% if not forloop.last %} &middot; {% endif %}{% endfor %}</p>
+{% endif %}
+{% if page.resources %}
+<h2>Resources</h2>
+{% include "library/partials/resource_list.html" with resources=page.resources %}
+{% endif %}
+{% if curricula %}
+<h2>In curricula</h2>
+<ul>
+{% for entry in curricula %}{% with unit=entry.unit course=entry.unit.course %}
+<li>{{ course.programme.university.short_name }} {{ course.programme.short_name }} &rarr; <a href="{{ course.get_absolute_url }}">{{ course.name }}</a> &rarr; <a href="{{ unit.get_absolute_url }}">Unit {{ unit.number }}: {{ unit.title }}</a></li>
+{% endwith %}{% endfor %}
+</ul>
+{% endif %}
+<h2>Sources</h2>
+<ul class="sources">
+{% for source in page.sources %}
+<li>{% if source.url %}<a href="{{ source.url }}" rel="noopener">{{ source.title }}</a>{% else %}{{ source.title }}{% endif %}{% if source.authors %}, {{ source.authors|join:", " }}{% endif %}{% if source.year %} ({{ source.year }}){% endif %}</li>
+{% endfor %}
+</ul>
+<p class="note-meta"><small>Reviewed by {{ concept.reviewed_by }} on {{ concept.reviewed_on|date:"j M Y" }}.</small></p>
+{% endblock %}

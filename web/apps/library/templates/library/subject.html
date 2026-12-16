@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ subject.description|default:subject.title }}{% endblock %}
+{% block breadcrumbs %}{% include "partials/library_breadcrumbs.html" with subject=None %}{% endblock %}
+{% block content %}
+<h1>{{ subject.title }}</h1>
+{% if subject.description %}<p>{{ subject.description }}</p>{% endif %}
+<p><small>{{ subject_map.concept_count }} concept{{ subject_map.concept_count|pluralize }}. Within each group, a concept comes after the concepts it requires.</small></p>
+{% for group in subject_map.groups %}
+<h2>{{ group.title|default:"Concepts" }}</h2>
+{% include "partials/concept_list.html" with concepts=group.concepts %}
+{% empty %}
+<p>No published concepts yet.</p>
+{% endfor %}
+{% if subject_map.collections %}
+<h2>Collections</h2>
+<ul>
+{% for collection in subject_map.collections %}
+<li><a href="{{ collection.get_absolute_url }}">{{ collection.title }}</a>{% if collection.description %}<br><small>{{ collection.description }}</small>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% if subject_map.resources %}
+<h2>Resources</h2>
+{% include "library/partials/resource_list.html" with resources=subject_map.resources %}
+{% endif %}
+{% endblock %}

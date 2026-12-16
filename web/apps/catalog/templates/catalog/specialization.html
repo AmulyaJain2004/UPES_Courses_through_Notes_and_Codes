@@ -5,7 +5,7 @@
 <h1>{{ specialization.name }}</h1>
 <p>{{ programme.name }} specialization courses, by semester.</p>
 {% for semester, courses in semesters %}
-<h2><a href="{% url 'catalog:semester' programme.slug semester %}">Semester {{ semester }}</a></h2>
+<h2><a href="{% url 'catalog:semester' university.slug programme.slug semester %}">Semester {{ semester }}</a></h2>
 {% include "partials/course_table.html" %}
 {% endfor %}
 {% endblock %}

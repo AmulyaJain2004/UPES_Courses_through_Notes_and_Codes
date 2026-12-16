@@ -20,7 +20,7 @@ class RobotsTxtViewTests(SimpleTestCase):
 class SitemapTests(TestCase):
     def test_lists_the_static_pages(self):
         response = self.client.get(reverse("sitemap"))
-        for url_name in ("catalog:home", "pages:about", "contact:form"):
+        for url_name in ("pages:home", "library:subjects", "catalog:universities", "pages:about"):
             self.assertContains(response, f"http://testserver{reverse(url_name)}</loc>")
 
 

@@ -1,26 +1,29 @@
 """
-Keyword search over courses, units and notes.
+Deterministic keyword search over concepts, concept sections, courses and units.
 
 Every word in the query must appear (case-insensitive). Results are grouped:
-courses first, then units, then notes. Three queries per search. This is
-enough for a catalog of this size; full-text and vector search come with RAG.
+concepts first (title, aliases, subject), then sections of concepts (heading
+and text, linking straight to the block's anchor), then courses and units.
+Four queries per search. Retrieval for a future Ask feature is separate and
+starts from the same blocks.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import reduce
-from operator import and_
+from operator import and_, or_
 
 from django.db.models import Q
 
 from apps.catalog.models import Course, Unit
-from apps.notes.models import Note
+from apps.library.models import Concept, ConceptBlock
 
 MAX_QUERY_LENGTH = 100
 MAX_QUERY_TERMS = 6
 MAX_RESULTS_PER_KIND = 20
 EXCERPT_RADIUS = 80
+COURSE_JOIN = "programme__university"
 
 
 @dataclass(frozen=True)
@@ -36,7 +39,12 @@ class SearchService:
         terms = self.terms_of(query)
         if not terms:
             return []
-        return [*self._courses(terms), *self._units(terms), *self._notes(terms)]
+        return [
+            *self._concepts(terms),
+            *self._sections(terms),
+            *self._courses(terms),
+            *self._units(terms),
+        ]
 
     @staticmethod
     def terms_of(query: str) -> list[str]:
@@ -44,16 +52,51 @@ class SearchService:
 
     @staticmethod
     def _all_terms(terms, *fields):
+        """Every term matches at least one of the fields."""
         return reduce(
             and_,
             (
-                reduce(lambda a, b: a | b, (Q(**{f"{f}__icontains": t}) for f in fields))
-                for t in terms
+                reduce(or_, (Q(**{f"{field}__icontains": term}) for field in fields))
+                for term in terms
             ),
         )
 
+    def _concepts(self, terms):
+        concepts = (
+            Concept.objects.select_related("subject")
+            .filter(self._all_terms(terms, "search_terms"))
+            .order_by("subject__position", "position")
+        )
+        return [
+            SearchResult(
+                kind="Concept",
+                title=concept.title,
+                url=concept.get_absolute_url(),
+                context=concept.summary or concept.subject.title,
+            )
+            for concept in concepts[:MAX_RESULTS_PER_KIND]
+        ]
+
+    def _sections(self, terms):
+        blocks = (
+            ConceptBlock.objects.select_related("concept__subject")
+            .filter(self._all_terms(terms, "heading", "plain_text"))
+            .order_by("concept__subject__position", "concept__position", "position")
+        )
+        return [
+            SearchResult(
+                kind="Section",
+                title=f"{block.concept.title}: {block.heading}"
+                if block.heading != block.concept.title
+                else block.concept.title,
+                url=f"{block.concept.get_absolute_url()}#{block.anchor}",
+                context=self._excerpt(block.plain_text, terms[0]),
+            )
+            for block in blocks[:MAX_RESULTS_PER_KIND]
+        ]
+
     def _courses(self, terms):
-        courses = Course.objects.select_related("programme").filter(
+        courses = Course.objects.select_related(COURSE_JOIN).filter(
             self._all_terms(terms, "name", "code")
         )
         return [
@@ -61,13 +104,16 @@ class SearchService:
                 kind="Course",
                 title=f"{course.code} {course.name}",
                 url=course.get_absolute_url(),
-                context=f"{course.programme.short_name}, semester {course.semester}",
+                context=(
+                    f"{course.programme.university.short_name} {course.programme.short_name}, "
+                    f"semester {course.semester}"
+                ),
             )
             for course in courses[:MAX_RESULTS_PER_KIND]
         ]
 
     def _units(self, terms):
-        units = Unit.objects.select_related("course__programme").filter(
+        units = Unit.objects.select_related(f"course__{COURSE_JOIN}").filter(
             self._all_terms(terms, "title")
         )
         return [
@@ -83,25 +129,12 @@ class SearchService:
             for unit in units[:MAX_RESULTS_PER_KIND]
         ]
 
-    def _notes(self, terms):
-        notes = Note.objects.select_related("unit__course__programme").filter(
-            self._all_terms(terms, "title", "plain_text")
-        )
-        return [
-            SearchResult(
-                kind="Notes",
-                title=note.title,
-                url=note.unit.get_absolute_url(),
-                context=self._excerpt(note.plain_text, terms[0]),
-            )
-            for note in notes[:MAX_RESULTS_PER_KIND]
-        ]
-
     @staticmethod
     def _excerpt(text: str, term: str) -> str:
+        text = " ".join(text.split())
         position = text.lower().find(term.lower())
         if position < 0:
             return text[: EXCERPT_RADIUS * 2]
         start = max(position - EXCERPT_RADIUS, 0)
-        excerpt = " ".join(text[start : position + EXCERPT_RADIUS].split())
+        excerpt = text[start : position + EXCERPT_RADIUS]
         return f"...{excerpt}..." if start else f"{excerpt}..."
