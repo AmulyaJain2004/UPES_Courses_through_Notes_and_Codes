@@ -16,7 +16,9 @@ artifacts:
       requests R1. The requests form a cycle, so both processes wait forever.
     after: necessary-conditions
 review:
-  status: in-review
+  status: published
+  reviewed_by: AmulyaJain2004
+  reviewed_on: 2026-12-16
 ---
 
 # Deadlock

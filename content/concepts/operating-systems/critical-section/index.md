@@ -6,7 +6,9 @@ aliases: [critical region]
 requires: [os.race-condition]
 sources: [SRC_OS_001, SRC_OS_002]
 review:
-  status: in-review
+  status: published
+  reviewed_by: AmulyaJain2004
+  reviewed_on: 2026-12-16
 ---
 
 # Critical section

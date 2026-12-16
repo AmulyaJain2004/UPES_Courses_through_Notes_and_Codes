@@ -10,7 +10,9 @@ artifacts:
     title: A binary semaphore protecting a shared counter (POSIX)
     after: binary-and-counting
 review:
-  status: in-review
+  status: published
+  reviewed_by: AmulyaJain2004
+  reviewed_on: 2026-12-16
 ---
 
 # Semaphore

@@ -1,0 +1,4 @@
+id: os.synchronization-from-zero
+title: Synchronization from zero
+description: From a single process to deadlock, in the order each idea needs the last.
+concepts: [os.process, os.race-condition, os.critical-section, os.semaphore, os.deadlock]
