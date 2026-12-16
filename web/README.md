@@ -28,7 +28,7 @@ uv run ruff check . && uv run ruff format .
 config/settings/  base.py (shared), dev.py, test.py, prod.py, build.py (static export)
 config/urls.py    one include per app; config/sitemaps.py lists every public page
 apps/core/        health check, robots.txt, client IP, rate limiter, page caching
-apps/catalog/     semesters, courses, units, specializations: models, YAML loader, pages
+apps/catalog/     programmes, semesters, courses, units, specializations: models, loader, pages
 apps/notes/       unit notes: Markdown + LaTeX (MathML) + code highlighting, rendered at sync
 apps/content/     sync_content (content/ -> database) and build_static_site (-> HTML files)
 apps/search/      keyword search over courses, units and notes

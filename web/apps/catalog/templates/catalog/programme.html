@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ programme.name }} | {{ site.name }}{% endblock %}
+{% block description %}Courses, units and notes for UPES {{ programme.name }}, by semester and specialization.{% endblock %}
+{% block breadcrumbs %}{% include "partials/breadcrumbs.html" with programme=None %}{% endblock %}
+{% block content %}
+<h1>{{ programme.name }}</h1>
+<p>{% if programme.batch %}Batch {{ programme.batch }}, {% endif %}{{ programme.semester_count }} semesters. Notes for {{ overview.noted_unit_count }} of {{ overview.unit_count }} units.</p>
+{% for year, semesters in overview.years %}
+<h2>Year {{ year }}</h2>
+<ul>
+{% for semester in semesters %}
+<li><a href="{% url 'catalog:semester' programme.slug semester.number %}">Semester {{ semester.number }}</a>: {{ semester.course_count }} courses, notes for {{ semester.noted_unit_count }} of {{ semester.unit_count }} units</li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% with specializations=programme.specializations.all %}{% if specializations %}
+<h2>Specializations</h2>
+<ul>
+{% for specialization in specializations %}
+<li><a href="{% url 'catalog:specialization' programme.slug specialization.slug %}">{{ specialization.name }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}{% endwith %}
+{% endblock %}

@@ -1,5 +1,6 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-<a href="{% url 'catalog:home' %}">Courses</a>
-{% if semester_number %} / <a href="{% url 'catalog:semester' semester_number %}">Semester {{ semester_number }}</a>{% endif %}
+<a href="{% url 'catalog:home' %}">Programmes</a>
+{% if programme %} / <a href="{{ programme.get_absolute_url }}">{{ programme.short_name }}</a>{% endif %}
+{% if semester_number %} / <a href="{% url 'catalog:semester' programme.slug semester_number %}">Semester {{ semester_number }}</a>{% endif %}
 {% if course %} / <a href="{{ course.get_absolute_url }}">{{ course.name }}</a>{% endif %}
 </nav>

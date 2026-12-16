@@ -16,17 +16,22 @@ class NoteSynchronizer:
     def sync(self, note_files: list[NoteFile]) -> int:
         Note.objects.all().delete()
         units_by_location = {
-            (unit.course.semester, unit.course.slug, unit.number): unit
-            for unit in Unit.objects.select_related("course")
+            (unit.course.programme.slug, unit.course.semester, unit.course.slug, unit.number): unit
+            for unit in Unit.objects.select_related("course__programme")
         }
         notes = []
         for note_file in note_files:
-            location = (note_file.semester, note_file.course_slug, note_file.unit_number)
+            location = (
+                note_file.programme_slug,
+                note_file.semester,
+                note_file.course_slug,
+                note_file.unit_number,
+            )
             unit = units_by_location.get(location)
             if unit is None:
                 raise NoteError(
                     f"{note_file.source_path}: no such unit in the catalog. "
-                    "Check the semester, the course folder name and the unit number."
+                    "Check the programme and course folder names, the semester and the unit number."
                 )
             rendered = self.renderer.render(note_file.markdown_text)
             notes.append(

@@ -1,33 +1,60 @@
 """
-The course catalog: specializations, courses and their units.
+The course catalog: programmes, their specializations, courses and units.
 
-These tables are an index of `content/catalog/*.yaml`, rebuilt by
+These tables are an index of `content/catalog/<programme>/*.yaml`, rebuilt by
 `manage.py sync_content`. Edit the YAML, never these rows.
 """
 
 from django.db import models
 from django.urls import reverse
 
-SEMESTER_COUNT = 8
-
 
 def year_of_semester(semester: int) -> int:
     return (semester + 1) // 2
 
 
-class Specialization(models.Model):
+class Programme(models.Model):
     slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=200)
+    short_name = models.CharField(max_length=60)
+    batch = models.CharField(max_length=20, blank=True)
+    semester_count = models.PositiveSmallIntegerField()
+    position = models.PositiveSmallIntegerField()
+
+    class Meta:
+        ordering = ["position", "slug"]
+
+    def __str__(self):
+        return self.short_name
+
+    def get_absolute_url(self):
+        return reverse("catalog:programme", kwargs={"programme_slug": self.slug})
+
+
+class Specialization(models.Model):
+    programme = models.ForeignKey(
+        Programme, on_delete=models.CASCADE, related_name="specializations"
+    )
+    slug = models.SlugField()
     name = models.CharField(max_length=120)
     position = models.PositiveSmallIntegerField()
 
     class Meta:
-        ordering = ["position"]
+        ordering = ["programme__position", "position"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["programme", "slug"], name="unique_specialization_per_programme"
+            )
+        ]
 
     def __str__(self):
         return self.name
 
     def get_absolute_url(self):
-        return reverse("catalog:specialization", kwargs={"specialization_slug": self.slug})
+        return reverse(
+            "catalog:specialization",
+            kwargs={"programme_slug": self.programme.slug, "specialization_slug": self.slug},
+        )
 
 
 class Course(models.Model):
@@ -37,6 +64,7 @@ class Course(models.Model):
         PROJECT = "project", "Project"
         LIFE_SKILLS = "life-skills", "Life skills"
 
+    programme = models.ForeignKey(Programme, on_delete=models.CASCADE, related_name="courses")
     semester = models.PositiveSmallIntegerField()
     slug = models.SlugField(max_length=120)
     # Not unique: the handbook reuses a few codes across courses.
@@ -51,18 +79,25 @@ class Course(models.Model):
     position = models.PositiveSmallIntegerField()
 
     class Meta:
-        ordering = ["semester", "position"]
+        ordering = ["programme__position", "semester", "position"]
         constraints = [
-            models.UniqueConstraint(fields=["semester", "slug"], name="unique_course_per_semester")
+            models.UniqueConstraint(
+                fields=["programme", "semester", "slug"], name="unique_course_per_semester"
+            )
         ]
 
     def __str__(self):
         return f"{self.code} {self.name}"
 
     def get_absolute_url(self):
-        return reverse(
-            "catalog:course", kwargs={"semester": self.semester, "course_slug": self.slug}
-        )
+        return reverse("catalog:course", kwargs=self.url_kwargs())
+
+    def url_kwargs(self) -> dict:
+        return {
+            "programme_slug": self.programme.slug,
+            "semester": self.semester,
+            "course_slug": self.slug,
+        }
 
     @property
     def year(self) -> int:
@@ -86,10 +121,5 @@ class Unit(models.Model):
 
     def get_absolute_url(self):
         return reverse(
-            "catalog:unit",
-            kwargs={
-                "semester": self.course.semester,
-                "course_slug": self.course.slug,
-                "unit_number": self.number,
-            },
+            "catalog:unit", kwargs={**self.course.url_kwargs(), "unit_number": self.number}
         )

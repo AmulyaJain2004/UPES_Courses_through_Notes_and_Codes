@@ -1,7 +1,8 @@
 """
 Reading note files into plain data.
 
-A note lives at `content/notes/semester-<n>/<course-slug>/unit-<k>.md` and starts
+A note lives at `content/notes/<programme>/semester-<n>/<course-slug>/unit-<k>.md`
+and starts
 with a YAML header:
 
     ---
@@ -23,12 +24,13 @@ import yaml
 
 from apps.notes.exceptions import NoteError
 
-NOTE_PATH_PATTERN = re.compile(r"^semester-(\d)/([a-z0-9-]+)/unit-(\d+)\.md$")
+NOTE_PATH_PATTERN = re.compile(r"^([a-z0-9-]+)/semester-(\d+)/([a-z0-9-]+)/unit-(\d+)\.md$")
 FRONT_MATTER_PATTERN = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 
 
 @dataclass(frozen=True)
 class NoteFile:
+    programme_slug: str
     semester: int
     course_slug: str
     unit_number: int
@@ -61,7 +63,8 @@ class NoteLoader:
         location = NOTE_PATH_PATTERN.match(relative_path)
         if not location:
             raise NoteError(
-                f"{relative_path}: notes must be at semester-<n>/<course-slug>/unit-<k>.md"
+                f"{relative_path}: notes must be at "
+                "<programme>/semester-<n>/<course-slug>/unit-<k>.md"
             )
         text = path.read_text(encoding="utf-8")
         front_matter_match = FRONT_MATTER_PATTERN.match(text)
@@ -77,9 +80,10 @@ class NoteLoader:
         if updated_on is not None and not isinstance(updated_on, datetime.date):
             raise NoteError(f"{relative_path}: 'updated' must be a date like 2026-12-15")
         return NoteFile(
-            semester=int(location.group(1)),
-            course_slug=location.group(2),
-            unit_number=int(location.group(3)),
+            programme_slug=location.group(1),
+            semester=int(location.group(2)),
+            course_slug=location.group(3),
+            unit_number=int(location.group(4)),
             source_path=relative_path,
             title=front_matter.get("title"),
             authors=tuple(front_matter.get("authors") or ()),

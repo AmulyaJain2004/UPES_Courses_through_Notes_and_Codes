@@ -18,8 +18,10 @@ Visitors only ever see the Vercel address. Render's free tier sleeps after about
 `client/vercel.json` forwards `/contact/` and `/search/` to Render and sets the
 security headers. With `trailingSlash` on, Vercel matches rewrite sources
 strictly, so each source must end in `/` (`/contact/:path*` would match
-nothing, since Vercel first redirects `/contact/x` to `/contact/x/`). Every push to `main` rebuilds the site, including content
-changes. Project settings: framework "Other", build command `npm run build`,
+nothing, since Vercel first redirects `/contact/x` to `/contact/x/`). It also
+redirects (301) the old top-level B.Tech CSE addresses (`/semester-3/...`,
+`/specializations/...`) to `/btech-cse/...`, matching the Django redirect.
+Every push to `main` rebuilds the site, including content changes. Project settings: framework "Other", build command `npm run build`,
 output directory `dist`, and "Include files outside the root directory" on.
 
 ## Render (root directory: `web/`)

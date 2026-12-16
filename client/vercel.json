@@ -1,5 +1,17 @@
 {
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/:legacy(semester-\\d+|specializations)/",
+      "destination": "/btech-cse/:legacy/",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(semester-\\d+|specializations)/:rest+/",
+      "destination": "/btech-cse/:legacy/:rest+/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/contact/",

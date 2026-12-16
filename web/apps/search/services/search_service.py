@@ -53,31 +53,38 @@ class SearchService:
         )
 
     def _courses(self, terms):
-        courses = Course.objects.filter(self._all_terms(terms, "name", "code"))
+        courses = Course.objects.select_related("programme").filter(
+            self._all_terms(terms, "name", "code")
+        )
         return [
             SearchResult(
                 kind="Course",
                 title=f"{course.code} {course.name}",
                 url=course.get_absolute_url(),
-                context=f"Semester {course.semester}",
+                context=f"{course.programme.short_name}, semester {course.semester}",
             )
             for course in courses[:MAX_RESULTS_PER_KIND]
         ]
 
     def _units(self, terms):
-        units = Unit.objects.select_related("course").filter(self._all_terms(terms, "title"))
+        units = Unit.objects.select_related("course__programme").filter(
+            self._all_terms(terms, "title")
+        )
         return [
             SearchResult(
                 kind="Unit",
                 title=f"Unit {unit.number}: {unit.title}",
                 url=unit.get_absolute_url(),
-                context=f"{unit.course.name}, semester {unit.course.semester}",
+                context=(
+                    f"{unit.course.name}, {unit.course.programme.short_name} "
+                    f"semester {unit.course.semester}"
+                ),
             )
             for unit in units[:MAX_RESULTS_PER_KIND]
         ]
 
     def _notes(self, terms):
-        notes = Note.objects.select_related("unit__course").filter(
+        notes = Note.objects.select_related("unit__course__programme").filter(
             self._all_terms(terms, "title", "plain_text")
         )
         return [

@@ -6,8 +6,8 @@ existing notes.
 ## Writing notes
 
 1. Find the unit on the website. Its address tells you where the file goes:
-   `/semester-3/database-management-systems/unit-2/` is
-   `content/notes/semester-3/database-management-systems/unit-2.md`.
+   `/btech-cse/semester-3/database-management-systems/unit-2/` is
+   `content/notes/btech-cse/semester-3/database-management-systems/unit-2.md`.
 2. Write the note in Markdown, with the header described in
    [`content/README.md`](content/README.md). LaTeX maths and code blocks work.
 3. List your sources in the header. Notes written with AI help must be read and

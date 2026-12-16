@@ -16,7 +16,7 @@ class SearchTests(TestCase):
             content_directory = write_content(Path(directory))
             write_note(
                 content_directory,
-                "semester-3/database-management-systems/unit-1.md",
+                "btech-cse/semester-3/database-management-systems/unit-1.md",
                 "A primary key identifies each row of a relation.\n",
             )
             ContentPipeline(content_directory).sync()

@@ -14,7 +14,9 @@ class StaticSiteBuilderTests(TestCase):
         self.addCleanup(temporary_directory.cleanup)
         root = Path(temporary_directory.name)
         content_directory = write_content(root / "content")
-        write_note(content_directory, "semester-3/database-management-systems/unit-1.md", "Hi\n")
+        write_note(
+            content_directory, "btech-cse/semester-3/database-management-systems/unit-1.md", "Hi\n"
+        )
         ContentPipeline(content_directory).sync()
         self.static_root = root / "static-root"
         (self.static_root / "css").mkdir(parents=True)
@@ -31,11 +33,12 @@ class StaticSiteBuilderTests(TestCase):
         for relative_path in [
             "index.html",
             "about/index.html",
-            "semester-3/index.html",
-            "semester-3/database-management-systems/index.html",
-            "semester-3/database-management-systems/unit-1/index.html",
-            "semester-3/database-management-systems/print/index.html",
-            "specializations/aiml/index.html",
+            "btech-cse/semester-3/index.html",
+            "btech-cse/semester-3/database-management-systems/index.html",
+            "btech-cse/semester-3/database-management-systems/unit-1/index.html",
+            "btech-cse/semester-3/database-management-systems/print/index.html",
+            "btech-cse/index.html",
+            "btech-cse/specializations/aiml/index.html",
             "404.html",
             "robots.txt",
             "sitemap.xml",
@@ -53,4 +56,4 @@ class StaticSiteBuilderTests(TestCase):
     def test_absolute_urls_use_the_public_address(self):
         self.build()
         sitemap = (self.output_directory / "sitemap.xml").read_text()
-        self.assertIn("<loc>https://courses.example/semester-3/</loc>", sitemap)
+        self.assertIn("<loc>https://courses.example/btech-cse/semester-3/</loc>", sitemap)

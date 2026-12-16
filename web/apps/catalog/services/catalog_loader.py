@@ -1,12 +1,15 @@
 """
 Reading `content/catalog/` into plain data, with errors that name the file.
 
-    programme.yaml       the programme and its specializations
-    semester-<n>.yaml    the courses of semester n, each with its units
+Each programme has its own folder; the folder name is its address on the site:
+
+    <programme>/programme.yaml     name, semesters and specializations
+    <programme>/semester-<n>.yaml  the courses of semester n, each with its units
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -14,9 +17,27 @@ import yaml
 from django.utils.text import slugify
 
 from apps.catalog.exceptions import CatalogError
-from apps.catalog.models import SEMESTER_COUNT, Course
+from apps.catalog.models import Course
 
 PROGRAMME_FILE_NAME = "programme.yaml"
+PROGRAMME_SLUG_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+# Top-level addresses the site uses for other pages, so no programme may take them.
+RESERVED_PROGRAMME_SLUGS = frozenset(
+    {
+        "about",
+        "accounts",
+        "admin",
+        "contact",
+        "guides",
+        "health",
+        "links",
+        "search",
+        "specializations",
+        "static",
+        "u",
+    }
+)
+LEGACY_PATH_PATTERN = re.compile(r"^semester-\d+$")
 
 
 @dataclass(frozen=True)
@@ -48,9 +69,24 @@ class CourseData:
 
 
 @dataclass(frozen=True)
-class CatalogData:
+class ProgrammeData:
+    slug: str
+    name: str
+    short_name: str
+    batch: str
+    semester_count: int
+    position: int
     specializations: tuple[SpecializationData, ...]
     courses: tuple[CourseData, ...]
+
+
+@dataclass(frozen=True)
+class CatalogData:
+    programmes: tuple[ProgrammeData, ...]
+
+    @property
+    def course_count(self) -> int:
+        return sum(len(programme.courses) for programme in self.programmes)
 
 
 class CatalogLoader:
@@ -58,26 +94,58 @@ class CatalogLoader:
         self.catalog_directory = catalog_directory
 
     def load(self) -> CatalogData:
-        specializations = self._load_specializations()
-        known_specialization_slugs = {specialization.slug for specialization in specializations}
-        courses = []
-        for semester in range(1, SEMESTER_COUNT + 1):
-            courses.extend(self._load_semester(semester, known_specialization_slugs))
-        return CatalogData(specializations=tuple(specializations), courses=tuple(courses))
+        if not self.catalog_directory.is_dir():
+            raise CatalogError(f"{self.catalog_directory}: catalog folder not found")
+        programmes = [
+            self._load_programme(folder)
+            for folder in sorted(self.catalog_directory.iterdir())
+            if folder.is_dir()
+        ]
+        if not programmes:
+            raise CatalogError(f"{self.catalog_directory}: no programme folders found")
+        programmes.sort(key=lambda programme: (programme.position, programme.slug))
+        return CatalogData(programmes=tuple(programmes))
 
-    def _load_specializations(self) -> list[SpecializationData]:
-        path = self.catalog_directory / PROGRAMME_FILE_NAME
+    def _load_programme(self, folder: Path) -> ProgrammeData:
+        slug = folder.name
+        if not PROGRAMME_SLUG_PATTERN.match(slug):
+            raise CatalogError(f"{folder}: folder names use lowercase letters, digits and -")
+        if slug in RESERVED_PROGRAMME_SLUGS or LEGACY_PATH_PATTERN.match(slug):
+            raise CatalogError(f"{folder}: '{slug}' is used by another part of the site")
+        path = folder / PROGRAMME_FILE_NAME
         document = self._read_yaml(path)
         try:
-            return [
+            semester_count = int(document["semesters"])
+            name = document["name"]
+            short_name = document.get("short_name") or name
+            specializations = tuple(
                 SpecializationData(slug=entry["slug"], name=entry["name"])
-                for entry in document["specializations"]
-            ]
-        except (KeyError, TypeError) as error:
-            raise CatalogError(f"{path}: every specialization needs a slug and a name") from error
+                for entry in document.get("specializations") or ()
+            )
+        except (KeyError, TypeError, ValueError) as error:
+            raise CatalogError(
+                f"{path}: needs 'name' and 'semesters', and every specialization "
+                "needs a slug and a name"
+            ) from error
+        known_specialization_slugs = {specialization.slug for specialization in specializations}
+        if len(known_specialization_slugs) != len(specializations):
+            raise CatalogError(f"{path}: two specializations share a slug")
+        courses = []
+        for semester in range(1, semester_count + 1):
+            courses.extend(self._load_semester(folder, semester, known_specialization_slugs))
+        return ProgrammeData(
+            slug=slug,
+            name=name,
+            short_name=short_name,
+            batch=str(document.get("batch") or ""),
+            semester_count=semester_count,
+            position=int(document.get("position") or 100),
+            specializations=specializations,
+            courses=tuple(courses),
+        )
 
-    def _load_semester(self, semester: int, known_specialization_slugs: set[str]):
-        path = self.catalog_directory / f"semester-{semester}.yaml"
+    def _load_semester(self, folder: Path, semester: int, known_specialization_slugs: set[str]):
+        path = folder / f"semester-{semester}.yaml"
         document = self._read_yaml(path)
         if document.get("semester") != semester:
             raise CatalogError(f"{path}: expected 'semester: {semester}'")
