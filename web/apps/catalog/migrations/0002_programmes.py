@@ -18,7 +18,6 @@ def clear_catalog(apps, schema_editor):
 class Migration(migrations.Migration):
     dependencies = [
         ("catalog", "0001_initial"),
-        ("notes", "0001_initial"),
     ]
 
     operations = [

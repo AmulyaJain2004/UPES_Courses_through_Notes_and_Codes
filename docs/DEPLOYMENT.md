@@ -4,7 +4,7 @@ Two free hosts, one domain:
 
 | Host | Serves | Why |
 | ---- | ------ | --- |
-| Vercel | Every catalog and note page, as static HTML built from `web/` | Instant from a CDN, never sleeps |
+| Vercel | Every subject, concept, collection and university page (and diagram SVGs), as static files built from `web/` | Instant from a CDN, never sleeps |
 | Render | Django itself: `/contact/` and `/search/` (and Ask, later) | Needs a server; Vercel forwards these paths |
 
 Visitors only ever see the Vercel address. Render's free tier sleeps after about
@@ -13,14 +13,18 @@ Visitors only ever see the Vercel address. Render's free tier sleeps after about
 
 ## Vercel (project root: `client/`)
 
-`client/build.mjs` installs uv if needed and runs
+`client/build.mjs` installs uv if needed, installs the pinned d2 diagram tool
+(`web/scripts/install_d2.sh`, checksum verified) and runs
 `manage.py build_static_site --output dist` with `config.settings.build`.
 `client/vercel.json` forwards `/contact/` and `/search/` to Render and sets the
 security headers. With `trailingSlash` on, Vercel matches rewrite sources
 strictly, so each source must end in `/` (`/contact/:path*` would match
 nothing, since Vercel first redirects `/contact/x` to `/contact/x/`). It also
-redirects (301) the old top-level B.Tech CSE addresses (`/semester-3/...`,
-`/specializations/...`) to `/btech-cse/...`, matching the Django redirect.
+redirects (301) the old B.Tech CSE addresses (`/semester-3/...`,
+`/specializations/...`, `/btech-cse/...`) to `/u/upes/btech-cse/...`, matching
+the Django redirects. Diagram SVGs under `/subjects/` get their own
+Content-Security-Policy (inline styles allowed, scripts still blocked), because
+D2 styles its SVG with an inline `<style>` element.
 Every push to `main` rebuilds the site, including content changes. Project settings: framework "Other", build command `npm run build`,
 output directory `dist`, and "Include files outside the root directory" on.
 
@@ -30,7 +34,7 @@ output directory `dist`, and "Include files outside the root directory" on.
 site instead of creating one, set in its dashboard:
 
 - Root directory: `web`
-- Build command: `pip install uv && uv sync --locked --no-dev && uv run --no-sync python manage.py collectstatic --noinput && uv run --no-sync python manage.py migrate --noinput && uv run --no-sync python manage.py sync_content`
+- Build command: `bash scripts/install_d2.sh && pip install uv && uv sync --locked --no-dev && uv run --no-sync python manage.py collectstatic --noinput && uv run --no-sync python manage.py migrate --noinput && uv run --no-sync python manage.py sync_content`
 - Start command: `uv run --no-sync gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2`
 - Health check path: `/health/`
 - Environment: `PYTHON_VERSION=3.13`, `DJANGO_SETTINGS_MODULE=config.settings.prod`,

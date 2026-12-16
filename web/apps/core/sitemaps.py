@@ -8,7 +8,13 @@ class StaticPagesSitemap(Sitemap):
     changefreq = "monthly"
 
     def items(self):
-        return ["catalog:home", "pages:about", "contact:form"]
+        return [
+            "pages:home",
+            "library:subjects",
+            "catalog:universities",
+            "pages:about",
+            "contact:form",
+        ]
 
     def location(self, url_name):
         return reverse(url_name)

@@ -1,0 +1,4 @@
+<div class="note">
+{% for section in sections %}{{ section.block.html|safe }}{% for artifact in section.artifacts %}{% include "library/partials/artifact.html" %}{% endfor %}{% endfor %}
+{% for artifact in trailing_artifacts %}{% include "library/partials/artifact.html" %}{% endfor %}
+</div>

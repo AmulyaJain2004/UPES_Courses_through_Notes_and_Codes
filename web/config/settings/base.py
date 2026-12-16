@@ -22,7 +22,9 @@ environ.Env.read_env(BASE_DIR / ".env")
 
 SITE_NAME = "UPES Courses"
 SITE_FULL_NAME = "UPES Courses through Notes and Codes"
-SITE_DESCRIPTION = "Course notes for UPES programmes, by semester, course and unit."
+SITE_DESCRIPTION = (
+    "A library of concepts, each explained once, with university courses mapped onto it."
+)
 SOURCE_REPOSITORY_URL = "https://github.com/AmulyaJain2004/UPES_Courses_through_Notes_and_Codes"
 
 # Where visitors reach the site. Static pages are built for this address.
@@ -30,8 +32,12 @@ PUBLIC_SITE_URL = env(
     "PUBLIC_SITE_URL", default="https://upes-courses-through-notes-and-code.vercel.app"
 )
 
-# The content repository folder: catalog YAML and note Markdown.
+# The content repository folder: library, catalog and overlays.
 CONTENT_DIR = Path(env("CONTENT_DIR", default=str(BASE_DIR.parent / "content")))
+
+# The d2 diagram tool. scripts/install_d2.sh puts a pinned copy in .tools/.
+_INSTALLED_D2 = BASE_DIR / ".tools" / "d2" / "bin" / "d2"
+D2_BINARY = env("D2_BINARY", default=str(_INSTALLED_D2) if _INSTALLED_D2.exists() else "d2")
 
 # ---------------------------------------------------------------------------
 # Core
@@ -53,8 +59,8 @@ INSTALLED_APPS = [
     "django.contrib.sitemaps",
     "anymail",
     "apps.core",
+    "apps.library",
     "apps.catalog",
-    "apps.notes",
     "apps.content",
     "apps.search",
     "apps.pages",

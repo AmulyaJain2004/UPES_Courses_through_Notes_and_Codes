@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Subjects | {{ site.name }}{% endblock %}
+{% block description %}Every subject in the library, each a map of its concepts.{% endblock %}
+{% block content %}
+<h1>Subjects</h1>
+{% for domain in domains %}
+<h2>{{ domain.title }}</h2>
+{% if domain.description %}<p>{{ domain.description }}</p>{% endif %}
+<ul>
+{% for subject in domain.subjects.all %}
+<li><a href="{{ subject.get_absolute_url }}">{{ subject.title }}</a>{% if subject.description %}<br><small>{{ subject.description }}</small>{% endif %}</li>
+{% endfor %}
+</ul>
+{% empty %}
+<p>No subjects yet.</p>
+{% endfor %}
+{% endblock %}

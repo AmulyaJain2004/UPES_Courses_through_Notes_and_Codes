@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ site.full_name }}</h1>
+<p>{{ site.description }}</p>
+<h2>Subjects</h2>
+{% for domain in domains %}
+<h3>{{ domain.title }}</h3>
+<ul>
+{% for subject in domain.subjects.all %}
+<li><a href="{{ subject.get_absolute_url }}">{{ subject.title }}</a>{% if subject.description %}<br><small>{{ subject.description }}</small>{% endif %}</li>
+{% endfor %}
+</ul>
+{% empty %}
+<p>No subjects yet.</p>
+{% endfor %}
+<h2>University courses</h2>
+<p>University syllabi, unit by unit, each unit a route through the concepts above.</p>
+<ul>
+{% for university in universities %}
+<li><a href="{{ university.get_absolute_url }}">{{ university.name }}</a>{% for programme in university.programmes.all %}{% if forloop.first %}: {% else %} &middot; {% endif %}<a href="{{ programme.get_absolute_url }}">{{ programme.short_name }}</a>{% endfor %}</li>
+{% empty %}
+<li>No universities yet.</li>
+{% endfor %}
+</ul>
+{% endblock %}

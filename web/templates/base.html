@@ -11,15 +11,16 @@
 </head>
 <body>
 <header>
-<a href="{% url 'catalog:home' %}"><strong>{{ site.name }}</strong></a>
+<a href="{% url 'pages:home' %}"><strong>{{ site.name }}</strong></a>
 <nav aria-label="Main">
-<a href="{% url 'catalog:home' %}">Programmes</a>
+<a href="{% url 'library:subjects' %}">Subjects</a>
+<a href="{% url 'catalog:universities' %}">Universities</a>
 <a href="{% url 'pages:about' %}">About</a>
 <a href="{% url 'contact:form' %}">Contact</a>
 </nav>
 <form class="search" role="search" method="get" action="{% url 'search:results' %}">
 <label for="site-search">Search</label>
-<input id="site-search" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="Course, unit or topic">
+<input id="site-search" type="search" name="q" value="{{ query|default:'' }}" maxlength="100" placeholder="Concept, course or topic">
 <button type="submit">Search</button>
 </form>
 </header>

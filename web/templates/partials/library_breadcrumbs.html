@@ -1,0 +1,4 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<a href="{% url 'library:subjects' %}">Subjects</a>
+{% if subject %} / <a href="{{ subject.get_absolute_url }}">{{ subject.title }}</a>{% endif %}
+</nav>

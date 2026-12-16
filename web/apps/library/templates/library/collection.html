@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ collection.title }} | {{ subject.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ collection.description|default:collection.title }}{% endblock %}
+{% block breadcrumbs %}{% include "partials/library_breadcrumbs.html" %}{% endblock %}
+{% block content %}
+<h1>{{ collection.title }}</h1>
+{% if collection.description %}<p>{{ collection.description }}</p>{% endif %}
+<p><small>{{ concepts|length }} concept{{ concepts|length|pluralize }}, in order.</small></p>
+{% include "partials/concept_list.html" %}
+{% endblock %}

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ course.name }} ({{ course.code }}) | {{ site.name }}{% endblock %}
-{% block description %}{{ course.name }}, UPES {{ programme.short_name }} semester {{ course.semester }}: units and notes.{% endblock %}
+{% block description %}{{ course.name }}, {{ university.short_name }} {{ programme.short_name }} semester {{ course.semester }}: units mapped to concepts.{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=course.semester course=None %}{% endblock %}
 {% block content %}
 <h1>{{ course.name }}</h1>
@@ -14,14 +14,14 @@
 <dt>Specialization</dt><dd>{% for specialization in specializations %}<a href="{{ specialization.get_absolute_url }}">{{ specialization.name }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd>
 {% endif %}{% endwith %}
 </dl>
-{% if units %}
+{% if routes %}
 <h2>Units</h2>
 <ol class="units">
-{% for unit in units %}
-<li><a href="{{ unit.get_absolute_url }}">{{ unit.title }}</a> <small>{{ unit.hours }} hours{% if unit.has_note %}, notes ready{% else %}, no notes yet{% endif %}</small></li>
+{% for route in routes %}
+<li><a href="{{ route.unit.get_absolute_url }}">{{ route.unit.title }}</a> <small>{{ route.unit.hours }} hours, {% if route.concepts %}{{ route.concepts|length }} concept{{ route.concepts|length|pluralize }}{% else %}not mapped yet{% endif %}</small></li>
 {% endfor %}
 </ol>
-{% if has_notes %}<p><a href="{% url 'catalog:course_print' programme.slug course.semester course.slug %}">All notes on one page</a>, ready to print or save as PDF.</p>{% endif %}
+{% if is_mapped %}<p><a href="{% url 'catalog:course_print' university.slug programme.slug course.semester course.slug %}">Every mapped concept on one page</a>, ready to print or save as PDF.</p>{% endif %}
 {% else %}
 <p>This {{ course.get_kind_display|lower }} course has no units listed.</p>
 {% endif %}

@@ -2,18 +2,29 @@
 Read-only catalog queries for views. Each function makes a fixed, small number
 of queries however big the catalog grows; tests pin those numbers.
 
-Every course URL contains its programme's slug, so courses are always loaded
-with their programme joined in. Units link to notes through the reverse
-one-to-one `note` (apps.notes).
+Every course URL contains its university and programme slugs, so courses are
+always loaded with both joined in. A unit is "mapped" when an overlay routes it
+to library concepts.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from django.db.models import BooleanField, Count, ExpressionWrapper, Prefetch, Q
+from django.db.models import Count, Prefetch, Q
 
-from apps.catalog.models import Course, Programme, Specialization, Unit, year_of_semester
+from apps.catalog.models import (
+    Course,
+    OverlayConcept,
+    Programme,
+    Specialization,
+    Unit,
+    University,
+    year_of_semester,
+)
+
+PROGRAMME_JOIN = "programme__university"
+COURSE_JOIN = "course__programme__university"
 
 
 @dataclass(frozen=True)
@@ -21,7 +32,7 @@ class SemesterSummary:
     number: int
     course_count: int
     unit_count: int
-    noted_unit_count: int
+    mapped_unit_count: int
 
     @property
     def year(self) -> int:
@@ -45,8 +56,8 @@ class ProgrammeOverview:
         return sum(semester.unit_count for semester in self.semesters)
 
     @property
-    def noted_unit_count(self) -> int:
-        return sum(semester.noted_unit_count for semester in self.semesters)
+    def mapped_unit_count(self) -> int:
+        return sum(semester.mapped_unit_count for semester in self.semesters)
 
 
 @dataclass(frozen=True)
@@ -67,21 +78,33 @@ class SemesterCourses:
         return year_of_semester(self.number)
 
 
+@dataclass(frozen=True)
+class UnitRoute:
+    """A unit and the ordered canonical concepts its overlay routes to."""
+
+    unit: Unit
+    concepts: list = field(default_factory=list)
+
+
+MAPPED_UNITS = Count("units", filter=Q(units__overlay_concepts__isnull=False), distinct=True)
+
+
 def _with_unit_counts(courses):
     return courses.annotate(
-        unit_count=Count("units", distinct=True),
-        noted_unit_count=Count("units__note", distinct=True),
-    )
-
-
-def _units_with_note_flag():
-    return Unit.objects.annotate(
-        has_note=ExpressionWrapper(Q(note__isnull=False), output_field=BooleanField())
+        unit_count=Count("units", distinct=True), mapped_unit_count=MAPPED_UNITS
     )
 
 
 def _specializations_with_programme():
-    return Prefetch("specializations", queryset=Specialization.objects.select_related("programme"))
+    return Prefetch(
+        "specializations", queryset=Specialization.objects.select_related(PROGRAMME_JOIN)
+    )
+
+
+def _overlay_entries():
+    return Prefetch(
+        "overlay_concepts", queryset=OverlayConcept.objects.select_related("concept__subject")
+    )
 
 
 def _semester_summaries_by_programme(courses) -> dict[int, list[SemesterSummary]]:
@@ -90,7 +113,7 @@ def _semester_summaries_by_programme(courses) -> dict[int, list[SemesterSummary]
         .annotate(
             course_count=Count("id", distinct=True),
             unit_count=Count("units", distinct=True),
-            noted_unit_count=Count("units__note", distinct=True),
+            mapped_unit_count=MAPPED_UNITS,
         )
         .order_by("programme_id", "semester")
     )
@@ -101,37 +124,58 @@ def _semester_summaries_by_programme(courses) -> dict[int, list[SemesterSummary]
                 number=row["semester"],
                 course_count=row["course_count"],
                 unit_count=row["unit_count"],
-                noted_unit_count=row["noted_unit_count"],
+                mapped_unit_count=row["mapped_unit_count"],
             )
         )
     return summaries
 
 
-def programme_overviews() -> list[ProgrammeOverview]:
-    """Every programme with its semesters, for the home page."""
-    summaries = _semester_summaries_by_programme(Course.objects.all())
-    return [
+def universities_with_programmes() -> list[University]:
+    return list(University.objects.prefetch_related("programmes"))
+
+
+def university_overview(university_slug: str):
+    """A university and the overview of each of its programmes."""
+    university = University.objects.filter(slug=university_slug).first()
+    if university is None:
+        return None, []
+    programmes = list(university.programmes.all())
+    for programme in programmes:
+        programme.university = university
+    summaries = _semester_summaries_by_programme(Course.objects.filter(programme__in=programmes))
+    return university, [
         ProgrammeOverview(programme=programme, semesters=summaries.get(programme.id, []))
-        for programme in Programme.objects.all()
+        for programme in programmes
     ]
 
 
-def programme_overview(programme_slug: str) -> ProgrammeOverview | None:
+def programme_overview(university_slug: str, programme_slug: str) -> ProgrammeOverview | None:
     """One programme with its semesters and specializations."""
     programme = (
-        Programme.objects.filter(slug=programme_slug).prefetch_related("specializations").first()
+        Programme.objects.select_related("university")
+        .filter(university__slug=university_slug, slug=programme_slug)
+        .prefetch_related("specializations")
+        .first()
     )
     if programme is None:
         return None
+    for specialization in programme.specializations.all():
+        specialization.programme = programme
     summaries = _semester_summaries_by_programme(Course.objects.filter(programme=programme))
     return ProgrammeOverview(programme=programme, semesters=summaries.get(programme.id, []))
 
 
-def semester_courses(programme_slug: str, semester: int) -> SemesterCourses | None:
+def _programme_courses(university_slug: str, programme_slug: str):
+    return Course.objects.select_related(PROGRAMME_JOIN).filter(
+        programme__university__slug=university_slug, programme__slug=programme_slug
+    )
+
+
+def semester_courses(university_slug: str, programme_slug: str, semester: int):
     courses = list(
-        _with_unit_counts(Course.objects.filter(programme__slug=programme_slug, semester=semester))
-        .select_related("programme")
-        .prefetch_related(_specializations_with_programme())
+        _with_unit_counts(
+            _programme_courses(university_slug, programme_slug).filter(semester=semester)
+        ).prefetch_related(_specializations_with_programme())
     )
     if not courses:
         return None
@@ -155,38 +199,39 @@ def semester_courses(programme_slug: str, semester: int) -> SemesterCourses | No
     )
 
 
-def _course(programme_slug: str, semester: int, course_slug: str):
-    return Course.objects.select_related("programme").filter(
-        programme__slug=programme_slug, semester=semester, slug=course_slug
+def _course(university_slug, programme_slug, semester, course_slug):
+    return _programme_courses(university_slug, programme_slug).filter(
+        semester=semester, slug=course_slug
     )
 
 
-def course_with_units(programme_slug: str, semester: int, course_slug: str) -> Course | None:
-    return (
-        _course(programme_slug, semester, course_slug)
+def course_with_routes(university_slug, programme_slug, semester, course_slug):
+    """A course and each unit's concept route."""
+    course = (
+        _course(university_slug, programme_slug, semester, course_slug)
         .prefetch_related(
             _specializations_with_programme(),
-            Prefetch("units", queryset=_units_with_note_flag()),
+            Prefetch("units", queryset=Unit.objects.prefetch_related(_overlay_entries())),
         )
         .first()
     )
+    if course is None:
+        return None, []
+    routes = []
+    for unit in course.units.all():
+        unit.course = course
+        routes.append(
+            UnitRoute(unit=unit, concepts=[entry.concept for entry in unit.overlay_concepts.all()])
+        )
+    return course, routes
 
 
-def course_with_notes(programme_slug: str, semester: int, course_slug: str) -> Course | None:
-    """A course with every unit's note loaded, for the printable course page."""
-    return (
-        _course(programme_slug, semester, course_slug)
-        .prefetch_related(Prefetch("units", queryset=Unit.objects.select_related("note")))
-        .first()
-    )
-
-
-def unit_with_note(
-    programme_slug: str, semester: int, course_slug: str, unit_number: int
-) -> Unit | None:
-    return (
-        Unit.objects.select_related("course__programme", "note")
+def unit_route(university_slug, programme_slug, semester, course_slug, unit_number):
+    unit = (
+        Unit.objects.select_related(COURSE_JOIN)
+        .prefetch_related(_overlay_entries())
         .filter(
+            course__programme__university__slug=university_slug,
             course__programme__slug=programme_slug,
             course__semester=semester,
             course__slug=course_slug,
@@ -194,6 +239,9 @@ def unit_with_note(
         )
         .first()
     )
+    if unit is None:
+        return None
+    return UnitRoute(unit=unit, concepts=[entry.concept for entry in unit.overlay_concepts.all()])
 
 
 def sibling_units(unit: Unit) -> tuple[Unit | None, Unit | None]:
@@ -207,19 +255,31 @@ def sibling_units(unit: Unit) -> tuple[Unit | None, Unit | None]:
     return by_number.get(unit.number - 1), by_number.get(unit.number + 1)
 
 
-def specialization_with_courses(programme_slug: str, specialization_slug: str):
+def specialization_with_courses(university_slug, programme_slug, specialization_slug):
     specialization = (
-        Specialization.objects.select_related("programme")
-        .filter(programme__slug=programme_slug, slug=specialization_slug)
+        Specialization.objects.select_related(PROGRAMME_JOIN)
+        .filter(
+            programme__university__slug=university_slug,
+            programme__slug=programme_slug,
+            slug=specialization_slug,
+        )
         .first()
     )
     if specialization is None:
         return None, []
-    courses = list(_with_unit_counts(specialization.courses.select_related("programme")))
+    courses = list(_with_unit_counts(specialization.courses.select_related(PROGRAMME_JOIN)))
     return specialization, courses
 
 
-def courses_with_notes() -> list[Course]:
+def mapped_courses() -> list[Course]:
+    """Courses with an overlay, which get a printable page."""
+    return list(Course.objects.select_related(PROGRAMME_JOIN).filter(overlay__isnull=False))
+
+
+def curricula_for_concept(concept_id: str) -> list[OverlayConcept]:
+    """Where a concept appears in university curricula, for its concept page."""
     return list(
-        Course.objects.select_related("programme").filter(units__note__isnull=False).distinct()
+        OverlayConcept.objects.filter(concept_id=concept_id)
+        .select_related(f"unit__{COURSE_JOIN}")
+        .order_by("unit__course__programme__university__position", "unit__course__semester")
     )

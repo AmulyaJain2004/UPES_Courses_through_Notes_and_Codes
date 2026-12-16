@@ -1,4 +1,5 @@
 # Render Blueprint for the Django server (contact form, search, later Ask).
+# sync_content renders D2 diagrams, so the build installs a pinned d2 first.
 # The existing service can be updated to match these settings by hand instead.
 services:
   - type: web
@@ -7,6 +8,7 @@ services:
     plan: free
     rootDir: web
     buildCommand: >-
+      bash scripts/install_d2.sh &&
       pip install uv &&
       uv sync --locked --no-dev &&
       uv run --no-sync python manage.py collectstatic --noinput &&

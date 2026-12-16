@@ -6,83 +6,114 @@ from django.views.generic import TemplateView
 
 from apps.catalog import selectors
 from apps.core.caching import cached_page
+from apps.library.selectors import printable_concepts
 
-# Before programmes existed, B.Tech CSE pages lived at the top level
-# (/semester-3/...). Those addresses now redirect here.
+# B.Tech CSE pages first lived at the top level (/semester-3/...), then under
+# /btech-cse/. Both kinds of old address redirect to its home under /u/upes/.
+LEGACY_UNIVERSITY_SLUG = "upes"
 LEGACY_PROGRAMME_SLUG = "btech-cse"
 
 
 @cached_page
-class HomeView(TemplateView):
-    template_name = "catalog/home.html"
+class UniversityIndexView(TemplateView):
+    template_name = "catalog/university_index.html"
 
     def get_context_data(self, **kwargs):
-        return super().get_context_data(overviews=selectors.programme_overviews(), **kwargs)
+        return super().get_context_data(
+            universities=selectors.universities_with_programmes(), **kwargs
+        )
 
 
 @cached_page
-class ProgrammeView(TemplateView):
+class UniversityView(TemplateView):
+    template_name = "catalog/university.html"
+
+    def get_context_data(self, **kwargs):
+        university, overviews = selectors.university_overview(self.kwargs["university_slug"])
+        if university is None:
+            raise Http404("No such university")
+        return super().get_context_data(university=university, overviews=overviews, **kwargs)
+
+
+class ProgrammeLookupMixin:
+    def programme_lookup(self) -> tuple[str, str]:
+        return (self.kwargs["university_slug"], self.kwargs["programme_slug"])
+
+    def course_lookup(self) -> tuple:
+        return (*self.programme_lookup(), self.kwargs["semester"], self.kwargs["course_slug"])
+
+
+@cached_page
+class ProgrammeView(ProgrammeLookupMixin, TemplateView):
     template_name = "catalog/programme.html"
 
     def get_context_data(self, **kwargs):
-        overview = selectors.programme_overview(self.kwargs["programme_slug"])
+        overview = selectors.programme_overview(*self.programme_lookup())
         if overview is None:
             raise Http404("No such programme")
-        return super().get_context_data(overview=overview, programme=overview.programme, **kwargs)
-
-
-@cached_page
-class SemesterView(TemplateView):
-    template_name = "catalog/semester.html"
-
-    def get_context_data(self, **kwargs):
-        semester_courses = selectors.semester_courses(
-            self.kwargs["programme_slug"], self.kwargs["semester"]
-        )
-        if semester_courses is None:
-            raise Http404("No such semester")
         return super().get_context_data(
-            semester_courses=semester_courses, programme=semester_courses.programme, **kwargs
-        )
-
-
-class CourseLookupMixin:
-    def course_lookup(self):
-        return (self.kwargs["programme_slug"], self.kwargs["semester"], self.kwargs["course_slug"])
-
-
-@cached_page
-class CourseView(CourseLookupMixin, TemplateView):
-    template_name = "catalog/course.html"
-
-    def get_context_data(self, **kwargs):
-        course = selectors.course_with_units(*self.course_lookup())
-        if course is None:
-            raise Http404("No such course")
-        units = list(course.units.all())
-        return super().get_context_data(
-            course=course,
-            programme=course.programme,
-            units=units,
-            has_notes=any(unit.has_note for unit in units),
+            overview=overview,
+            programme=overview.programme,
+            university=overview.programme.university,
             **kwargs,
         )
 
 
 @cached_page
-class UnitView(CourseLookupMixin, TemplateView):
+class SemesterView(ProgrammeLookupMixin, TemplateView):
+    template_name = "catalog/semester.html"
+
+    def get_context_data(self, **kwargs):
+        semester_courses = selectors.semester_courses(
+            *self.programme_lookup(), self.kwargs["semester"]
+        )
+        if semester_courses is None:
+            raise Http404("No such semester")
+        programme = semester_courses.programme
+        return super().get_context_data(
+            semester_courses=semester_courses,
+            programme=programme,
+            university=programme.university,
+            **kwargs,
+        )
+
+
+@cached_page
+class CourseView(ProgrammeLookupMixin, TemplateView):
+    template_name = "catalog/course.html"
+
+    def get_context_data(self, **kwargs):
+        course, routes = selectors.course_with_routes(*self.course_lookup())
+        if course is None:
+            raise Http404("No such course")
+        return super().get_context_data(
+            course=course,
+            programme=course.programme,
+            university=course.programme.university,
+            routes=routes,
+            is_mapped=any(route.concepts for route in routes),
+            **kwargs,
+        )
+
+
+@cached_page
+class UnitView(ProgrammeLookupMixin, TemplateView):
+    """A unit as an ordered route through canonical concept pages."""
+
     template_name = "catalog/unit.html"
 
     def get_context_data(self, **kwargs):
-        unit = selectors.unit_with_note(*self.course_lookup(), self.kwargs["unit_number"])
-        if unit is None:
+        route = selectors.unit_route(*self.course_lookup(), self.kwargs["unit_number"])
+        if route is None:
             raise Http404("No such unit")
+        unit = route.unit
         previous_unit, next_unit = selectors.sibling_units(unit)
         return super().get_context_data(
             unit=unit,
+            concepts=route.concepts,
             course=unit.course,
             programme=unit.course.programme,
-            note=getattr(unit, "note", None),
+            university=unit.course.programme.university,
             previous_unit=previous_unit,
             next_unit=next_unit,
             **kwargs,
@@ -90,46 +121,61 @@ class UnitView(CourseLookupMixin, TemplateView):
 
 
 @cached_page
-class CoursePrintView(CourseLookupMixin, TemplateView):
-    """Every note of a course on one page, laid out for printing or saving as PDF."""
+class CoursePrintView(ProgrammeLookupMixin, TemplateView):
+    """Every mapped concept of a course on one page, in unit order, for printing."""
 
     template_name = "catalog/course_print.html"
 
     def get_context_data(self, **kwargs):
-        course = selectors.course_with_notes(*self.course_lookup())
+        course, routes = selectors.course_with_routes(*self.course_lookup())
         if course is None:
             raise Http404("No such course")
-        noted_units = [unit for unit in course.units.all() if hasattr(unit, "note")]
-        if not noted_units:
-            raise Http404("This course has no notes yet")
+        routes = [route for route in routes if route.concepts]
+        if not routes:
+            raise Http404("This course is not mapped to concepts yet")
+        printable = printable_concepts(
+            [concept.id for route in routes for concept in route.concepts]
+        )
+        units = [
+            (route.unit, [(concept, *printable[concept.id]) for concept in route.concepts])
+            for route in routes
+        ]
         return super().get_context_data(
-            course=course, programme=course.programme, noted_units=noted_units, **kwargs
+            course=course,
+            programme=course.programme,
+            university=course.programme.university,
+            units=units,
+            **kwargs,
         )
 
 
 @cached_page
-class SpecializationView(TemplateView):
+class SpecializationView(ProgrammeLookupMixin, TemplateView):
     template_name = "catalog/specialization.html"
 
     def get_context_data(self, **kwargs):
         specialization, courses = selectors.specialization_with_courses(
-            self.kwargs["programme_slug"], self.kwargs["specialization_slug"]
+            *self.programme_lookup(), self.kwargs["specialization_slug"]
         )
         if specialization is None:
             raise Http404("No such specialization")
         semesters = {}
         for course in courses:
             semesters.setdefault(course.semester, []).append(course)
+        programme = specialization.programme
         return super().get_context_data(
             specialization=specialization,
-            programme=specialization.programme,
+            programme=programme,
+            university=programme.university,
             semesters=sorted(semesters.items()),
             **kwargs,
         )
 
 
 class LegacyPathRedirectView(View):
-    """Sends an old top-level B.Tech CSE address to the same page under its programme."""
+    """Sends an old B.Tech CSE address to the same page under /u/upes/btech-cse/."""
 
-    def get(self, request, legacy_path):
-        return HttpResponsePermanentRedirect(f"/{LEGACY_PROGRAMME_SLUG}/{legacy_path}")
+    def get(self, request, legacy_path=""):
+        return HttpResponsePermanentRedirect(
+            f"/u/{LEGACY_UNIVERSITY_SLUG}/{LEGACY_PROGRAMME_SLUG}/{legacy_path}"
+        )

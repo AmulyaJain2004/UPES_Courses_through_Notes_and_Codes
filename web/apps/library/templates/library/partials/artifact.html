@@ -1,0 +1,12 @@
+{% if artifact.is_diagram %}
+<figure class="artifact" id="diagram-{{ artifact.name }}">
+<img src="{{ artifact.get_absolute_url }}" alt="{{ artifact.alt }}">
+<figcaption>{{ artifact.caption|default:artifact.title }}</figcaption>
+</figure>
+{% else %}
+<figure class="artifact">
+<figcaption>{{ artifact.title }}{% if artifact.title != artifact.file_name %} <small>({{ artifact.file_name }})</small>{% endif %}</figcaption>
+{{ artifact.rendered|safe }}
+{% if artifact.caption %}<p><small>{{ artifact.caption }}</small></p>{% endif %}
+</figure>
+{% endif %}

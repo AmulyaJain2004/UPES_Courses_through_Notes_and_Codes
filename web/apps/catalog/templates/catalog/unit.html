@@ -1,26 +1,16 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Unit {{ unit.number }}: {{ unit.title }} | {{ course.name }}{% endblock %}
-{% block description %}{{ course.name }} unit {{ unit.number }}, {{ unit.title }}: notes for UPES {{ programme.short_name }}.{% endblock %}
-{% block extra_head %}{% if note %}<link rel="stylesheet" href="{% static 'css/code.css' %}">{% endif %}{% endblock %}
+{% block description %}{{ course.name }} unit {{ unit.number }}, {{ unit.title }}: the concepts to study, in order.{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with semester_number=course.semester %}{% endblock %}
 {% block content %}
-<article>
 <h1>Unit {{ unit.number }}: {{ unit.title }}</h1>
 <p><small>{{ course.code }} {{ course.name }}, {{ unit.hours }} lecture hours</small></p>
-{% if note %}
-{% include "notes/note_meta.html" %}
-{% if note.table_of_contents %}
-<nav class="toc" aria-label="Contents">
-<h2>Contents</h2>
-<ul>{% for heading in note.table_of_contents %}<li class="level-{{ heading.level }}"><a href="#{{ heading.anchor }}">{{ heading.text }}</a></li>{% endfor %}</ul>
-</nav>
-{% endif %}
-<div class="note">{{ note.body_html|safe }}</div>
+{% if concepts %}
+<p>Study these concepts in order:</p>
+{% include "partials/concept_list.html" %}
 {% else %}
-<p>Notes for this unit are not written yet. Want to help? See the <a href="{{ site.repository_url }}">GitHub repository</a> or <a href="{% url 'contact:form' %}">get in touch</a>.</p>
+<p>This unit is not mapped to concepts yet. Want to help? See the <a href="{{ site.repository_url }}">GitHub repository</a> or <a href="{% url 'contact:form' %}">get in touch</a>.</p>
 {% endif %}
-</article>
 <nav class="pager" aria-label="Units">
 {% if previous_unit %}<a href="{{ previous_unit.get_absolute_url }}">Previous: Unit {{ previous_unit.number }}</a>{% endif %}
 {% if next_unit %}<a href="{{ next_unit.get_absolute_url }}">Next: Unit {{ next_unit.number }}</a>{% endif %}

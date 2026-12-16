@@ -1,0 +1,28 @@
+# Course facts (codes, names, credits, unit titles and hours) from the UPES
+# B.Tech CSE with Specialization programme handbook, batch 2023-2027.
+# Only facts are kept here; syllabus text is not copied.
+# The folder name (btech-cse) is the programme's address: /u/upes/btech-cse/
+name: B.Tech Computer Science and Engineering
+short_name: B.Tech CSE
+batch: 2023-2027
+semesters: 8
+position: 1
+specializations:
+  - slug: aiml
+    name: Artificial Intelligence and Machine Learning
+  - slug: devops
+    name: DevOps
+  - slug: cloud-computing
+    name: Cloud Computing and Virtualization Technology
+  - slug: full-stack
+    name: Full Stack Development
+  - slug: cyber-security
+    name: Cyber Security and Digital Forensics
+  - slug: big-data
+    name: Big Data
+  - slug: data-science
+    name: Data Science
+  - slug: iot
+    name: Internet of Things
+  - slug: graphics-gaming
+    name: Graphics and Gaming

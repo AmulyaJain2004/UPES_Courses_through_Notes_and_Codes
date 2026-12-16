@@ -2,12 +2,13 @@
 
 from dataclasses import dataclass
 
-from apps.catalog.models import Course, Programme, Specialization, Unit
+from apps.catalog.models import Course, Programme, Specialization, Unit, University
 from apps.catalog.services.catalog_loader import CatalogData
 
 
 @dataclass(frozen=True)
 class CatalogSyncSummary:
+    university_count: int
     programme_count: int
     specialization_count: int
     course_count: int
@@ -25,9 +26,18 @@ class CatalogSynchronizer:
         Course.objects.all().delete()
         Specialization.objects.all().delete()
         Programme.objects.all().delete()
+        University.objects.all().delete()
 
+        universities = University.objects.bulk_create(
+            University(
+                slug=data.slug, name=data.name, short_name=data.short_name, position=data.position
+            )
+            for data in catalog.universities
+        )
+        universities_by_slug = {university.slug: university for university in universities}
         programmes = Programme.objects.bulk_create(
             Programme(
+                university=universities_by_slug[data.university_slug],
                 slug=data.slug,
                 name=data.name,
                 short_name=data.short_name,
@@ -45,7 +55,7 @@ class CatalogSynchronizer:
             for position, item in enumerate(data.specializations)
         )
         specializations_by_key = {
-            (specialization.programme.slug, specialization.slug): specialization
+            (specialization.programme_id, specialization.slug): specialization
             for specialization in specializations
         }
 
@@ -70,7 +80,7 @@ class CatalogSynchronizer:
         course_specializations.objects.bulk_create(
             course_specializations(
                 course=course,
-                specialization=specializations_by_key[(programme.slug, specialization_slug)],
+                specialization=specializations_by_key[(programme.id, specialization_slug)],
             )
             for course, (programme, item) in zip(courses, course_rows, strict=True)
             for specialization_slug in item.specialization_slugs
@@ -81,6 +91,7 @@ class CatalogSynchronizer:
             for unit in item.units
         )
         return CatalogSyncSummary(
+            university_count=len(universities),
             programme_count=len(programmes),
             specialization_count=len(specializations),
             course_count=len(courses),

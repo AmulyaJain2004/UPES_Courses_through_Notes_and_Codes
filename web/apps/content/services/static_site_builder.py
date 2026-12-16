@@ -16,7 +16,8 @@ from urllib.parse import urlsplit
 from django.conf import settings
 from django.test import Client
 
-from apps.catalog.selectors import courses_with_notes
+from apps.catalog.selectors import mapped_courses
+from apps.library.selectors import all_diagrams
 from config.sitemaps import SITEMAPS
 
 SERVER_RENDERED_PATH_PREFIXES = ("/contact/", "/search/")
@@ -47,7 +48,7 @@ class StaticSiteBuilder:
         self.output_directory.mkdir(parents=True)
 
         page_paths = self.page_paths()
-        for path in [*page_paths, *EXTRA_FILE_PATHS]:
+        for path in [*page_paths, *self.file_paths()]:
             self._write(path, self._fetch(path, expected_status=200))
         self._write("/404.html", self._fetch(MISSING_PAGE_PATH, expected_status=404))
         shutil.copytree(settings.STATIC_ROOT, self.output_directory / "static")
@@ -58,8 +59,13 @@ class StaticSiteBuilder:
         for sitemap_class in SITEMAPS.values():
             sitemap = sitemap_class()
             paths.extend(sitemap.location(item) for item in sitemap.items())
-        paths.extend(f"{course.get_absolute_url()}print/" for course in courses_with_notes())
+        paths.extend(f"{course.get_absolute_url()}print/" for course in mapped_courses())
         return [path for path in paths if not path.startswith(SERVER_RENDERED_PATH_PREFIXES)]
+
+    @staticmethod
+    def file_paths() -> list[str]:
+        """Non-HTML files: robots.txt, the sitemap and every diagram's SVG."""
+        return [*EXTRA_FILE_PATHS, *(diagram.get_absolute_url() for diagram in all_diagrams())]
 
     def _fetch(self, path: str, expected_status: int) -> bytes:
         response = self.client.get(path, secure=self.is_secure)

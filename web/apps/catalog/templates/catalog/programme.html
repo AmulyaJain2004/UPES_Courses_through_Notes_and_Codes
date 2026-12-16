@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}{{ programme.name }} | {{ site.name }}{% endblock %}
-{% block description %}Courses, units and notes for UPES {{ programme.name }}, by semester and specialization.{% endblock %}
+{% block title %}{{ programme.name }} | {{ university.short_name }} | {{ site.name }}{% endblock %}
+{% block description %}{{ university.short_name }} {{ programme.name }} courses by semester and specialization, mapped onto the concept library.{% endblock %}
 {% block breadcrumbs %}{% include "partials/breadcrumbs.html" with programme=None %}{% endblock %}
 {% block content %}
 <h1>{{ programme.name }}</h1>
-<p>{% if programme.batch %}Batch {{ programme.batch }}, {% endif %}{{ programme.semester_count }} semesters. Notes for {{ overview.noted_unit_count }} of {{ overview.unit_count }} units.</p>
+<p>{% if programme.batch %}Batch {{ programme.batch }}, {% endif %}{{ programme.semester_count }} semesters. {{ overview.mapped_unit_count }} of {{ overview.unit_count }} units mapped to concepts.</p>
 {% for year, semesters in overview.years %}
 <h2>Year {{ year }}</h2>
 <ul>
 {% for semester in semesters %}
-<li><a href="{% url 'catalog:semester' programme.slug semester.number %}">Semester {{ semester.number }}</a>: {{ semester.course_count }} courses, notes for {{ semester.noted_unit_count }} of {{ semester.unit_count }} units</li>
+<li><a href="{% url 'catalog:semester' university.slug programme.slug semester.number %}">Semester {{ semester.number }}</a>: {{ semester.course_count }} courses, {{ semester.mapped_unit_count }} of {{ semester.unit_count }} units mapped</li>
 {% endfor %}
 </ul>
 {% endfor %}
@@ -17,7 +17,7 @@
 <h2>Specializations</h2>
 <ul>
 {% for specialization in specializations %}
-<li><a href="{% url 'catalog:specialization' programme.slug specialization.slug %}">{{ specialization.name }}</a></li>
+<li><a href="{{ specialization.get_absolute_url }}">{{ specialization.name }}</a></li>
 {% endfor %}
 </ul>
 {% endif %}{% endwith %}

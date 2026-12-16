@@ -1,12 +1,12 @@
 <table>
-<thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Credits</th><th scope="col">Notes</th></tr></thead>
+<thead><tr><th scope="col">Code</th><th scope="col">Course</th><th scope="col">Credits</th><th scope="col">Mapped</th></tr></thead>
 <tbody>
 {% for course in courses %}
 <tr>
 <td>{{ course.code }}</td>
 <td><a href="{{ course.get_absolute_url }}">{{ course.name }}</a>{% if course.kind != "theory" %} <small>({{ course.get_kind_display|lower }})</small>{% endif %}</td>
 <td>{{ course.credits }}</td>
-<td>{% if course.unit_count %}{{ course.noted_unit_count }} of {{ course.unit_count }} units{% else %}&middot;{% endif %}</td>
+<td>{% if course.unit_count %}{{ course.mapped_unit_count }} of {{ course.unit_count }} units{% else %}&middot;{% endif %}</td>
 </tr>
 {% endfor %}
 </tbody>

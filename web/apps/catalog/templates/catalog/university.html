@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ university.name }} | {{ site.name }}{% endblock %}
+{% block description %}{{ university.short_name }} programmes, by semester and course, mapped onto the concept library.{% endblock %}
+{% block breadcrumbs %}{% include "partials/breadcrumbs.html" with university=None %}{% endblock %}
+{% block content %}
+<h1>{{ university.name }}</h1>
+{% for overview in overviews %}
+{% with programme=overview.programme %}
+<h2><a href="{{ programme.get_absolute_url }}">{{ programme.name }}</a></h2>
+<p>{% if programme.batch %}Batch {{ programme.batch }}. {% endif %}{{ overview.mapped_unit_count }} of {{ overview.unit_count }} units mapped to concepts.</p>
+<ul>
+{% for semester in overview.semesters %}
+<li><a href="{% url 'catalog:semester' university.slug programme.slug semester.number %}">Semester {{ semester.number }}</a>: {{ semester.course_count }} courses</li>
+{% endfor %}
+</ul>
+{% endwith %}
+{% endfor %}
+{% endblock %}
