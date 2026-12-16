@@ -59,9 +59,12 @@ The old `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD` can be removed. To switch
 providers, change `EMAIL_BACKEND` (for example `anymail.backends.brevo.EmailBackend`
 with `BREVO_API_KEY`).
 
-The database is a SQLite file rebuilt from `content/` on every deploy, so the
-free tier needs no database service. A real database (Postgres with pgvector)
-arrives with Ask/RAG and accounts.
+The service uses Postgres when `DATABASE_URL` is set (it is on Render), and a
+SQLite file otherwise. Either way the content tables are rebuilt from
+`content/` by `sync_content` on every deploy, so the database holds no data that
+is not in git. Migrations must work on Postgres: a migration that deletes rows
+and then alters the same table needs `SET CONSTRAINTS ALL IMMEDIATE` between
+the two (see `catalog/migrations/0002_programmes.py`).
 
 ## If you change a host name
 
